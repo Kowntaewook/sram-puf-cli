@@ -1,0 +1,12 @@
+{
+  "boards": 84,
+  "dates": 9,
+  "target_disagreement_pct": 4.705913079478753,
+  "target_agreement_pct": 95.29408692052125,
+  "board_mean_sd_pp": 1.7629422836452844,
+  "date_pair_mean_sd_pp": 0.4471647691585278,
+  "budget": 144,
+  "draws_per_cell": 50000,
+  "seed": 20261216,
+  "max_relative_mc_gap": 0.006133175780066891
+}

@@ -1,0 +1,475 @@
+doi,year,title,query_rank,puf_title,candidate
+10.1002/0470011815.b2a10086,2005,Balanced Incomplete Block Designs,Q7.12,0,0
+10.1002/0470011815.b2a16048,2005,Partially Balanced Incomplete Block Design,Q7.27,0,0
+10.1002/0470013192.bsa037,2005,Balanced Incomplete Block Designs,Q7.4,0,0
+10.1002/0471709948.ch2,2005,Balanced Incomplete Block Designs,Q7.5,0,0
+10.1002/0471709948.ch3,2005,Construction of Balanced Incomplete Block Designs,Q7.46,0,0
+10.1002/0471709948.ch4,2005,Partially Balanced Incomplete Block Designs,Q7.25,0,0
+10.1002/0471709948.ch5,2005,Construction of Partially Balanced Incomplete Block Designs,Q7.84,0,0
+10.1002/9780470752586.ch4,2005,Balanced Incomplete Block Designs,Q7.2,0,0
+10.1002/9781118032923.ch11,1999,Balanced Incomplete Block Designs,Q7.7,0,0
+10.1002/9781118445112.stat05054,2014,Partially Balanced Incomplete Block Design,Q7.23,0,0
+10.1002/9781118445112.stat06184,2014,Balanced Incomplete Block Designs,Q7.9,0,0
+10.1002/9781119087540.ch1,2016,"Metrics, Statistical Quality Control, and Basic Reliability in Cyber‐Risk",Q8.30,0,0
+10.1002/9781119385295.ch3,2018,Statistical Tests and Confidence Estimations,Q8.82,0,0
+10.1002/9781119832027.ch5,2023,The Balanced Incomplete Block Design,Q7.26,0,0
+10.1002/adma.202302135,2023,Paintable Physical Unclonable Functions using DNA,Q4.36,1,0
+10.1002/adma.202502059,2025,Designing Physical Unclonable Functions From Optically Active Materials,Q4.99,1,0
+10.1002/aelm.70624,2026,Physical Unclonable Functions From Microwave Metasurface Fingerprints,Q4.68,1,0
+10.1002/j.1538-9235.1998.tb05028.x,1998,Repeatability of Visual Acuity Measurement,Q2.91,0,0
+10.1002/j.1538-9235.2003.tb01605.x,2003,Repeatability of Ocular Wavefront Measurement,Q2.94,0,0
+10.1002/jcd.1010,2001,Balanced incomplete block designs with block size 8,Q7.42,0,0
+10.1002/jcd.1010.abs,2001,Balanced incomplete block designs with block size 8,Q7.35,0,0
+10.1002/jcd.20025,2004,Splitting balanced incomplete block designs with block size 3 × 2,Q7.92,0,0
+10.1002/jcd.21427,2015,Equitably Colored Balanced Incomplete Block Designs,Q7.52,0,0
+10.1002/lpor.202501958,2026,Architected Nanomaterials Powering Optical Physical Unclonable Functions,Q4.60,1,0
+10.1002/mp.12859,2018,Image‐guided radiotherapy quality control: Statistical process control using image similarity metrics,Q8.96,0,0
+10.1002/uog.958,2004,Intra‐ and interobserver repeatability of femur length measurement in early pregnancy,Q2.18,0,0
+10.1007/11964254_2,2006,Grey-Box Cryptography: Physical Unclonable Functions,Q4.37,1,0
+10.1007/978-1-4419-5906-5_912,2011,Physical Unclonable Functions (PUFs),Q4.12,1,0
+10.1007/978-1-4419-7609-3_3,2010,FinFET SRAM Design,Q5.84,0,0
+10.1007/978-1-4419-9863-7_1191,2013,"Experimental Design, Variability",Q5.23,0,0
+10.1007/978-1-4614-5040-5,2013,Physical Unclonable Functions in Theory and Practice,Q4.83,1,0
+10.1007/978-1-4614-5040-5_15,2012,Using the SRAM of a Microcontroller as a PUF,Q1.45 Q2.28 Q3.40 Q5.41 Q6.25 Q9.28,1,0
+10.1007/978-1-4684-9324-5_43,1983,Partially Balanced Incomplete Block Designs,Q7.17,0,0
+10.1007/978-3-030-37500-3_8,2020,Measurement and Simulation Methods for Assessing SRAM Reliability Against Random Telegraph Noise,Q1.60,0,0
+10.1007/978-3-030-39303-8_21,2020,RC PUF: A Low-Cost and an Easy-to-Design PUF for Resource-Constrained IoT Devices,Q5.49,1,1
+10.1007/978-3-030-52243-8_22,2020,Statistical Analysis to Optimize the Generation of Cryptographic Keys from Physical Unclonable Functions,Q4.52,1,1
+10.1007/978-3-030-52243-8_26,2020,Software Implementation of a SRAM PUF-Based Password Manager,Q1.59 Q2.43 Q3.55 Q5.57 Q6.39 Q9.41,1,0
+10.1007/978-3-030-63846-7_74,2020,Towards an Automatic Evaluation of the Performance of Physical Unclonable Functions,Q4.50,1,1
+10.1007/978-3-030-71522-9_912,2025,Physical Unclonable Functions (PUFs),Q4.11,1,0
+10.1007/978-3-031-08473-7_44,2022,Turning Machine Translation Metrics into Confidence Measures,Q8.84,0,0
+10.1007/978-3-031-17143-7_13,2022,Using Memristor Arrays as Physical Unclonable Functions,Q4.59,1,0
+10.1007/978-3-031-18872-5_6,2022,Sensor-Based PUF: A Lightweight Random Number Generator for Resource Constrained IoT Devices,Q8.15,1,0
+10.1007/978-3-031-29207-1_2,2023,Physical Unclonable Functions,Q4.4,1,0
+10.1007/978-3-031-31034-8_1,2023,Physical Unclonable Functions (PUFs),Q4.9,1,0
+10.1007/978-3-031-92611-2_18,2025,Improving Usability of the SRAM PUF with a Compact Token Design,Q1.89 Q2.76 Q3.87 Q5.14 Q6.75 Q9.69,1,0
+10.1007/978-3-319-31818-9,2016,OSS Reliability Measurement and Assessment,Q1.41,0,0
+10.1007/978-3-540-69861-6_10,2007,Strong Authentication with Physical Unclonable Functions,Q4.33,1,0
+10.1007/978-3-642-01009-5_14,2009,Finding Balanced Incomplete Block Designs with Metaheuristics,Q7.88,0,0
+10.1007/978-3-642-04138-9_5,2009,Physical Unclonable Functions and Secure Processors,Q4.39,1,0
+10.1007/978-3-642-12678-9_22,2010,Quantum Readout of Physical Unclonable Functions,Q4.41,1,1
+10.1007/978-3-642-13869-0_31,2010,Oblivious Transfer Based on Physical Unclonable Functions,Q4.74,1,0
+10.1007/978-3-642-15702-8_63,2010,Statistical Analysis of Image Quality Metrics for Watermark Transparency Assessment,Q8.29,0,0
+10.1007/978-3-642-29615-4_5,2012,Comparison of SRAM and FF PUF in 65nm Technology,Q1.47 Q2.30 Q3.43 Q5.43 Q6.27 Q9.30,1,0
+10.1007/978-3-642-30721-8_23,2012,Asynchronous Physical Unclonable Functions – AsyncPUF,Q4.23,1,0
+10.1007/978-3-642-30921-2_7,2012,Clockless Physical Unclonable Functions,Q4.10,1,0
+10.1007/978-3-642-32298-3_18,2012,Evaluation of a PUF Device Authentication Scheme on a Discrete 0.13um SRAM,Q2.99 Q6.93 Q9.89,1,1
+10.1007/978-3-642-55415-5_8,2014,Protection Profile for PUF-Based Devices,Q8.22,1,0
+10.1007/978-3-662-44709-3_28,2014,Bitline PUF: Building Native Challenge-Response PUF Capability into Any SRAM,Q1.18 Q2.9 Q3.17 Q5.18 Q6.8 Q9.11,1,0
+10.1007/978-3-7091-6045-9_35,2003,Statistical Metrics,Q8.14,0,0
+10.1007/978-981-13-5826-5_29,2019,SPIC - SRAM PUF Intergrated Chip Based Software Licensing Model,Q1.50 Q2.33 Q3.46 Q5.47 Q6.30 Q9.32,1,0
+10.1007/978-981-13-8379-3_3,2019,Phase Change Memory for Physical Unclonable Functions,Q4.65,1,0
+10.1007/978-981-15-8391-9_11,2021,Ring Oscillator-Based Physical Unclonable Functions,Q4.30,1,0
+10.1007/978-981-19-7867-8_14,2023,A Comparison of Model Confidence Metrics on Visual Manufacturing Quality Data,Q8.23,0,0
+10.1007/978-981-95-2133-3_24,2026,Effect of Experimental Design Structure on the Estimation of Product/Process Variability,Q5.59,0,0
+10.1007/978-981-99-3177-4_29,2023,PUF-Based Lightweight Authentication Protocol for IoT Devices,Q8.71,1,0
+10.1007/bf00050787,1990,"Pairwise-balanced, variance-balanced and resistant incomplete block designs revisited",Q7.85,0,0
+10.1007/bf01109892,1970,Automorphisms of symmetric balanced incomplete block designs,Q7.66,0,0
+10.1007/bf02479828,1974,Pairwise and variance balanced incomplete block designs,Q7.81,0,0
+10.1007/bf02868629,1962,An inequality for balanced incomplete block design,Q7.62,0,0
+10.1007/s001840400320,2005,Resolvable semi-balanced incomplete split-block designs,Q7.71,0,0
+10.1007/s00362-018-01071-x,2019,Multi-part balanced incomplete-block designs,Q7.39,0,0
+10.1007/s10470-019-01474-2,2019,"A true random number generator based on a Chua and RO-PUF: design, implementation and statistical analysis",Q8.65,1,1
+10.1007/s10470-023-02168-6,2023,BTI aging-based physical cloning attack on SRAM PUF and the countermeasure,Q2.97 Q6.91 Q9.4,1,1
+10.1007/s10470-025-02352-w,2025,Security in sequence: NIST-adherent design of a hybrid random number generator with SRAM-based PUF,Q3.35 Q5.78,1,0
+10.1007/s10836-025-06214-1,2026,SRAM PUF Preselection Method Based on Neighboring Spatial Majority Voting,Q1.79 Q2.66 Q3.73 Q5.77 Q6.58 Q9.60,1,0
+10.1007/s11623-012-0294-0,2012,Physical Unclonable Functions,Q4.7,1,0
+10.1007/s11623-012-0295-z,2012,Physical Unclonable Functions,Q4.3,1,0
+10.1007/s13389-021-00281-8,2022,A new read–write collision-based SRAM PUF implemented on Xilinx FPGAs,Q6.95 Q9.91,1,0
+10.1016/0012-365x(75)90040-0,1975,Balanced incomplete block designs and related designs,Q7.80,0,0
+10.1016/0012-365x(78)90089-4,1978,Improved inequalities for balanced incomplete block designs,Q7.68,0,0
+10.1016/0012-365x(86)90169-x,1986,More balanced incomplete block designs from frobenius groups,Q7.98,0,0
+10.1016/0012-365x(87)90182-8,1987,Generalized partially balanced incomplete block designs,Q7.53,0,0
+10.1016/0012-365x(91)90155-u,1991,Generalized partially balanced incomplete block designs,Q7.48,0,0
+10.1016/0026-2714(91)90091-k,1991,Measurement assurance in reliability assessment,Q1.42,0,0
+10.1016/0097-3165(72)90040-4,1972,"On inequivalent balanced incomplete block designs, II",Q7.74,0,0
+10.1016/0097-3165(74)90093-4,1974,On resolvable balanced incomplete block designs,Q7.38,0,0
+10.1016/0097-3165(94)90023-x,1994,Forty-three balanced incomplete block designs,Q7.43,0,0
+10.1016/0300-5712(91)90131-h,1991,Statistics with confidence—Confidence intervals and statistical guidelines,Q8.57,0,0
+10.1016/0378-3758(89)90025-6,1989,Overall A-optimal balanced incomplete block designs,Q7.73,0,0
+10.1016/b978-0-44-318681-3.00041-6,2023,Standard statistical metrics,Q8.25,0,0
+10.1016/b978-012508465-9/50008-9,1996,Balanced Incomplete Block Designs,Q7.8,0,0
+10.1016/j.ajodo.2015.02.014,2015,Statistical inference with confidence intervals,Q8.100,0,0
+10.1016/j.compeleceng.2026.111143,2026,SRAM PUF-based logic locking framework for IoT authentication and IP protection,Q2.96 Q6.90 Q9.87,1,0
+10.1016/j.dsr2.2009.05.030,2009,Species number with confidence,Q8.46,0,0
+10.1016/j.ejmp.2014.07.204,2014,Quality metrics in electronic portal imaging devices,Q8.4,0,0
+10.1016/j.jspi.2010.04.021,2010,Balanced and partially balanced incomplete block designs with autocorrelation errors,Q7.91,0,0
+10.1016/j.mejo.2020.104844,2020,Design and implementation of robust and low-cost SRAM PUF using PMOS and linear shift register extractor,Q5.12,1,1
+10.1016/j.mejo.2021.105150,2021,Corrigendum to “Design and implementation of robust and low-cost SRAM PUF using PMOS and linear shift register extractor” [Microelectron. J. 103C (2020) 104844],Q5.71,1,1
+10.1016/j.microrel.2012.01.003,2012,Variability aware low leakage reliable SRAM cell design technique,Q5.29,0,0
+10.1016/j.mpsur.2009.08.012,2009,Quality metrics,Q8.60,0,0
+10.1016/j.nanoen.2026.112498,2026,Electroluminescence-driven cascaded-afterglow physical unclonable functions,Q4.66,1,0
+10.1016/j.sse.2022.108339,2022,Statistical device simulations of III-V nanowire resonant tunneling diodes as physical unclonable functions source,Q4.98,1,1
+10.1016/j.sysarc.2022.102638,2022,Blockchain-based authentication for IIoT devices with PUF,Q8.77,1,0
+10.1016/j.sysarc.2025.103466,2025,Engineering SRAM-PUF on Arduino microcontroller,Q1.14 Q2.6 Q3.14 Q5.15 Q6.6 Q9.9,1,0
+10.1016/j.vlsi.2019.06.001,2019,A reliable PUF in a dual function SRAM,Q1.34 Q2.23 Q3.31 Q5.35 Q6.20 Q9.22,1,0
+10.1016/s0012-365x(00)00332-0,2001,Nested balanced incomplete block designs,Q7.21,0,0
+10.1016/s0012-365x(03)00260-7,2004,Balanced incomplete block designs with block size 9: part II,Q7.93,0,0
+10.1016/s0015-0282(16)56066-x,1993,Statistical Rubato and Confidence Intervals,Q8.91,0,0
+10.1016/s0021-9290(98)80176-0,1998,P064 Intra-subject repeatability of posturographic parameters,Q2.77,0,0
+10.1016/s0021-9800(67)80076-0,1967,A result in balanced incomplete block designs,Q7.77,0,0
+10.1016/s0021-9800(68)80064-x,1968,Quasi-symmetric balanced incomplete block designs,Q7.41,0,0
+10.1016/s0021-9800(69)80004-9,1969,Uniqueness theorems in balanced incomplete block designs,Q7.87,0,0
+10.1016/s0021-9800(69)80040-2,1969,"On inequivalent balanced incomplete block designs, I",Q7.83,0,0
+10.1016/s0031-9406(10)63581-x,1991,The Statistical Analysis of the Intra-observer Repeatability of Four Clinical Measurement Techniques,Q2.45,0,0
+10.1016/s0098-1354(00)00602-5,2000,Statistical tests and confidence intervals,Q8.93,0,0
+10.1016/s0378-3758(00)00277-9,2001,Resolvable balanced incomplete block designs with block size 5,Q7.56,0,0
+10.1016/s0378-3758(98)00026-3,1998,N-way balanced incomplete block designs,Q7.36,0,0
+10.1016/s0898-1221(00)00116-4,2000,Some balanced incomplete block designs,Q7.28,0,0
+10.1016/s0969-4765(11)70001-7,2011,Biometrics gain ground in India despite low quality devices affecting confidence,Q8.52,0,0
+10.1017/9781009051811.011,2022,Quality Metrics,Q8.66,0,0
+10.1017/9781316450840.014,2017,Secret Key Generation for Physical Unclonable Functions,Q4.80,1,0
+10.1017/s0020268100016619,1970,Balanced Incomplete Block Designs,Q7.14,0,0
+10.1017/s1446788700018978,1977,Construction of balanced incomplete block designs,Q7.40,0,0
+10.1021/acsami.3c02193,2023,Tunable Key-Size Physical Unclonable Functions Based on Phase Segregation in Mixed Halide Perovskites,Q4.88,1,0
+10.1021/acsnano.4c00078,2024,Highly Reliable Magnetic Memory-Based Physical Unclonable Functions,Q4.97,1,0
+10.1023/a:1008204220755,1998,Balanced Incomplete Block Designs with Block Size 7,Q7.45,0,0
+10.1023/a:1008224620163,1997,Resolvable Balanced Incomplete Block Designs with Block Size 8,Q7.58,0,0
+10.1037/11774-009,1962,Balanced lattice designs and other balanced incomplete-block designs.,Q7.55,0,0
+10.1038/2201269a0,1968,Statistical Calculations: Forms for Confidence,Q8.88,0,0
+10.1038/s41467-026-74463-5,2026,Solvent-triggered reconfiguration of optical physical unclonable functions,Q4.100,1,0
+10.1038/s41563-023-01734-7,2024,All-optical multilevel physical unclonable functions,Q4.49,1,0
+10.1038/s41597-023-02225-9,2023,SRAM-Based PUF Readouts,Q1.4 Q2.2 Q3.6 Q5.4 Q6.2 Q9.1,1,1
+10.1038/s41598-022-06407-0,2022,Laser fabrication and evaluation of holographic intrinsic physical unclonable functions,Q4.26,1,1
+10.1038/s41928-020-0372-5,2020,Physical unclonable functions,Q4.6,1,0
+10.1046/j.1469-0705.2000.00088.x,2000,Intra‐ and interoperator repeatability of the nuchal translucency measurement,Q2.4,0,0
+10.1049/el.2013.2326,2013,Weighted Hamming distance for PUF performance evaluation,Q2.3,1,1
+10.1049/pbcs060e_ch12,2019,Physical unclonable functions (PUFs),Q4.15,1,0
+10.1049/pbcs073g_ch6,2019,Design and analysis of variability aware FinFET-based SRAM circuit design,Q5.34,0,0
+10.1063/1.3573637,2011,Confidence distributions in statistical inference,Q8.99,0,0
+10.1073/pnas.28.12.535,1942,Statistical Metrics,Q8.13,0,0
+10.1080/00401706.1965.10490299,1965,Balanced Sets of Balanced Incomplete Designs of Block Size Three,Q7.89,0,0
+10.1080/02522667.2017.1417728,2018,Group key establishment with physical unclonable functions,Q4.55,1,0
+10.1080/03610926.2018.1563177,2019,Construction of incomplete Sudoku square and partially balanced incomplete block designs,Q7.94,0,0
+10.1080/03610929208830853,1992,Construction of balanced treatment incomplete block designs,Q7.59,0,0
+10.1080/08839510903208062,2009,CONFIDENCE METRICS FOR ASSOCIATION RULE MINING,Q8.44,0,0
+10.1088/1742-6596/1515/5/052081,2020,Statistical metrics for providing the population with drinking water of standard quality,Q8.98,0,0
+10.1088/1742-6596/2016/1/012005,2021,Experimental Design of SRAM Type FPGA Single Particle Effect,Q5.60,0,0
+10.1088/1742-6596/664/6/062053,2015,First statistical analysis of Geant4 quality software metrics,Q8.7,0,0
+10.1090/s0002-9939-1963-0146096-3,1963,On incomplete and balanced incomplete block designs,Q7.16,0,0
+10.1090/s0002-9939-1963-0154822-2,1963,Remarks on balanced incomplete block designs,Q7.47,0,0
+10.1093/ajhp/54.1.19,1997,"HMOs grow in number, enrollment",Q3.76,0,0
+10.1093/biomet/54.3-4.479,1967,Nested balanced incomplete block designs,Q7.19,0,0
+10.1093/biomet/68.2.493,1981,Nearly balanced incomplete block designs,Q7.22,0,0
+10.1093/bja/aeg553,2003,Confidence in statistical analysis,Q8.40,0,0
+10.1093/oso/9780197526286.005.0002,2022,Statistical Significance and Confidence Bounds,Q8.89,0,0
+10.1097/00006324-199805000-00024,1998,Repeatability of Visual Acuity Measurement,Q2.87,0,0
+10.1097/00006324-200302000-00010,2003,Repeatability of Ocular Wavefront Measurement,Q2.92,0,0
+10.1107/s1574870720007296,2022,Statistical measures of confidence,Q8.38,0,0
+10.1109/3pgcic.2015.96,2015,Statistical Challenges for Quality Assessment of Smart Medical Devices,Q8.53,0,0
+10.1109/a-sscc53895.2021.9634755,2021,A Programmable 6T SRAM-Based PUF with Dynamic Stability Data Masking,Q1.83 Q2.68 Q3.77 Q5.82 Q6.62 Q9.62,1,0
+10.1109/access.2015.2503432,2016,Emerging Physical Unclonable Functions With Nanotechnology,Q4.43,1,0
+10.1109/access.2021.3053307,2021,Resilient Password Manager Using Physical Unclonable Functions,Q4.58,1,0
+10.1109/access.2021.3084621,2021,A Reconfigurable SRAM Based CMOS PUF With Challenge to Response Pairs,Q1.86 Q2.71 Q3.80 Q5.86 Q6.66 Q9.65,1,0
+10.1109/access.2022.3153359,2022,Compact SRAM-Based PUF Chip Employing Body Voltage Control Technique,Q1.63 Q2.49 Q3.58 Q5.62 Q6.42 Q9.44,1,0
+10.1109/acssc.2012.6488987,2012,Coded QPSK using balanced incomplete block design,Q7.67,0,0
+10.1109/asicon.2013.6811994,2013,Highly stable data SRAM-PUF in 65nm CMOS process,Q1.44 Q2.27 Q3.39 Q5.40 Q6.24 Q9.27,1,0
+10.1109/bcca62388.2024.10844489,2024,An Experimental Framework for Demonstrating the Reliability and Efficacy of SRAM as Device Identifier in Secure PUF-Based IoT Authentication,Q1.100 Q3.95,1,0
+10.1109/ccnc46108.2020.9045502,2020,Innovative ATMEGA8 Microcontroler Static Authentication Based on SRAM PUF,Q1.49 Q2.32 Q3.45 Q5.46 Q6.29 Q9.31,1,0
+10.1109/ccst.2017.8167828,2017,Computational optical physical unclonable functions,Q4.19,1,0
+10.1109/ccwc60891.2024.10427764,2024,Smart Car Temperature Monitoring System Using SRAM-Based PUF Sensor,Q1.70 Q2.58 Q3.66 Q5.69 Q6.49 Q9.51,1,0
+10.1109/cdc.1984.272342,1984,Optimal sampling schedule with unknown but bounded measurement errors: Families of linear models,Q6.87,0,0
+10.1109/chandicon70877.2026.11767575,2026,Integrated SRAM PUF and PAM based Secure System Authentication,Q1.55 Q2.38 Q3.51 Q5.53 Q6.35 Q9.37,1,0
+10.1109/cisp.2009.5300984,2009,Multivariate Statistical Analysis of Existing Image Quality Metrics Over Turbulent Images,Q8.49,0,0
+10.1109/cleo/europe-eqec65582.2025.11109826,2025,Programmable Photonic Chips as Versatile Physical Unclonable Functions,Q4.89,1,0
+10.1109/cleo/europe-eqec65582.2025.11110704,2025,Time-Domain Physical Unclonable Functions Using Ring Resonators,Q4.94,1,0
+10.1109/comp-sif65618.2025.10969901,2025,Ring-Oscillator and SRAM-Based PUF Architecture for Hardware Security,Q1.71 Q2.56 Q3.65 Q5.70 Q6.50 Q9.52,1,0
+10.1109/comsnets59351.2024.10427169,2024,Diode-PUF for Intelligent Electronic Devices,Q8.26,1,0
+10.1109/crystalfreeiot62484.2024.00009,2024,Single-Chip Motes and SRAM PUF: Feasibility Study,Q1.29 Q2.19 Q3.26 Q5.30 Q6.16 Q9.18,1,0
+10.1109/csr69374.2026.11759635,2026,Reliable and Secure PUF Extraction for Advanced SRAM Nodes,Q1.56 Q2.40 Q3.54 Q5.54 Q6.36 Q9.38,1,0
+10.1109/date.2012.6176696,2012,Comparative analysis of SRAM memories used as PUF primitives,Q1.58 Q2.42 Q3.53 Q5.56 Q6.38 Q9.40,1,1
+10.1109/dcis.2016.7845354,2016,Aging and performance sensor for SRAM,Q9.72,0,0
+10.1109/dcis55711.2022.9970032,2022,True Random Number Generator based on RO-PUF,Q8.78,1,0
+10.1109/dcis62603.2024.10769166,2024,Evaluation and Comparison of Physical Unclonable Functions suitable for FPGA Implementation,Q4.46,1,1
+10.1109/drc58590.2023.10187098,2023,Technology scaling effects on SRAM-PUF reliability under ionizing radiation,Q1.2 Q2.61 Q3.4 Q5.73 Q6.53 Q9.55,1,0
+10.1109/dsd.2016.12,2016,NS-SRAM: Neighborhood Solidarity SRAM for Reliability Enhancement of SRAM Memories,Q1.43 Q3.38,0,0
+10.1109/dtis.2015.7127360,2015,Testing 90 nm microcontroller SRAM PUF quality,Q1.21 Q2.12 Q3.20 Q5.20 Q6.10 Q9.12,1,0
+10.1109/edssc.2017.8126474,2017,Evaluation and optimization of physical unclonable function (PUF) based on the variability of FinFET SRAM,Q5.24,1,1
+10.1109/eit.2011.5978614,2011,Reconfigurable architectures for silicon Physical Unclonable Functions,Q4.62,1,0
+10.1109/eit67313.2025.11231858,2025,Design of Sequence Dependent PUF Based on Dual-Port SRAM,Q1.62 Q2.48 Q3.57 Q5.7 Q6.41 Q9.43,1,1
+10.1109/ets50041.2021.9465434,2021,Recent Advances in Photonic Physical Unclonable Functions,Q4.56,1,0
+10.1109/eucap.2012.6205994,2012,Straightforward MIMO OTA characterization and statistical metrics for LTE devices,Q8.12,0,0
+10.1109/euvip.2010.5699121,2010,Statistical evaluation of no-reference image visual quality metrics,Q8.20,0,0
+10.1109/euvip.2014.7018373,2014,A new pooling strategy for image quality metrics: Five number summary,Q8.54,0,0
+10.1109/giest62955.2024.10959814,2024,A PUF based Authentication Technique for IoT Devices,Q8.74,1,0
+10.1109/globecom42002.2020.9322590,2020,GPIO PUF For IoT Devices,Q8.11,1,0
+10.1109/glocom.2017.8254007,2017,A Robust SRAM-PUF Key Generation Scheme Based on Polar Codes,Q1.85 Q2.70 Q3.83 Q5.85 Q6.74 Q9.64,1,0
+10.1109/host64725.2025.11050065,2025,Sourcing Trust From Peers with Physical Unclonable Functions,Q4.93,1,0
+10.1109/hst.2010.5513103,2010,Sensor physical unclonable functions,Q4.14,1,0
+10.1109/hst.2014.6855575,2014,Robust keys from physical unclonable functions,Q4.44,1,0
+10.1109/hst.2014.6855578,2014,Bit selection algorithm suitable for high-volume production of SRAM-PUF,Q1.95 Q2.83 Q3.90 Q5.99 Q6.82 Q9.79,1,0
+10.1109/iaeac59436.2024.10503621,2024,A Two-Stage TMV SRAM PUF Preselection Method with Fewer ECC Resources,Q6.97 Q9.94,1,0
+10.1109/icaect63952.2025.10958966,2025,Security Key Generation in SRAM based PUF for Cryptographic Applications,Q1.75 Q2.63 Q3.68 Q5.74 Q6.55 Q9.57,1,0
+10.1109/icaiic.2019.8669053,2019,Side-Channel Resistance Evaluation Method using Statistical Tests for Physical Unclonable Function,Q4.63,1,1
+10.1109/icassp.2014.6855199,2014,DCT based ring oscillator Physical Unclonable Functions,Q4.85,1,0
+10.1109/icassp.2018.8462294,2018,Statistical Evaluation of Visual Quality Metrics for Image Denoising,Q8.17,0,0
+10.1109/icce63647.2025.10929913,2025,An SRAM-Based PUF with High Native-Stability Using Alternative Configuration Technique,Q2.95 Q6.89 Q9.86,1,0
+10.1109/iccsp.2017.8286508,2017,Hamming 3 algorithm for improving the reliability of SRAM based FPGAs,Q2.57,0,0
+10.1109/iccubea.2015.68,2015,Device Authentication by Physical Unclonable Functions,Q4.47,1,0
+10.1109/iceac.2010.5702285,2010,A sub-threshold SRAM based PUF,Q1.12 Q2.8 Q3.15 Q5.13 Q6.4 Q9.7,1,0
+10.1109/icecet58911.2023.10389242,2023,Comparative Analysis of SRAM PUF Temperature Susceptibility on Embedded Systems,Q1.67 Q2.52 Q3.63 Q5.66 Q6.45 Q9.47,1,1
+10.1109/icecs66544.2025.11270782,2025,Microcontroller SRAM PUF for IoT Applications: Experimental Evaluation,Q1.32 Q2.22 Q3.29 Q5.2 Q6.19 Q9.21,1,1
+10.1109/icee63041.2024.10668027,2024,Lightweight SRAM-PUF Identity Authentication for Edge Devices,Q1.31 Q2.21 Q3.28 Q5.32 Q6.18 Q8.69 Q9.20,1,0
+10.1109/iceeict56924.2023.10157913,2023,Design of PUF Based Chaotic Random Number Generator,Q8.76,1,0
+10.1109/icetci55101.2022.9832188,2022,A Remote Authorization Protocol Using Physical Unclonable Functions,Q4.91,1,0
+10.1109/icfeict57213.2022.00032,2022,A Design of Key Generation Unit Based on SRAM PUF,Q1.72 Q2.59 Q3.69 Q5.9 Q6.51 Q9.53,1,0
+10.1109/icftic64248.2024.10912913,2024,SPSE-AP: A Lightweight Security Authentication Protocol for SRAM PUF Space Expansion,Q6.99 Q9.96,1,0
+10.1109/icicm54364.2021.9660305,2021,Measurement Setup for Physical Unclonable Functions,Q4.31,1,1
+10.1109/icmts.2016.7476191,2016,Measurement of SRAM power-up state for PUF applications using an addressable SRAM cell array test structure,Q1.10 Q2.5 Q3.84 Q5.89 Q6.3 Q9.70,1,1
+10.1109/icmts.2017.7954264,2017,Measurement of mismatch factor and noise of SRAM PUF using small bias voltage,Q1.20 Q2.11 Q6.9,1,1
+10.1109/icnss.2011.6060013,2011,A microcontroller SRAM-PUF,Q1.3 Q2.1 Q3.5 Q5.3 Q6.1 Q9.3,1,0
+10.1109/icoict52021.2021.9527493,2021,"Randomness, Uniqueness, and Steadiness Evaluation of Physical Unclonable Functions",Q4.17,1,1
+10.1109/icpr.2010.180,2010,Statistical Modeling of Image Degradation Based on Quality Metrics,Q8.19,0,0
+10.1109/icsict62049.2024.10831441,2024,A Reliable Current Starved Inverter PUF Based on SRAM Memory Structure,Q1.87 Q2.72 Q3.79 Q5.87 Q6.67 Q9.66,1,0
+10.1109/icsp62122.2024.10743415,2024,An Efficient Two-Stage Block Preselection SRAM PUF Exploiting Data Remanence,Q1.88 Q2.74 Q3.81 Q5.88 Q6.71 Q9.67,1,0
+10.1109/ictc49870.2020.9289260,2020,PUF-based Authentication Scheme for IoT Devices,Q8.35,1,0
+10.1109/idt.2014.7038622,2014,Reliability assessment of backward error recovery for SRAM-based FPGAs,Q1.40,0,0
+10.1109/ie51775.2021.9486492,2021,PUF-Based Protocol for Securing Constrained Devices,Q8.32,1,0
+10.1109/ieacon68870.2026.11734376,2026,Statistical and Hardware Validation of Arbiter PUF for Secure and Energy Efficient IoT Devices,Q8.16,1,1
+10.1109/iicm60532.2023.10443207,2023,Ultra-Low Power SRAM-PUF for IoT Devices Based on CNTFETs,Q1.97 Q2.85 Q3.93 Q6.84 Q9.81,1,0
+10.1109/inis.2015.37,2015,A Modified Configurable RO PUF with Improved Security Metrics,Q8.42,1,1
+10.1109/inis.2016.048,2016,A Modified RO-PUF with Improved Security Metrics on FPGA,Q8.73,1,1
+10.1109/iolts.2018.8474169,2018,Periodic Aging Monitoring in SRAM Sense Amplifiers,Q9.93,0,0
+10.1109/iolts65288.2025.11117113,2025,TIMA-PUF: Time Measurement Based Arbiter PUF,Q1.35 Q2.24 Q6.22,1,1
+10.1109/irps.2017.7936393,2017,SRAM PUF quality and reliability comparison for 28 nm planar vs. 16 nm FinFET CMOS processes,Q1.38 Q3.34,1,0
+10.1109/iscas.2008.4542135,2008,Brand and IP protection with physical unclonable functions,Q4.90,1,0
+10.1109/iscas.2014.6865541,2014,Design of SRAM PUF with improved uniformity and reliability utilizing device aging effect,Q1.11 Q3.12 Q5.26 Q9.6,1,1
+10.1109/iscas.2017.8050672,2017,Enhancing PUF reliability by machine learning,Q1.80 Q3.74,1,0
+10.1109/iscas.2019.8702612,2019,An SRAM PUF with 2 Independent Bits/Cell in 65nm,Q1.76 Q2.65 Q3.71 Q5.75 Q6.56 Q9.58,1,1
+10.1109/iscas45731.2020.9180780,2020,Bit-Cell Selection Analysis for Embedded SRAM-Based PUF,Q1.57 Q2.41 Q3.52 Q5.55 Q6.37 Q9.39,1,0
+10.1109/iscas51556.2021.9401350,2021,A Dynamic Highly Reliable SRAM-Based PUF Retaining Memory Function,Q1.81 Q2.67 Q3.75 Q5.79 Q6.59 Q9.61,1,0
+10.1109/iscas66217.2026.11562250,2026,QT-PUF: Quantum Tunneling Leakage Based PUF for Implantable IoMT Devices,Q8.24,1,0
+10.1109/isea-isap49340.2020.235013,2020,2SPUF: Machine Learning Attack Resistant SRAM PUF,Q1.23 Q2.14 Q3.22 Q5.22 Q6.12 Q9.14,1,0
+10.1109/isicir.2014.7029527,2014,Advanced performance metrics for Physical Unclonable Functions,Q4.75,1,1
+10.1109/isit.2017.8006840,2017,Security of helper data schemes for SRAM-PUF in multiple enrollment scenarios,Q3.1 Q9.98,1,0
+10.1109/isit.2018.8437662,2018,Capacity of a Multiple Enrollment System Based on an SRAM-PUF: Forgetful Setting,Q3.2,1,0
+10.1109/ismvl.2019.00018,2019,Threshold Physical Unclonable Functions,Q4.8,1,0
+10.1109/isorc61049.2024.10551352,2024,SRAM-PUF Authentication Schemes Empowered with Blockchain on Resource-Constrained Microcontrollers,Q1.90 Q2.75 Q3.85 Q5.91 Q6.76 Q9.71,1,0
+10.1109/ispa-bdcloud-socialcom-sustaincom52081.2021.00115,2021,SRAM-PUF Based Lightweight Mutual Authentication Scheme for IoT,Q1.51 Q2.34 Q3.47 Q5.48 Q6.31 Q9.33,1,0
+10.1109/isqed.2010.5450414,2010,Variability resilient low-power 7T-SRAM design for nano-scaled technologies,Q5.65,0,0
+10.1109/isqed51717.2021.9424335,2021,Reliable Strong PUF Enrollment and Operation with Temperature and Voltage Optimization,Q3.98,1,0
+10.1109/isqed54688.2022.9806260,2022,Strong PUF Security Metrics: Response Sensitivity to Small Challenge Perturbations,Q8.68,1,1
+10.1109/isvlsi.2016.18,2016,Design and Characterization of the TERO-PUF on SRAM FPGAs,Q1.74 Q2.62 Q3.67 Q5.11 Q6.54 Q9.56,1,0
+10.1109/isvlsi.2016.24,2016,On-Chip Delay Measurement Circuit for Reliability Characterization of SRAM,Q1.28,0,0
+10.1109/isvlsi.2016.68,2016,Attacking an SRAM-Based PUF through Wearout,Q1.22 Q2.13 Q3.21 Q5.21 Q6.11 Q9.13,1,0
+10.1109/isvlsi49217.2020.00-10,2020,Molecular MUX-Based Physical Unclonable Functions,Q4.32,1,0
+10.1109/itc-asia71864.2026.11710904,2026,PUF Side-Channel Modeling Attack Based on Confidence Weighting of Response Repeatability,Q2.100,1,1
+10.1109/itoec.2018.8740432,2018,Research and Application of Physical Unclonable Functions,Q4.84,1,0
+10.1109/ivsw.2018.8494884,2018,Lightweight PUF-Based Authentication Protocol for IoT Devices,Q8.79,1,0
+10.1109/jiot.2020.3032518,2021,SRAM-PUF-Based Entities Authentication Scheme for Resource-Constrained IoT Devices,Q1.96 Q2.84 Q3.91 Q5.100 Q6.83 Q9.80,1,0
+10.1109/jproc.2014.2320516,2014,Physical Unclonable Functions and Applications: A Tutorial,Q4.67,1,0
+10.1109/jproc.2014.2331553,2014,Public Physical Unclonable Functions,Q4.13,1,0
+10.1109/jsen.2019.2934569,2019,Statistical Positioning Quality Metrics for Common Received Signal Strength-Based Positioning Techniques,Q8.95,0,0
+10.1109/jstqe.2023.3257741,2023,Non Fungible Gratings as Physical Unclonable Functions,Q4.57,1,0
+10.1109/la-cci58595.2023.10409488,2023,Identifying Physical Unclonable Functions Using Classifier Algorithms,Q4.81,1,0
+10.1109/latw.2015.7102498,2015,Design dependent SRAM PUF robustness analysis,Q1.13 Q2.7 Q3.13 Q5.1 Q6.5 Q9.8,1,1
+10.1109/lca.2026.3730505,2026,Establishing Confidence in Average Metrics,Q8.27,0,0
+10.1109/led.2021.3075427,2021,Physical Unclonable Functions Using Ferroelectric Tunnel Junctions,Q4.72,1,0
+10.1109/les.2026.3727320,2026,FedSRAM-PUF: Federated Bit-Error Correction for Reliable SRAM PUF Authentication,Q1.15 Q2.10 Q3.16 Q5.17 Q6.7 Q9.10,1,0
+10.1109/lssc.2018.2879216,2018,A Method to Improve Reliability in a 65-nm SRAM PUF Array,Q1.7 Q3.9 Q6.100 Q9.97,1,0
+10.1109/mlsd58227.2023.10303915,2023,Advancing Quality Metrics in Statistical Data Analysis,Q8.2,0,0
+10.1109/mocast.2018.8376646,2018,Aging monitoring in SRAM sense amplifiers,Q9.77,0,0
+10.1109/msp.2014.123,2014,Physical Unclonable Functions: A Primer,Q4.24,1,0
+10.1109/mtdt.2007.4547605,2007,"Variability, margins, and unpredictability: Dealing with uncertainty in SRAM design",Q5.44,0,0
+10.1109/mwscas48704.2020.9184688,2020,PUF Implementation and Application for Securing IoT Devices,Q8.70,1,0
+10.1109/mwscas67364.2026.11680937,2026,ECC-Free MCU-Based SRAM-PUF Reliability and Error-Tolerance Analysis,Q1.5 Q2.79 Q3.7 Q5.93 Q6.78 Q9.74,1,0
+10.1109/nca53618.2021.9685239,2021,Water- PUF: An Insider Threat Resistant PUF Enrollment Protocol Based on Machine Learning Watermarking,Q3.37,1,0
+10.1109/paine66113.2025.11320191,2025,Analysis of Temperature Effect on SRAM PUF for Low Cost Applications,Q2.90 Q3.99 Q5.6 Q6.88 Q9.85,1,1
+10.1109/paine71115.2026.11820000,2026,Encryption Using Physical Unclonable Functions,Q4.22,1,0
+10.1109/patmos.2018.8464143,2018,A Reliable PUF in a Dual Function SRAM,Q1.30 Q2.20 Q3.27 Q5.31 Q6.17 Q9.19,1,0
+10.1109/percomw.2017.7917639,2017,A PUF sensor: Securing physical measurements,Q3.92,1,1
+10.1109/percomw.2019.8730781,2019,Building Secure SRAM PUF Key Generators on Resource Constrained Devices,Q1.61 Q2.46 Q3.56 Q5.61 Q6.40 Q9.42,1,0
+10.1109/reconfig.2010.24,2010,Quantitative and Statistical Performance Evaluation of Arbiter Physical Unclonable Functions on FPGAs,Q4.2,1,1
+10.1109/sbcci55532.2022.9893248,2022,Protecting SRAM PUF from BTI Aging-based Cloning Attack,Q1.48 Q2.31 Q3.42 Q5.45 Q6.28 Q9.2,1,1
+10.1109/smacd58065.2023.10192122,2023,"A detailed, cell-by-cell look into the effects of aging on an SRAM PUF using a specialized test array",Q9.84,1,1
+10.1109/smicnd.2014.6966444,2014,Reliability enhanced SRAM bit-cells,Q1.66 Q3.61,0,0
+10.1109/tcad.2013.2296525,2014,Statistical Analysis of MUX-Based Physical Unclonable Functions,Q4.1,1,1
+10.1109/tcad.2024.3449570,2024,Enhancing SRAM-Based PUF Reliability Through Machine Learning-Aided Calibration Techniques,Q1.6 Q2.81 Q3.8 Q5.97 Q6.80 Q9.76,1,0
+10.1109/tcad.2025.3607132,2026,On the Evaluation of FPGA-Based Physical Unclonable Functions,Q4.18,1,1
+10.1109/tcsii.2021.3099010,2022,A High Reliable SRAM-Based PUF With Enhanced Challenge-Response Space,Q1.94 Q2.82 Q3.89 Q5.98 Q6.81 Q9.78,1,0
+10.1109/tetc.2026.3696088,2026,Blockchain-Enhanced PUF Authentication for IoT Devices,Q8.33,1,0
+10.1109/tifs.2018.2791341,2018,Spatial Correlation Analysis on Physical Unclonable Functions,Q4.86,1,0
+10.1109/tifs.2019.2895552,2019,Secret-Key Capacity Regions for Multiple Enrollments With an SRAM-PUF,Q1.99 Q2.86 Q3.94 Q6.85 Q9.82,1,0
+10.1109/tns.2009.2034661,2010,Design and Experimental Validation of Radiation Hardened by Design SRAM Cells,Q5.58,0,0
+10.1109/tns.2014.2311697,2014,SRAM Alpha-SER Estimation From Word-Line Voltage Margin Measurements: Design Architecture and Experimental Results,Q5.39,0,0
+10.1109/tns.2021.3126587,2022,Reliability Improvement on SRAM Physical Unclonable Function (PUF) Using an 8T Cell in 28 nm FDSOI,Q1.33 Q3.30,1,0
+10.1109/trustcom.2015.448,2015,Implementing Authentication Systems Based on Physical Unclonable Functions,Q4.95,1,0
+10.1109/tvlsi.2015.2501900,2015,Incorporating Process Variations Into SRAM Electromigration Reliability Assessment Using Atomic Flux Divergence,Q1.82,0,0
+10.1109/tvlsi.2017.2733531,2017,Poly-Si-Based Physical Unclonable Functions,Q4.38,1,0
+10.1109/vlsi-dat.2017.7939688,2017,Analysis and reduction of SRAM PUF Bit Error Rate,Q1.53 Q2.36 Q3.49 Q5.51 Q6.33 Q9.35,1,0
+10.1109/vlsi-dat52063.2021.9427315,2021,A Reliable Near-Threshold Voltage SRAM-Based PUF Utilizing Weight Detection Technique,Q6.94 Q9.90,1,0
+10.1109/vlsi.design.2010.88,2010,FinFET SRAM Design,Q5.81,0,0
+10.1109/vlsid.2013.212,2013,Hardware-corroborated Variability-Aware SRAM Methodology,Q5.94,0,0
+10.1109/vlsid60093.2024.00095,2024,SDR-PUF: Sequence-Dependent Reconfigurable SRAM PUF with an Exponential CRP Space,Q1.24 Q2.15 Q3.23 Q5.25 Q6.13 Q9.15,1,1
+10.1109/wicom.2007.1287,2007,Assuring Process Quality with a Preset Confidence Probability via Quality-Oriented Statistical Tolerancing,Q8.31,0,0
+10.1109/wifs.2010.5711445,2010,Differential template attacks on PUF enabled cryptographic devices,Q8.80,1,0
+10.1109/wifs53200.2021.9648377,2021,Quality of Service Guarantees for Physical Unclonable Functions,Q4.92,1,0
+10.1109/wimob50308.2020.9253432,2020,Innovative Dynamic SRAM PUF Authentication for Trusted Internet of Things,Q1.77 Q2.64 Q3.72 Q5.76 Q6.57 Q9.59,1,0
+10.1109/wispnet.2016.7566095,2016,Study of different silicon Physical Unclonable Functions,Q4.76,1,0
+10.1109/zinc65316.2025.11103559,2025,An Evaluation of LM35 Temperature Sensors as Physical Unclonable Functions,Q4.25,1,1
+10.1111/j.1541-0420.2009.01298.x,2010,Statistical Metrics for Quality Assessment of High‐Density Tiling Array Data,Q8.50,0,0
+10.1111/j.1740-8261.2008.01503.x,2008,STATISTICAL BRIEFING: CONFIDENCE INTERVALS,Q8.36,0,0
+10.1111/j.1742-1241.1988.tb08629.x,1988,Statistical significance and confidence intervals,Q8.86,0,0
+10.1111/test.12213,2020,Statistical edutainment with confidence,Q8.39,0,0
+10.1117/12.2649482,2022,A fuzzy extraction based on soft decision for SRAM PUF,Q1.65 Q2.50 Q3.60 Q5.64 Q6.44 Q9.46,1,0
+10.1117/12.3081615,2026,Photoacoustic imaging for physical unclonable functions,Q4.28,1,1
+10.1126/sciadv.abm4106,2022,Genetic physical unclonable functions in human cells,Q4.69,1,0
+10.1126/sciadv.aed3987,2026,Atomic-scale physical unclonable functions in solids,Q4.79,1,0
+10.1136/bjo.74.2.128-a,1990,Statistics with Confidence: Confidence Intervals and Statistical Guidelines,Q8.64,0,0
+10.1136/bmj.b3401,2009,Statistical significance and confidence intervals,Q8.97,0,0
+10.1136/bmj.e2238,2012,Confidence intervals and statistical significance,Q8.81,0,0
+10.1136/gut.30.10.1439-a,1989,Statistics with confidence - confidence intervals and statistical guidelines,Q8.55,0,0
+10.1136/jcp.42.12.1315-c,1989,Statistics with Confidence. Confidence Intervals and Statistical Guidelines,Q8.58,0,0
+10.1136/jmg.27.1.71,1990,Statistics with Confidence. Confidence Intervals and Statistical Guidelines,Q8.56,0,0
+10.1137/1.9781611971149.ch12,1998,12. Partially Balanced Incomplete Block Designs,Q7.51,0,0
+10.1142/9789812701091_0004,2005,Balanced Incomplete Block Designs — Analysis and Combinatorics,Q7.75,0,0
+10.1142/9789812701091_0005,2005,Balanced Incomplete Block Designs — Applications,Q7.29,0,0
+10.1142/9789812701091_0008,2005,Partially Balanced Incomplete Block Designs,Q7.24,0,0
+10.1142/9789814522540_0006,2013,Balanced Incomplete Block Designs,Q7.6,0,0
+10.1142/s0218126616400016,2015,Efficient Evaluation of Physical Unclonable Functions Using Entropy Measures,Q4.21,1,1
+10.1142/s0219749912500013,2012,Quantum readout of Physical Unclonable Functions,Q4.48,1,1
+10.1145/1687399.1687516,2009,"Yield estimation of SRAM circuits using ""Virtual SRAM Fab""",Q5.80,0,0
+10.1145/1866307.1866335,2010,Modeling attacks on physical unclonable functions,Q4.35,1,0
+10.1145/2517300.2528524,2013,Physical unclonable functions,Q4.5,1,0
+10.1145/2559636.2563721,2014,Confidence metrics improve human-autonomy integration,Q8.48,0,0
+10.1145/2714576.2714588,2015,Systematic Low Leakage Coding for Physical Unclonable Functions,Q4.96,1,0
+10.1145/2744769.2744791,2015,Adaptive characterization and emulation of delay-based physical unclonable functions using statistical models,Q4.53,1,1
+10.1145/2800986.2801010,2015,Improving the Statistical Variability of Delay-based Physical Unclonable Functions,Q4.16,1,1
+10.1145/2976749.2978295,2016,MEMS Gyroscopes as Physical Unclonable Functions,Q4.27,1,0
+10.1145/2995289.2995293,2016,Online Reliability Testing for PUF Key Derivation,Q3.97,1,0
+10.1145/3031836.3031839,2017,Large scale characterization of SRAM on infineon XMC microcontrollers as PUF,Q1.92 Q2.78 Q3.86 Q5.92 Q6.77 Q9.73,1,0
+10.1145/3545947.3569617,2022,Increase Your Statistical Confidence,Q8.41,0,0
+10.1145/3591464,2023,Physical Unclonable Functions (PUF) for IoT Devices,Q4.71 Q8.37,1,0
+10.1145/3605769.3623997,2023,Physical Unclonable Functions: The First Fifty Years,Q4.73,1,0
+10.1145/3649329.3658246,2024,S2RAM PUF: An Ultra-low Power Subthreshold SRAM PUF with Zero Bit Error Rate,Q1.39 Q2.26 Q3.36 Q5.37 Q6.23 Q9.25,1,0
+10.1145/3705677.3705691,2024,Evaluation of Microcontroller-Based SRAM PUF and the Authentication Scheme,Q1.64 Q2.47 Q3.59 Q5.63 Q6.43 Q9.45,1,1
+10.1145/3768725.3768731,2025,SRAM-based PUF Implementation and Bias Patterns on AMD Xilinx UltraScale+ FPGAs,Q2.98 Q6.92 Q9.88,1,0
+10.1149/06905.0141ecst,2015,(Invited) Variability in FinFET SRAM Cells,Q5.95,0,0
+10.1149/ma2015-02/18/827,2015,(Invited) Variability in FinFET SRAM Cells,Q5.90,0,0
+10.11648/j.ajtas.20231205.13,2023,Residual Reduced Balanced Incomplete Block Design,Q7.54,0,0
+10.1177/0008068319500405,1950,Problems in Partially Balanced Incomplete Block Designs,Q7.64,0,0
+10.1177/0008068319860306,1986,Construction of Nested Balanced Incomplete Block Designs,Q7.69,0,0
+10.1177/014662168100500115,1981,Balanced Incomplete Block Designs for Inter-Rater Reliability Studies,Q7.1,0,0
+10.1201/9781003167105,2021,Statistical Trend Analysis of Physically Unclonable Functions,Q4.42,1,1
+10.1201/9781439894903-9,2010,Balanced incomplete block designs,Q7.3,0,0
+10.1201/b10934-13,2011,Constructing Balanced Incomplete Block Designs,Q7.31,0,0
+10.1201/b12336-16,2010,Balanced Incomplete Block Designs,Q7.11,0,0
+10.1214/aoms/1177693259,1971,An Improved Inequality for Balanced Incomplete Block Designs,Q7.95,0,0
+10.1214/aoms/1177697740,1969,A Note on Balanced Incomplete Block Designs,Q7.78,0,0
+10.1214/aoms/1177698428,1968,A Series of Balanced Incomplete Block Designs,Q7.61,0,0
+10.1214/aoms/1177698985,1967,On Obtaining Balanced Incomplete Block Designs from Partially Balanced Association Schemes,Q7.97,0,0
+10.1214/aoms/1177699279,1966,Inductive Methods for Balanced Incomplete Block Designs,Q7.79,0,0
+10.1214/aoms/1177700182,1965,A Balanced Incomplete Block Design,Q7.32,0,0
+10.1214/aoms/1177704988,1961,An Inequality for Balanced Incomplete Block Designs,Q7.70,0,0
+10.1214/aoms/1177705921,1960,An Inequality for Balanced Incomplete Block Designs,Q7.65,0,0
+10.1214/aoms/1177728433,1955,Balanced Incomplete Block Designs and Tactical Configurations,Q7.60,0,0
+10.1214/aos/1176343246,1975,Resistance of Balanced Incomplete Block Designs,Q7.49,0,0
+10.1214/aos/1176343593,1976,Robustness of Balanced Incomplete Block Designs,Q7.37,0,0
+10.1214/aos/1176348264,1991,On the Balanced Incomplete Block Design for Rankings,Q7.100,0,0
+10.12732/ijam.v38i1s.16,2025,DESIGN AND IMPLEMENTATION OF SRAM ARCHITECTURE FOR MULTISTAGE RING OSCILLATOR PUF AND READ-CURRENT DISCHARGE-BASED PUF,Q1.91 Q2.73 Q3.82 Q5.19 Q6.73 Q9.68,1,0
+10.1351/goldbook.08040,2025,repeatability condition of measurement,Q2.51,0,0
+10.1364/bgppm.2022.bth3a.1,2022,Physical Unclonable Functions based on random gratings,Q4.61,1,0
+10.1364/eceoc.2026.th2_a1,2026,Quantum Physical Unclonable Functions: Foundations and Applications,Q4.78,1,0
+10.1364/jocn.489889,2023,Optical identification using physical unclonable functions,Q4.40,1,0
+10.1364/laop.2022.th1a.5,2022,Physical Unclonable Functions based on random gratings,Q4.54,1,0
+10.1364/pvled.2022.pvm3h.5,2022,Variability in image quality assessment metrics with different image capturing devices,Q8.63,0,0
+10.1371/journal.pone.0142189,2015,Intra- and Intersession Repeatability of an Optical Quality and Intraocular Scattering Measurement System in Children,Q2.93,0,0
+10.14569/ijacsa.2025.0160273,2025,Lightweight Parabola Chaotic Keyed Hash Using SRAM-PUF for IoT Authentication,Q1.98 Q2.89 Q3.96 Q6.86 Q9.83,1,0
+10.1501/commua1_0000000456,1995,Geometrical approach to balanced incomplete block designs,Q7.82,0,0
+10.1504/ijcse.2019.100242,2019,A novel computational model for SRAM PUF min-entropy estimation,Q1.69 Q2.55 Q3.64 Q5.5 Q6.48 Q9.50,1,1
+10.1504/ijes.2017.086136,2017,Designing an SRAM PUF-based secret extractor for resource-constrained devices,Q1.93 Q2.80 Q3.88 Q5.96 Q6.79 Q9.75,1,0
+10.1515/9783111087139-011,2026,23511 Assessment of reliability in measurement,Q1.78,0,0
+10.1515/phr-2015-0009,2015,Measurement System Reliability Assessment,Q1.25,0,0
+10.15584/eti.2017.3.40,2017,Quality Assessment of Resampled Digital Images by Statistical Metrics,Q8.21,0,0
+10.1563/aaid-joi-d-20-00160,2022,Intra- and Interexaminer Repeatability of Diagnostic Peri-Implant Clinical Measurement: A Pilot Study,Q2.44,0,0
+10.1587/elex.14.20170551,2017,A highly reliable butterfly PUF in SRAM-based FPGAs,Q1.52 Q2.35 Q3.48 Q5.50 Q6.32 Q9.34,1,0
+10.1587/elex.16.20190296,2019,Power-up control techniques for reliable SRAM PUF,Q1.36 Q2.25 Q3.32 Q5.36 Q6.21 Q9.23,1,0
+10.2118/0106-0026-jpt,2006,Guest Editorial: Interpreting Reliability Metrics With Confidence,Q8.90,0,0
+10.21203/rs.3.rs-3290189/v1,2023,Accelerated Aging Effects on SRAM PUF reliability at various Temperature and Voltage conditions,Q1.9 Q3.11 Q9.5,1,1
+10.21275/sr22511195043,2022,Enhanced Hamming Codes on SRAM based FPGA for Space Applications,Q2.39,0,0
+10.2139/ssrn.5028066,2024,3d Spatial Hierarchical Physical Unclonable Functions Labels,Q4.70,1,0
+10.2139/ssrn.7536641,2026,CellTrust-PUF: Environment-Calibrated Stable-Cell Selection for Reliable SRAM PUF Key Reconstruction,Q1.26 Q2.16 Q3.24 Q5.27 Q6.14 Q9.16,1,0
+10.21437/icslp.2002-418,2002,Confidence metrics for speaker identification,Q8.28,0,0
+10.2172/10117706,1995,Environmental surveillance master sampling schedule,Q6.69,0,0
+10.2172/10130908,1993,Environmental surveillance master sampling schedule,Q6.61,0,0
+10.2172/10146494,1994,Environmental surveillance master sampling schedule,Q6.70,0,0
+10.2172/205050,1996,Environmental surveillance master sampling schedule,Q6.65,0,0
+10.2172/2430119,2023,Confidence Calibration Metrics,Q8.5,0,0
+10.2172/5896989,1992,Environmental surveillance master sampling schedule,Q6.60,0,0
+10.2172/6254784,1991,Environmental surveillance master sampling schedule,Q6.68,0,0
+10.2172/6468895,1993,Environmental surveillance master sampling schedule,Q6.64,0,0
+10.2172/650224,1997,Environmental surveillance master sampling schedule,Q6.72,0,0
+10.2174/978160805170011001010310,2010,Quality Metrics,Q8.61,0,0
+10.22331/q-2021-06-15-475,2021,Quantum Physical Unclonable Functions: Possibilities and Impossibilities,Q4.87,1,0
+10.2307/1266396,1965,Balanced Sets of Balanced Incomplete Block Designs of Block Size Three,Q7.34,0,0
+10.2307/1418361,1952,Statistical versus Intuitive Confidence,Q8.45,0,0
+10.2307/2034618,1963,On Incomplete and Balanced Incomplete Block Designs,Q7.15,0,0
+10.2307/2335039,1967,Nested Balanced Incomplete Block Designs,Q7.20,0,0
+10.2307/2335598,1981,Nearly Balanced Incomplete Block Designs,Q7.18,0,0
+10.2307/2528250,1965,Group Screening Utilizing Balanced and Partially Balanced Incomplete Block Designs,Q7.86,0,0
+10.2307/2982808,1990,Statistics with Confidence: Confidence Intervals and Statistical Guidelines.,Q8.51,0,0
+10.23919/date48585.2020.9116353,2020,Long-term Continuous Assessment of SRAM PUF and Source of Random Numbers,Q1.16 Q6.96 Q9.92,1,0
+10.23919/jcin.2019.9005433,2019,Physical Unclonable Functions for IoT Device Authentication,Q4.82,1,0
+10.23919/sispad.2017.8085316,2017,Implementing physical unclonable functions using PCM arrays,Q4.64,1,0
+10.3233/ais-210325,2022,Refillable PUF authentication protocol for constrained devices,Q8.43,1,0
+10.32388/hhna93,2020,Statistical Confidence,Q8.6,0,0
+10.32614/cran.package.pbibd,2016,PBIBD: Partially Balanced Incomplete Block Designs,Q7.44,0,0
+10.32917/hmj/1206139555,1963,Analysis of partially balanced incomplete block designs,Q7.90,0,0
+10.33778/kcsa.2025.25.3.069,2025,Experimental Study on Power Ramp-up Time Effects in SRAM PUF Implementations,Q5.16 Q9.100,1,0
+10.3390/app142110026,2024,Enhancing the SRAM PUF with an XOR Gate,Q1.27 Q2.17 Q3.25 Q5.28 Q6.15 Q9.17,1,0
+10.3390/app9050991,2019,Chaos-Based Physical Unclonable Functions,Q4.20,1,0
+10.3390/cryptography1030017,2017,Leveraging Distributions in Physical Unclonable Functions,Q4.29,1,1
+10.3390/electronics10121479,2021,Estimation during Design Phases of Suitable SRAM Cells for PUF Applications Using Separatrix and Mismatch Metrics,Q5.10,1,1
+10.3390/electronics11010135,2022,SRAM-Based PUF Reliability Prediction Using Cell-Imbalance Characterization in the State Space Diagram,Q1.19 Q3.19,1,0
+10.3390/electronics11040653,2022,Strong PUF Enrollment with Machine Learning: A Methodical Approach,Q3.44,1,0
+10.3390/electronics11213493,2022,Method for Improving the Reliability of SRAM-Based PUF Using Convolution Operation,Q1.8 Q3.10 Q9.99,1,0
+10.3390/electronics11234028,2022,True Random Number Generation Capability of a Ring Oscillator PUF for Reconfigurable Devices,Q8.8,1,0
+10.3390/electronics13020309,2024,A Reconfigurable SRAM CRP PUF with High Reliability and Randomness,Q1.1 Q2.54 Q3.3 Q5.68 Q6.47 Q9.49,1,0
+10.3390/electronics13020351,2024,Lightweight Strong PUF for Resource-Constrained Devices,Q8.34,1,0
+10.3390/electronics14081510,2025,Comprehensive Investigation of Security and Quality Metrics for Lightweight Double Arbiter PUF on FPGAs: Design and Analysis,Q8.67,1,1
+10.3390/electronics15204793,2026,SRAM-PUF Response Recovery and Key Reconstruction for Intelligent Metering Terminals,Q1.84 Q2.69 Q3.78 Q5.83 Q6.63 Q9.63,1,0
+10.3390/electronics9091498,2020,A Novel SRAM PUF Stability Improvement Method Using Ionization Irradiation,Q1.68 Q2.53 Q3.62 Q5.67 Q6.46 Q9.48,1,0
+10.3390/jlpea6030016,2016,Sizing of SRAM Cell with Voltage Biasing Techniques for Reliability Enhancement of Memory and PUF Functions,Q1.37 Q3.33,1,0
+10.3390/mi15040552,2024,Secure ECDSA SRAM-PUF Based on Universal Single/Double Scalar Multiplication Architecture,Q6.98 Q9.95,1,0
+10.3390/s21248415,2021,Security Analysis of Machine Learning-Based PUF Enrollment Protocols: A Review,Q3.100,1,0
+10.3390/stats2030024,2019,Confidence Sets for Statistical Classification,Q8.85,0,0
+10.3390/stats2040030,2019,Confidence Sets for Statistical Classification (II): Exact Confidence Sets,Q8.83,0,0
+10.36227/techrxiv.171172842.27972652/v1,2024,Boosted PUF: Boosting Efficiency and Resilience in Configurable RO PUF for IoT Devices,Q8.47,1,0
+10.36227/techrxiv.173496514.49262345/v1,2024,SRAM Alpha-SER estimation from word-line voltage margin measurements: Design architecture and experimental results,Q5.38,0,0
+10.36227/techrxiv.173747635.56970297/v1,2025,Estimation during Design Phases of Suitable SRAM Cells for PUF Applications Using Separatrix and Mismatch Metrics,Q5.8,1,1
+10.36227/techrxiv.173747639.98468110/v1,2025,SRAM-Based PUF Reliability Prediction Using Cell-Imbalance Characterization in the State Space Diagram,Q1.17 Q3.18,1,0
+10.36227/techrxiv.173835378.80876925/v1,2025,Bit-Cell Selection Analysis for embedded SRAM-based PUF,Q1.54 Q2.37 Q3.50 Q5.52 Q6.34 Q9.36,1,0
+10.3724/sp.j.1146.2011.01249,2013,Multiple Frequency Slots Based Physical Unclonable Functions,Q4.77,1,0
+10.3850/9783981537079_0791,2016,Current based PUF Exploiting Random Variations in SRAM Cells,Q1.46 Q2.29 Q3.41 Q5.42 Q6.26 Q9.29,1,0
+10.3928/1081-597x-20020901-14,2002,Measurement Repeatability of Corneal Aberrations,Q2.88,0,0
+10.4135/9781071812082.n35,2022,Balanced Incomplete Block Designs,Q7.10,0,0
+10.4135/9781412986069.n8,1988,Balanced-Incomplete Block Designs,Q7.13,0,0
+10.4153/cjm-1954-005-4,1954,An Embedding Theorem for Balanced Incomplete Block Designs,Q7.99,0,0
+10.4153/cjm-1954-032-6,1954,A Note on Balanced Incomplete Block Designs,Q7.76,0,0
+10.4153/cjm-1964-062-x,1964,On Covering of Balanced Incomplete Block Designs,Q7.63,0,0
+10.4153/cmb-1964-050-0,1964,Block Intersections in Balanced Incomplete Block Designs,Q7.33,0,0
+10.4236/ojs.2023.136040,2023,Construction of Non-Symmetric Balanced Incomplete Block Design through Combination of Symmetric Disjoint Balanced Incomplete Block Designs,Q7.57,0,0
+10.4324/9780203946985-13,2007,Confidence intervals and statistical significance,Q8.87,0,0
+10.4324/9781003496779-10,2024,Quality Metrics,Q8.62,0,0
+10.5013/ijssst.a.19.04.06,2018,Statistical Analysis of Arbiter Physical Unclonable Functions Using Reliable and Secure Transmission Gates,Q4.51,1,1
+10.5120/3423-4772,2011,Statistical Stream Metrics for Software Quality,Q8.1,0,0
+10.5121/acij.2012.3214,2012,Physical Unclonable Function (PUF) Based Random Number Generator,Q8.75,1,0
+10.5121/csit.2017.71804,2017,Software Quality Improvement Through Statistical Analysis on Process Metrics,Q8.18,0,0
+10.5121/ijnsa.2011.3303,2011,On Design of PUF-Based Random Number Generators,Q8.72,1,0
+10.5121/ijsea.2018.9107,2018,Statistical Analysis of Metrics for Software Quality Improvement,Q8.9,0,0
+10.51952/9781529250893.ch002,2026,Market Devices: Quality Standards and Impact Metrics,Q8.3,0,0
+10.5220/0013314100003899,2025,X-Ray Radiation Effects on SRAM-Based TRNG and PUF,Q1.73 Q2.60 Q3.70 Q5.72 Q6.52 Q9.54,1,0
+10.53070/bbd.2027695,2026,Performance Evaluation of Steganogan Using Hybrid Image Datasets and Statistical Quality Metrics,Q8.94,0,0
+10.56687/9781529250893-008,2026,2 Market Devices: Quality Standards and Impact Metrics,Q8.10,0,0
+10.5694/j.1326-5377.1986.tb112339.x,1986,Statistical significance and confidence intervals,Q8.92,0,0
+10.5694/j.1326-5377.1989.tb139662.x,1989,Statistics with confidence. Confidence intervals and statistical guidelines,Q8.59,0,0
+10.5772/intechopen.1004363,2024,Constant Block-Size with Constant Sum-Block Partially Balanced Incomplete Block Designs,Q7.96,0,0
+10.5958/2320-3226.2018.00031.0,2018,Variance balanced incomplete block designs,Q7.30,0,0
+10.6028/nbs.bss.129,1980,Cost estimation and cost variability in residential rehabilitation,Q5.33,0,0
+10.7465/jkdi.2015.26.2.347,2015,Projection analysis for balanced incomplete block designs,Q7.72,0,0
+10.7873/date.2014.082,2014,ARO-PUF: An aging-resistant ring oscillator PUF design,Q9.24,1,1
+10.7873/date.2014.363,2014,Physical vulnerabilities of Physically Unclonable Functions,Q4.34,1,0
+10.7873/date2014.082,2014,ARO-PUF: An aging-resistant ring oscillator PUF design,Q9.26,1,1
+10.7873/date2014.363,2014,Physical vulnerabilities of Physically Unclonable Functions,Q4.45,1,0
+10.9734/ajpas/2023/v24i3524,2023,Derived Reduced Balanced Incomplete Block Design,Q7.50,0,0

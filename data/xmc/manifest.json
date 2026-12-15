@@ -1,0 +1,26 @@
+{
+  "readings2015.tar.gz00": {
+    "sha256": "659e1abe65fb13bf8154cb3e27cdccc0b017b018e3cff3b94dfc979bc4200584",
+    "bytes": 765907885
+  },
+  "readings2015.tar.gz01": {
+    "sha256": "96244515cb8034ad763cdf9a5ae7e469151a00b31e31b3dd11b067f4c4a9c990",
+    "bytes": 765907885
+  },
+  "readings2015.tar.gz02": {
+    "sha256": "72c1043e0fbe6ab00321e782e1cb382b15dd83207612cc945c841bdc60997808",
+    "bytes": 765907885
+  },
+  "readings2016.tar.gz00": {
+    "sha256": "3d26128cdc742ca8f059fbe249a3e5a6243cd578c1499d6b05c2990c6f57c7f0",
+    "bytes": 761803424
+  },
+  "readings2016.tar.gz01": {
+    "sha256": "3684f8e3160c21ecd28d5845323a30e9c84324a161223343513dc024c72ad53d",
+    "bytes": 761803424
+  },
+  "readings2016.tar.gz02": {
+    "sha256": "94b47f88f6dcb24b26785ab6c9f3755708bcb4e5be4fde6284d8a26973e3319e",
+    "bytes": 761803424
+  }
+}

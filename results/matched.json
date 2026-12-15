@@ -1,0 +1,17 @@
+{
+  "design": "daily_cycles",
+  "boards": 72,
+  "dates_per_board": 2,
+  "days": 9,
+  "boards_per_day": 16,
+  "unique_cycles": 20160,
+  "cycles_per_draw": 8,
+  "seed": 20261239,
+  "replications": 50000,
+  "board_var_pp2": 0.006240894569205722,
+  "date_var_pp2": 0.0007801436652514158,
+  "interaction_var_pp2": 0.0018222748855829304,
+  "rmse_pp": 0.09403889152919694,
+  "mc_rmse_pp": 0.09403811868361318,
+  "mc_p95_abs_error_pp": 0.18381080425605614
+}

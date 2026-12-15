@@ -1,0 +1,17 @@
+{
+  "stm_one": 31372,
+  "stm_five_plus": 30745,
+  "xmc_one": 40301,
+  "owned_boards": 0,
+  "monthly_reference": 1939429,
+  "days_per_month": 22,
+  "participation": 0.5,
+  "hours_per_day": 8,
+  "setup_min": 30,
+  "staff_fraction": 0.05,
+  "equipment_per_hour": 0,
+  "fixed_overhead": 0,
+  "stm_seconds": 1028.5714285714287,
+  "xmc_seconds": 19.57,
+  "xmc_hours_per_day": 24
+}

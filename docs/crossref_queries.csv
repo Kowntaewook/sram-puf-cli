@@ -1,0 +1,10 @@
+id,query_title,returned,url
+1,SRAM PUF reliability measurement assessment,100,https://api.crossref.org/works?query.title=SRAM+PUF+reliability+measurement+assessment&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+2,SRAM PUF intra hamming repeatability measurement,100,https://api.crossref.org/works?query.title=SRAM+PUF+intra+hamming+repeatability+measurement&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+3,SRAM PUF number of measurements reliability enrollment,100,https://api.crossref.org/works?query.title=SRAM+PUF+number+of+measurements+reliability+enrollment&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+4,physical unclonable functions statistical evaluation sample size,100,https://api.crossref.org/works?query.title=physical+unclonable+functions+statistical+evaluation+sample+size&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+5,SRAM PUF estimation variability experimental design cost,100,https://api.crossref.org/works?query.title=SRAM+PUF+estimation+variability+experimental+design+cost&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+6,SRAM PUF measurement sampling schedule,100,https://api.crossref.org/works?query.title=SRAM+PUF+measurement+sampling+schedule&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+7,PUF reliability balanced incomplete block,100,https://api.crossref.org/works?query.title=PUF+reliability+balanced+incomplete+block&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+8,PUF quality metrics number devices statistical confidence,100,https://api.crossref.org/works?query.title=PUF+quality+metrics+number+devices+statistical+confidence&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
+9,SRAM PUF longitudinal aging readouts,100,https://api.crossref.org/works?query.title=SRAM+PUF+longitudinal+aging+readouts&filter=until-pub-date%3A2026-12-16&rows=100&select=DOI%2Ctitle%2Cpublished
