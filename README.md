@@ -1,6 +1,8 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-이 CLI로 주어진 판독 횟수와 예산 안에서 보드 수와 보드당 측정 횟수의 조합을 비교할 수 있습니다. 2026년 12월 16일에 STM32와 XMC4500의 공개 측정 기록을 재분석한 결과를 바탕으로 합니다.
+전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
+
+실제 활용 사례로 [NXP의 LPC55Sxx](https://www.nxp.com/docs/en/application-note/AN12324.pdf#page=3)는 SRAM 시작 패턴과 보조 정보를 이용해 장치 고유의 루트 키를 만듭니다. 여기서 분석하는 두 자료로는 암호 키의 안전성이나 복원 성공률을 판단할 수 없습니다. 이 도구는 전력 부채널 신호나 디지털 증거를 분석하지 않습니다.
 
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
@@ -10,13 +12,33 @@
 
 ```sh
 python3 puf.py compare
+python3 puf.py bias
+python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
 python3 puf.py optimize --help
 ```
 
-기본 설정에서는 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
+## 첫 부팅 기록 선택과 적응형 종료
+
+`bias`와 `adaptive`는 보드당 101회 기록이 있는 XMC4500의 두 연도 자료를 사용합니다. 101회에서 만들 수 있는 모든 회차 쌍의 평균을 기준으로 채점합니다. 기존 `compare`와 `optimize`는 선택한 9회 안의 평균을 기준으로 하므로 오차를 직접 비교하지 마세요.
+
+```sh
+python3 puf.py bias --chip XMC2016 --all-designs --format csv
+python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4 --trials 50000 --seed 20261216
+python3 puf.py adaptive --target-rmse 0.2 --format json
+```
+
+- `bias`는 후보 회차 중 1번만 2번으로 교체합니다. 48대 × 3회 균형 배정에서 추정 오차(RMSE)가 2015년 38.36%, 2016년 23.71% 감소했습니다. 이 수치는 추정 정확도의 변화입니다. 칩 자체의 불일치율이 줄었다는 뜻은 아닙니다.
+- `adaptive`는 24대와 36대에서 보드를 더 측정할지 결정하며 최대 48대까지 진행합니다. 목표 RMSE의 단위는 퍼센트포인트(%p)입니다. 기본값은 0.4%p, 연도별 10,000회 모의실험입니다. `--chip`을 생략하면 두 연도를 모두 보여 줍니다.
+- 2015년 자료의 편향을 종료 기준에 반영해 2016년 자료에서 5만 회 모의실험을 했습니다. 2번 기록부터 사용하고 목표를 0.4%p로 두면 **평균 33.70대에서 종료했고 RMSE는 0.3435%p**였습니다. 개별 실험의 21.54%는 절대오차가 목표를 넘었습니다. 종료 기준은 정확도를 보장하지 않습니다.
+
+[실험 설계와 한계](docs/boot.md) · [첫 기록 교체 결과](results/boot_bias.csv) · [종료 기준별 결과](results/adaptive.csv)
+
+## 예산별 측정 설계
+
+`optimize`는 기본 설정에서 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
 
 ```sh
 python3 puf.py optimize --chip XMC2016 --budget 2000000 --owned 6 --reads 120
@@ -33,7 +55,7 @@ python3 puf.py compare --all-windows --format csv > comparison.csv
 - 결과는 표, CSV 또는 JSON 형식으로 표준 출력에 표시합니다. 실행할 때마다 미리 계산한 설계별 평균제곱근오차(RMSE)와 입력한 비용 조건을 바탕으로 최적 조합을 선택합니다.
 - 종료 코드는 성공 시 `0`, 가능한 조합이 없을 때 `1`, 옵션이 잘못된 경우 `2`입니다. `--chip all`을 사용하면 한 자료에서라도 가능한 조합이 있을 때 `0`을 반환합니다.
 
-## 주요 결과
+## 9회 기준 측정 설계 결과
 
 판독 기록을 총 144개로 맞추고 회차 쌍을 균등하게 배정했습니다. STM32에서는 **72대 × 2회**일 때 추정 오차가 가장 작았습니다. XMC의 경우 두 해 모두 주 분석 구간에서 **48대 × 3회**일 때 추정 오차가 가장 작았습니다.
 
@@ -49,10 +71,12 @@ STM32에서는 측정 날짜를, XMC에서는 재부팅 순번을 기준으로 �
 
 ```sh
 python3 -S -m unittest discover -s tests -p test_cli.py -v
+python3 -S -m unittest discover -s tests -p test_boot.py -v
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
 .venv/bin/python src/replicate.py
+.venv/bin/python src/export_boot.py
 .venv/bin/python src/diagnostics.py
 .venv/bin/python src/cost.py
 .venv/bin/python src/plots.py
@@ -60,7 +84,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-위 명령어를 실행하면 `results/`와 `figures/`의 파일이 갱신됩니다. 문서와 집계 결과는 2026년 12월 16일 기준입니다.
+위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `results/`와 `figures/`의 파일이 갱신됩니다. 문서와 집계 결과는 2026년 12월 16일 기준입니다.
 
 ## 원자료부터 다시 만들기
 

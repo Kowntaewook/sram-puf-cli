@@ -9,6 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parent
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(ROOT/'src'))
+import boot
 import cost
 
 CHIPS=('STM32','XMC2015','XMC2016')
@@ -77,6 +78,40 @@ def compare(fmt,all_windows):
         print(f"  72 × 2 작업량 일치 비교  상대 오차 감소 {float(r['balanced_reduction_vs_cycles_pct']):+.4f}%")
     print('\nSTM32는 날짜, XMC는 재부팅 순번입니다. 자료별 9개 회차 평균을 기준으로 합니다.')
 
+def print_bias(rows):
+    print('101회 전체 평균 기준 · 첫 기록을 1번에서 2번으로 교체합니다.')
+    print('자료       보드 × 회차  배정          편향(%p) 전 → 후         RMSE(%p) 전 → 후     감소율')
+    for r in rows:
+        print(f"{r['chip']}    {r['boards']:2} × {r['k']}     {label(r):<8}"
+              f"  {r['spread_bias_pp']:+.4f} → {r['no_first_bias_pp']:+.4f}       "
+              f"{r['spread_rmse_pp']:.4f} → {r['no_first_rmse_pp']:.4f}    "
+              f"{r['reduction_pct']:.2f}%")
+
+
+def print_replay(rows):
+    names = {'fixed24':'고정 24', 'fixed36':'고정 36', 'fixed48':'고정 48',
+             'se_only':'표준오차', 'adaptive':'편향 반영'}
+    last = None
+    for r in rows:
+        if r['chip'] != last:
+            last = r['chip']
+            prior = '2015년 → 2016년' if last == 'XMC2016' else '2016년 → 2015년 역방향 분석'
+            print(f"\n{last} · {prior} · 전체 평균 {r['reference_pct']:.4f}% · "
+                  f"목표 {r['target_rmse_pp']:g}%p · {r['trials']:,}회 · 시드 {r['seed']}")
+            print('첫 기록  종료 규칙    평균 대수  조기 종료  48대 미충족   편향     표준편차   RMSE    절대오차 초과   평균 비용(원)')
+        first = '1번' if r['window'] == 'spread' else '2번'
+        early = '-' if r['early_stop_pct'] is None else f"{r['early_stop_pct']:.1f}%"
+        failed = '-' if r['cap_unmet_pct'] is None else f"{r['cap_unmet_pct']:.1f}%"
+        name = names[r['policy']]
+        name += ' ' * (9 - sum(1 if ch.isascii() else 2 for ch in name))
+        print(f"  {first}    {name}  {r['mean_boards']:7.2f}  {early:>8}   {failed:>8}    "
+              f"{r['bias_pp']:+.4f}   {r['sd_pp']:.4f}   {r['rmse_pp']:.4f}    "
+              f"{r['abs_exceed_pct']:6.2f}%     {r['mean_cost_krw']:11,.0f}")
+    print('\n보드당 3회 분석 · 물리적 판독 101회 · 비용은 필요한 만큼 순차 구매할 때의 추정액입니다.')
+    print('48대 미충족은 마지막 48대 시점에도 종료 기준을 충족하지 못한 비율입니다. 오차 단위는 %p입니다.')
+    print('종료 기준은 경험적 지표입니다. 개별 절대오차 초과율과 전체 RMSE를 함께 확인하세요.')
+
+
 def config(a):
     cfg=cost.assumptions()
     if a.config:
@@ -104,8 +139,16 @@ def main():
     sub=p.add_subparsers(dest='cmd',required=True)
     c=sub.add_parser('compare',help='두 칩의 144회 실험 결과 비교')
     c.add_argument('--all-windows',action='store_true',help='모든 민감도 분석 구간을 포함')
+    b=sub.add_parser('bias',help='XMC 첫 부팅 기록 교체 전후의 편향과 RMSE 비교')
+    b.add_argument('--all-designs',action='store_true',help='기본 48대 × 3회 외에 144회 배정 방식 전체를 비교')
+    aseq=sub.add_parser('adaptive',help='XMC 첫 부팅 편향을 반영한 보드 단위 조기 종료 모의실험')
+    aseq.add_argument('--target-rmse',type=float,default=0.4,help='종료 기준에 쓰는 목표 RMSE (%%p, 기본 0.4)')
+    aseq.add_argument('--trials',type=int,default=10000,help='연도별 모의실험 횟수 (기본 10000)')
+    aseq.add_argument('--seed',type=int,default=boot.SEED,help='보드와 회차 무작위 배정 시드')
+    for z in (b,aseq):
+        z.add_argument('--chip',type=str.upper,choices=boot.CHIPS+('ALL',),default='ALL',help='평가 연도 (기본 ALL)')
     o=sub.add_parser('optimize',help='예산 안에서 RMSE가 작은 순서로 배정안 선택')
-    for z in (c,o):z.add_argument('--format',choices=('table','json','csv'),default='table',help='출력 형식')
+    for z in (c,o,b,aseq):z.add_argument('--format',choices=('table','json','csv'),default='table',help='출력 형식')
     o.add_argument('--chip',type=str.upper,choices=CHIPS+('ALL',),default='STM32',help='기본 STM32. ALL은 칩별로 따로 최적화')
     o.add_argument('--budget',type=lambda x:int(x.replace(',','')),required=True,help='예산 상한 (원)')
     o.add_argument('--reads',default=144,type=int,help='분석할 판독 수 상한 2~144')
@@ -124,6 +167,20 @@ def main():
     a=p.parse_args()
     if a.cmd=='compare':
         compare(a.format,a.all_windows);return 0
+    if a.cmd in ('bias','adaptive'):
+        chips=boot.CHIPS if a.chip=='ALL' else [a.chip]
+        try:
+            if a.cmd=='bias':
+                rows=[r for chip in chips for r in boot.bias_rows(chip,a.all_designs)]
+            else:
+                rows=[r for chip in chips for r in boot.replay(chip,(a.target_rmse,),a.trials,a.seed)]
+        except (OSError,ValueError,KeyError) as ex:
+            p.error(str(ex))
+        if a.format=='json':print(json.dumps(rows,ensure_ascii=False,indent=2))
+        elif a.format=='csv':emit_csv(rows)
+        elif a.cmd=='bias':print_bias(rows)
+        else:print_replay(rows)
+        return 0
     if a.budget<0 or not 2<=a.reads<=144 or a.top<0:
         o.error('예산과 출력 개수는 0 이상, 분석 수는 2~144로 지정하세요.')
     try:

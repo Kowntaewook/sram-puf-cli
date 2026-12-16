@@ -7,7 +7,22 @@ from design import all_scores,exact_variances,recommended,REPEATS
 from matched import daily_risk,cycles
 from diagnostics import decompose
 from cost import library,price,assumptions
+import boot
 class PanelTests(unittest.TestCase):
+    def test_boot_scores_and_reference(self):
+        for year in (2015, 2016):
+            chip = f'XMC{year}'
+            archive = dict(datasets(year))
+            reduced = boot.load_scores(chip)
+            row = boot.bias_rows(chip)[0]
+            for window in boot.WINDOWS:
+                _, scores = all_scores(archive[window], 3)
+                np.testing.assert_allclose(reduced[window], scores, rtol=1e-12)
+                var = sum(exact_variances(scores, 48)['balanced'])
+                shift = scores.mean() - row['reference_pct']
+                self.assertAlmostEqual(shift, row[window + '_bias_pp'], places=12)
+                self.assertAlmostEqual(var + shift**2, row[window + '_rmse_pp']**2, places=12)
+
     def test_crossover(self):
         for year,n in [(2015,144),(2016,143)]:
             z=dict(datasets(year))
