@@ -1,8 +1,8 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
+전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
-실제 활용 사례로 [NXP의 LPC55Sxx](https://www.nxp.com/docs/en/application-note/AN12324.pdf#page=3)는 SRAM 시작 패턴과 보조 정보를 이용해 장치 고유의 루트 키를 만듭니다. 여기서 분석하는 두 자료로는 암호 키의 안전성이나 복원 성공률을 판단할 수 없습니다. 이 도구는 전력 부채널 신호나 디지털 증거를 분석하지 않습니다.
+실제 활용 사례로 [NXP의 LPC55Sxx](https://www.nxp.com/docs/en/application-note/AN12324.pdf#page=3)는 SRAM 시작 패턴과 보조 정보를 이용해 장치 고유의 루트 키를 만듭니다. 여기서 분석하는 자료로는 암호 키의 안전성이나 복원 성공률을 판단할 수 없습니다. 이 도구는 전력 부채널 신호나 디지털 증거를 분석하지 않습니다.
 
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
@@ -55,6 +55,19 @@ python3 puf.py correct --chip XMC2016 --reference 101 --format json
 
 [보정 조건과 실제 입력 예시](docs/correction.md) · [전체 비교표](results/correction.csv) · [조건별 효과](results/correction_conditions.csv)
 
+## TalTech 독립 외부 검증
+
+XMC2015 모델과 평가 기준을 [측정 파일을 받기 전에 고정](validation/TALTECH_PROTOCOL.md)했습니다. TalTech의 칩 50개에서 P6 메모리의 2~10회차를 사용했습니다. 목표 0.4%p에서 **무보정 RMSE는 0.0474%p, 자동 선택 RMSE는 0.3799%p**였습니다. 보정을 적용한 46,958회 모두 절대오차가 커졌습니다. 5만 회 모두 첫 판단 시점인 칩 24개에서 종료했습니다. 여러 종료 시점 중 하나를 선택하는 효과는 확인할 수 없었습니다.
+
+첫 명령은 저장된 결과를 표시하고, 두 번째 명령은 저장소의 집계로 20개 조건을 다시 계산합니다. 기존 모델과 실행 파일의 해시를 확인하므로 이 실험은 별도 CLI로 실행해 주세요.
+
+```sh
+python3.12 -B -S src/taltech.py
+python3.12 -B -S src/taltech.py --run --all --format csv
+```
+
+[결과와 원본 재현 방법](docs/taltech.md) · [입력 검사와 제외 사유](data/taltech/audit.csv) · [평가 결과](results/taltech.csv) · [보정 판단별 결과](results/taltech_conditions.csv)
+
 ## 예산별 측정 설계
 
 `optimize`는 기본 설정에서 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
@@ -92,6 +105,7 @@ STM32에서는 측정 날짜를, XMC에서는 재부팅 순번을 기준으로 �
 python3 -S -m unittest discover -s tests -p test_cli.py -v
 python3 -S -m unittest discover -s tests -p test_boot.py -v
 python3 -S -m unittest discover -s tests -p test_correction.py -v
+python3.12 -B -S -m unittest discover -s tests -p test_taltech.py -v
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
@@ -133,5 +147,7 @@ python src/reduce_xmc.py --year 2016 --download
 ## 인용과 한계
 
 S. Vinagrero 외, [Scientific Data 10, 333 (2023)](https://doi.org/10.1038/s41597-023-02225-9), Zenodo v1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). F. Wilde, [CS2 2017](https://doi.org/10.1145/3031836.3031839), TUM PQAS 2015/2016.
+
+Z. Ul Abideen 외, [Impact of Orientation on the Bias of SRAM-Based PUFs](https://doi.org/10.1109/MDAT.2023.3322621). [TalTech 공개 측정 자료](https://github.com/Centre-for-Hardware-Security/TALTECH-PUF/tree/73ad07da9b7459c562111cca17737d14a509f3ce)에서 추출한 집계와 분석 방법은 [외부 검증 보고서](docs/taltech.md)에 정리했습니다.
 
 자료 변환 과정은 `METHODS.md`에 정리했습니다. 자료 제공자는 이번 분석 결과에 대한 해석을 검토하지 않았습니다. 이 연구는 공개 자료를 재분석해 후속 실측의 표본을 설계하는 방법을 보여 줍니다.

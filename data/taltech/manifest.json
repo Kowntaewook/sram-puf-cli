@@ -1,0 +1,9 @@
+{
+  "freeze": "2c332e1c46d96bb6ea2b6c25814209f13c189cd9",
+  "source": "73ad07da9b7459c562111cca17737d14a509f3ce",
+  "sha256": {
+    "audit.csv": "ba52e05dd479aaf0f1c8a1ab38e3f2f78bfaf8ccb2611ea4e4eb5eaeecdf0d0b",
+    "issues.csv": "5e2df77080a2e7e33095ff810faaa5381d1117c0120dd66193f9e786d7137e2b",
+    "pairs.csv": "15d9d6e91de3a702f027e66506633c72478bd038ff7bcac4d448c63b9280255f"
+  }
+}
