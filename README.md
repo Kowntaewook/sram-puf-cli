@@ -17,6 +17,8 @@ python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4
 python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101
 python3 puf.py correct --trials 50000
 python3 src/guard.py --scores examples/taltech_p6_scores.json --reference 9
+python3 src/relative.py --scores examples/taltech_p6_scores.json --reference 9
+python3 src/relative.py --peaks
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -86,6 +88,24 @@ python3.12 -B -S src/guard.py --all --format csv
 
 [실패 원인과 보류 규칙의 한계](docs/guard.md) · [32개 조건 비교](results/guard.csv) · [다른 보류 규칙](results/guard_alternatives.csv) · [시드와 평균 수준 변경 실험](results/guard_stress.csv)
 
+## 평균 수준이 달라져도 같은 판단을 유지하려면
+
+`src/relative.py`는 현재 평균에서 최솟값과 최댓값까지의 거리, 같은 대수에서 관측한 과거 추정 오차로 보정 여부를 판단합니다. 기존 `src/guard.py`의 절대적인 평균 범위 검사를 대체합니다. 두 프로그램의 결과를 따로 비교하실 수 있습니다.
+
+```sh
+python3.12 -B -S src/relative.py --scores examples/taltech_p6_scores.json --reference 9
+python3.12 -B -S src/relative.py --scores examples/xmc2016_scores.json --reference 101 --format json
+python3.12 -B -S src/relative.py --all
+python3.12 -B -S src/relative.py --peaks
+python3.12 -B -S src/relative.py --shifts --all --format csv
+```
+
+모든 점수와 채점 기준에 같은 상수를 더한 1,260만 쌍의 비교에서 새 방식은 종료 대수와 보류 판단을 그대로 유지했습니다. 기존 중점 방식의 판단은 1,626,855번 바뀌었습니다. 목표 0.4%p에서 TalTech P6를 2%p 낮춘 경우 RMSE는 기존 0.37993%p, 새 방식 0.04742%p였습니다.
+
+평균 수준이 일정하면 기존 방식이 유리할 수 있습니다. 이동 전 XMC2016의 9회 기준에서는 기존 0.23179%p, 새 방식 0.25677%p였습니다. `--peaks`로 원래 자료와 시험한 이동량 중 가장 큰 RMSE를, `--shifts`로 각 이동량의 결과를 확인하세요.
+
+[판정 근거와 한계](docs/relative.md) · [원래 자료 비교](results/relative.csv) · [이동별 결과](results/relative_shifts.csv) · [조건별 최대 오차 비교](results/relative_peaks.csv)
+
 ## 예산별 측정 설계
 
 `optimize`는 기본 설정에서 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
@@ -126,6 +146,8 @@ python3 -S -m unittest discover -s tests -p test_correction.py -v
 python3.12 -B -S -m unittest discover -s tests -p test_taltech.py -v
 python3.12 -B -S -m unittest discover -s tests -p test_guard.py -v
 python3.12 -B -S src/guard_study.py
+python3.12 -B -S -m unittest discover -s tests -p test_relative.py -v
+python3.12 -B -S src/relative_study.py
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
