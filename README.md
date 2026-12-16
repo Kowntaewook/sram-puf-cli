@@ -19,6 +19,8 @@ python3 puf.py correct --trials 50000
 python3 src/guard.py --scores examples/taltech_p6_scores.json --reference 9
 python3 src/relative.py --scores examples/taltech_p6_scores.json --reference 9
 python3 src/relative.py --peaks
+python3 src/robust.py --view summary
+python3 src/robust.py --scores examples/xmc2016_scores.json --reference 9
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -105,6 +107,25 @@ python3.12 -B -S src/relative.py --shifts --all --format csv
 평균 수준이 일정하면 기존 방식이 유리할 수 있습니다. 이동 전 XMC2016의 9회 기준에서는 기존 0.23179%p, 새 방식 0.25677%p였습니다. `--peaks`로 원래 자료와 시험한 이동량 중 가장 큰 RMSE를, `--shifts`로 각 이동량의 결과를 확인하세요.
 
 [판정 근거와 한계](docs/relative.md) · [원래 자료 비교](results/relative.csv) · [이동별 결과](results/relative_shifts.csv) · [조건별 최대 오차 비교](results/relative_peaks.csv)
+
+## 분산과 분포 모양이 달라질 때의 보정
+
+`src/robust.py`는 양끝의 큰 값이 표본평균에 미치는 영향을 제한하고 XMC2015에서 추정한 차이를 반영합니다. 작은 값 쪽만 두드러질 때는 같은 회차 조합을 쓴 보드들의 점수가 얼마나 비슷한지에 따라 보정량을 줄이거나 보류합니다. **12대 단위로 같은 순서의 회차 조합을 반복한 자료**를 측정 순서대로 넣어 주세요.
+
+```sh
+python3 src/robust.py --scores examples/xmc2016_scores.json --reference 101 --format json
+python3 src/robust.py --view summary
+python3 src/robust.py --view recovery
+python3 src/robust.py --view variance --all --format csv
+python3 src/robust.py --view shape --target-rmse 0.4
+python3 src/robust.py --view recheck
+```
+
+직전 상대 편차 방식이 중점 방식보다 부정확했던 원래 23개 조건에서 **새 보정은 중점 대비 9개 개선, 14개 동률**이었습니다. 목표 0.4%p에서 XMC2016의 9회 기준 RMSE는 직전 0.25677%p에서 0.21105%p로, 101회 기준은 0.24835%p에서 0.11845%p로 낮아졌습니다.
+
+가상 변환 340개 조건에서는 직전 방식보다 179개 개선, 149개 동률, 12개 악화였습니다. 중점 방식과 비교하면 49개 개선, 229개 동률, 62개 악화였습니다. 특히 XMC2016의 표준편차를 0.75배로 줄이거나 큰 값 쪽을 넓히면 중점 방식이 더 정확한 조건이 있었습니다. 기존 자료에서 설계한 실험용 후보이며 새 하드웨어에서의 효과는 검증이 필요합니다.
+
+[보정식과 실패 사례](docs/robust.md) · [실험 계획](validation/DISTRIBUTION_PLAN.md) · [비교 요약](results/robust/summary.csv) · [열세 조건 재검산](results/robust/recheck.csv)
 
 ## 예산별 측정 설계
 

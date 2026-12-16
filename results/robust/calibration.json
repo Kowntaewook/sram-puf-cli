@@ -1,0 +1,20 @@
+{
+  "freeze": "f885543893d2fb42d3dce09660eec63b079a9e66",
+  "hashes": {
+    "src/tail_adjustment.py": "72b9a9d090b05315102579fe164ab4bb5d918372fc181bb4f370c64b4547852f",
+    "src/distributions.py": "a6d5104c9a51c3897dbbbba0994bab242c73bf5280288f37936ccbfe55219b26",
+    "src/relative.py": "3a083b981b770dfe75bc068cdd2ff198d769e3d938ab90bdc259da82918b4308",
+    "src/guard.py": "b53290f05a66f247419d8da332ab933751bb06a976fa26309c28cd8d0f65646b",
+    "validation/DISTRIBUTION_PLAN.md": "c86632f475014163d84e4b83584bf38611273a245de2374bff5800315cad928a"
+  },
+  "source": "XMC2015",
+  "calibration": {
+    "width": 0.5718144750254841,
+    "lower": 1.6443319646316492,
+    "upper": 4.392755897075615,
+    "repeat": 0.2674908818818242,
+    "winsor": 4.028697654998544,
+    "gap9": 0.19282133308995242,
+    "gap101": 0.05435581409072032
+  }
+}
