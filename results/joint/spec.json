@@ -1,0 +1,19 @@
+{
+  "freeze": "32f9386b37022cccdbd772752b7e39870946e7cd",
+  "hashes": {
+    "src/joint_adjustment.py": "3635284515f09802894dca2b6b83358510a850f0ecb4efdcecaf77d2b0e1f1be",
+    "validation/JOINT_PLAN.md": "e89b632c2e54e28463bee2d5ae00d1a2ba25d543706bb08fecf5c09d7a70fd29",
+    "src/round_study.py": "5a3b6efef6986137f324542c49049f0b4c445b93d072be3aa5831be019a03b33",
+    "results/round/main.csv": "e72b0352430cdc46779a8444e283f6ef6372b81f25ed670c4613623547d561a5",
+    "results/round/extra.csv": "89f4360901f5abf8ade79c2bd0e3d73cdb3be859787279904bbae69d2982b031",
+    "results/round/fresh.csv": "6a1880d4580294571390c8ad442a42516fc99262f7e556424ee7677db7a6c1f7"
+  },
+  "anchor_position": 1,
+  "source": "XMC2015",
+  "revision": "dbb1a543dac70e734e836265b191ce34e9477b51",
+  "revision_hashes": {
+    "src/joint_refinement.py": "7b75db86717178a66b464d4adde5ce3288d42311abf84f5dd0624f472fee0859",
+    "validation/JOINT_REFINEMENT.md": "3a87c9e13a3bf3988c03de7aea342a6e52a182c6ae605aa4c773851deb4e2258",
+    "validation/joint_first.sha256": "7a3dd45a6a206460824506a20ec99f6e38d89498d027514ebd7a8f08f764da4f"
+  }
+}

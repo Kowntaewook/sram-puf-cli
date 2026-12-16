@@ -23,6 +23,7 @@ python3 src/robust.py --view summary
 python3 src/robust.py --scores examples/xmc2016_scores.json --reference 9
 python3 src/rounds.py --view prior62
 python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9
+python3 src/joint.py --view focus29
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -147,6 +148,31 @@ python3 src/rounds.py --view fresh --format csv
 목표 0.4%p에서 XMC2016 상단 확대 시 RMSE는 중점 0.21991%p, 직전 꼬리 보정 0.24854%p, 수정안 0.21019%p였습니다. 다만 절대오차가 목표를 넘은 비율은 중점 7.020%, 수정안 9.918%였습니다. 새 변환 강도로 시험한 168개에서도 11개는 중점이 유리했습니다. 새 칩에서의 독립 검증은 별도로 필요합니다.
 
 [원인 분석과 수정안](docs/rounds.md) · [기존 손실 분해](results/round/causes.csv) · [비교 요약](results/round/summary.csv) · [새 강도 검증](results/round/fresh.csv)
+
+## RMSE와 목표 오차 초과율을 함께 낮출 수 있나요?
+
+직전 회차 보정이 중점 방식에 뒤진 **기존 7개와 신규 22개**를 고정해 비교했습니다. XMC2016에서는 일찍 종료한 표본의 과소추정이 컸고, P6와 RF에서는 불필요한 보정이 오차를 키웠습니다. 측정 대수는 그대로 두고 회차 배정표와 종료 시점에 따라 보정량을 조절했습니다.
+
+| 고정 29개 조건의 평균 | RMSE(%p) | 목표 오차 초과율 |
+|---|---:|---:|
+| 중점 방식 | 0.084348 | 1.197% |
+| 직전 회차 보정 | 0.085426 | 1.620% |
+| 점수 전용 보정 | 0.083911 | 1.360% |
+| 배정표를 활용한 보정 | **0.081814** | **1.110%** |
+
+배정표를 활용했을 때 직전보다 RMSE는 29개 모두에서 낮아졌습니다. 초과율은 16개에서 낮아졌고 12개에서 같았으며 1개에서 높아졌습니다. **전체 가상 340개 중 중점보다 RMSE가 높은 조건은 17개 남았습니다.** 모두 고정 29개 밖에서 생긴 열세입니다. 같은 칩을 재사용했으므로 다른 칩에서도 효과가 유지되는지는 추가 검증이 필요합니다.
+
+```sh
+python3 src/joint.py --view focus29
+python3 src/joint.py --view causes --target-rmse 0.2
+python3 src/joint.py --view focus29 --sample confirm
+python3 src/joint.py --view losses --sample holdout
+python3 src/joint.py --scores examples/joint_scores.json --reference 9 --order 3 4 5 7 2 6 8 1 9
+```
+
+`--order`는 예제 점수를 얻을 때 사용한 배정표입니다. 직접 측정한 자료에서는 설계 위치 1~9에 실제 배정한 회차 번호를 넣어 주세요. 배정표가 없으면 이 옵션을 생략해 주세요. 12대 균형 배정 순서를 반복한 점수가 필요합니다. 기존 명령과 101회 기준의 보정은 유지했습니다.
+
+[원인 분석과 검증 결과](docs/joint.md) · [고정 29개 비교표](results/joint/focus29.csv) · [전체 요약](results/joint/summary.csv)
 
 ## 예산별 측정 설계
 
