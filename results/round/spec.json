@@ -1,0 +1,18 @@
+{
+  "freeze": "c531589bcfbe26649be2d95679a5b21f8c9eca12",
+  "hashes": {
+    "src/round_adjustment.py": "d98407b79e7676665b982348d4cab226db2e7d97982f4a664b1abc9a0390e7a8",
+    "validation/ROUND_PLAN.md": "afa3777eba9ba2d27e6ffda8d094c78da5d8203cac30a097c1c051191eebb7ce",
+    "src/robust_study.py": "21972dfdbad5cd734a3f4809233a6f203efa430ea247127cadc8aab6af51da1c",
+    "results/robust/variance.csv": "9cef0235a629473c2023c6f15e0646a441e82636a00c88952522a29f3689b7ed",
+    "results/robust/shape.csv": "02282ac0c9d6b9e702388476929d77c55045d15f80dfffa9d5d4486c102532dd",
+    "results/robust/original.csv": "f6611f80df60be6faf37dadb293a964de9f8d9a51bcb4a98938acf0d6b698987"
+  },
+  "source": "XMC2015",
+  "upper_excess_pp": 0.31039049985437606,
+  "revision": "272821cae894bc742c3160aaf236da4805fc3078",
+  "revision_hashes": {
+    "src/balanced_adjustment.py": "7f555a30f673d5367de0e6344f7fccab38a73694f03b6b783be3f5f62f6b61cd",
+    "validation/BALANCED_PLAN.md": "5356d2029723fb96e8c848819715eaf38278c9bdc18676c9d1a8547d57b74d1b"
+  }
+}

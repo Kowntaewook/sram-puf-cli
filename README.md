@@ -21,6 +21,8 @@ python3 src/relative.py --scores examples/taltech_p6_scores.json --reference 9
 python3 src/relative.py --peaks
 python3 src/robust.py --view summary
 python3 src/robust.py --scores examples/xmc2016_scores.json --reference 9
+python3 src/rounds.py --view prior62
+python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -126,6 +128,25 @@ python3 src/robust.py --view recheck
 가상 변환 340개 조건에서는 직전 방식보다 179개 개선, 149개 동률, 12개 악화였습니다. 중점 방식과 비교하면 49개 개선, 229개 동률, 62개 악화였습니다. 특히 XMC2016의 표준편차를 0.75배로 줄이거나 큰 값 쪽을 넓히면 중점 방식이 더 정확한 조건이 있었습니다. 기존 자료에서 설계한 실험용 후보이며 새 하드웨어에서의 효과는 검증이 필요합니다.
 
 [보정식과 실패 사례](docs/robust.md) · [실험 계획](validation/DISTRIBUTION_PLAN.md) · [비교 요약](results/robust/summary.csv) · [열세 조건 재검산](results/robust/recheck.csv)
+
+## 중점 방식보다 오차가 컸던 62개 조건의 재검증
+
+`src/rounds.py`는 같은 부팅 회차를 공유하는 보드들의 점수가 함께 높아지는지 확인합니다. 극단값이 보이지 않아도 회차별 차이가 뚜렷하면 보정할 수 있습니다. 점수 범위가 넓으면 중앙값과 양끝의 중간값에 주는 비중을 조절합니다. **9회 기준에 적용하며 101회 기준에서는 기존 꼬리 보정을 유지합니다.** 12대씩 같은 균형 배정 순서를 지킨 점수를 입력해 주세요.
+
+```sh
+python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9 --format json
+python3 src/rounds.py --view summary
+python3 src/rounds.py --view causes --target-rmse 0.4
+python3 src/rounds.py --view prior62 --repeat
+python3 src/rounds.py --view new-loss
+python3 src/rounds.py --view fresh --format csv
+```
+
+기존 열세 62개 중 55개에서 중점 방식보다 RMSE가 낮아졌습니다. 7개가 여전히 뒤졌고 다른 278개 중 22개에서 새로 뒤져, **가상 분포 340개 중 중점보다 부정확한 조건이 62개에서 29개로 줄었습니다.** 원본 32개는 중점 대비 28개 개선, 4개 동률이었습니다.
+
+목표 0.4%p에서 XMC2016 상단 확대 시 RMSE는 중점 0.21991%p, 직전 꼬리 보정 0.24854%p, 수정안 0.21019%p였습니다. 다만 절대오차가 목표를 넘은 비율은 중점 7.020%, 수정안 9.918%였습니다. 새 변환 강도로 시험한 168개에서도 11개는 중점이 유리했습니다. 새 칩에서의 독립 검증은 별도로 필요합니다.
+
+[원인 분석과 수정안](docs/rounds.md) · [기존 손실 분해](results/round/causes.csv) · [비교 요약](results/round/summary.csv) · [새 강도 검증](results/round/fresh.csv)
 
 ## 예산별 측정 설계
 
