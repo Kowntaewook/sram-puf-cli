@@ -16,6 +16,7 @@ python3 puf.py bias
 python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4
 python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101
 python3 puf.py correct --trials 50000
+python3 src/guard.py --scores examples/taltech_p6_scores.json --reference 9
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -68,6 +69,23 @@ python3.12 -B -S src/taltech.py --run --all --format csv
 
 [결과와 원본 재현 방법](docs/taltech.md) · [입력 검사와 제외 사유](data/taltech/audit.csv) · [평가 결과](results/taltech.csv) · [보정 판단별 결과](results/taltech_conditions.csv)
 
+## 오차를 키울 수 있는 보정 자동 보류
+
+새 점수의 보정 여부는 `src/guard.py`로 확인하실 수 있습니다. 기존 `puf.py correct`가 보정을 선택하면, 같은 표준오차 구간에서 과거에 관측한 평균들과 비교합니다. 그 범위 안에 보정 전보다 보정 후에 더 가까워지는 값이 하나도 없으면 원래 평균을 유지합니다. 칩 이름이나 평가용 정답은 입력받지 않습니다.
+
+```sh
+python3.12 -B -S src/guard.py --scores examples/taltech_p6_scores.json --reference 9
+python3.12 -B -S src/guard.py --scores examples/xmc2016_scores.json --reference 101 --format json
+python3.12 -B -S src/guard.py
+python3.12 -B -S src/guard.py --all --format csv
+```
+
+목표 0.4%p에서 TalTech P6의 기존 보정 46,958건을 모두 보류해 RMSE가 0.3799%p에서 무보정 수준인 0.0474%p로 낮아졌습니다. XMC2016의 9회 기준에서는 47,092건 중 574건을 추가로 보류해 0.2336%p에서 0.2318%p로 낮아졌습니다.
+
+**TalTech 결과를 확인한 뒤 설계한 탐색적 규칙입니다.** P6의 측정값과 기준값을 함께 2%p 낮춘 실험에서는 기존 오차를 막지 못했습니다. 기존 외부 검증 모델과 결과는 그대로 보존했습니다.
+
+[실패 원인과 보류 규칙의 한계](docs/guard.md) · [32개 조건 비교](results/guard.csv) · [다른 보류 규칙](results/guard_alternatives.csv) · [시드와 평균 수준 변경 실험](results/guard_stress.csv)
+
 ## 예산별 측정 설계
 
 `optimize`는 기본 설정에서 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
@@ -106,6 +124,8 @@ python3 -S -m unittest discover -s tests -p test_cli.py -v
 python3 -S -m unittest discover -s tests -p test_boot.py -v
 python3 -S -m unittest discover -s tests -p test_correction.py -v
 python3.12 -B -S -m unittest discover -s tests -p test_taltech.py -v
+python3.12 -B -S -m unittest discover -s tests -p test_guard.py -v
+python3.12 -B -S src/guard_study.py
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
