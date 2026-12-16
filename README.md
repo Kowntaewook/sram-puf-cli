@@ -14,6 +14,8 @@
 python3 puf.py compare
 python3 puf.py bias
 python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4
+python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101
+python3 puf.py correct --trials 50000
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -35,6 +37,23 @@ python3 puf.py adaptive --target-rmse 0.2 --format json
 - 2015년 자료의 편향을 종료 기준에 반영해 2016년 자료에서 5만 회 모의실험을 했습니다. 2번 기록부터 사용하고 목표를 0.4%p로 두면 **평균 33.70대에서 종료했고 RMSE는 0.3435%p**였습니다. 개별 실험의 21.54%는 절대오차가 목표를 넘었습니다. 종료 기준은 정확도를 보장하지 않습니다.
 
 [실험 설계와 한계](docs/boot.md) · [첫 기록 교체 결과](results/boot_bias.csv) · [종료 기준별 결과](results/adaptive.csv)
+
+## 종료 후 보정을 적용할까요?
+
+`correct`는 측정을 마친 시점에 보드별 점수가 얼마나 흩어져 있는지 확인합니다. XMC2015에서 학습한 범위와 과거 보드 분할 검증 결과를 기준으로 선형 보정을 적용하거나 원래 평균을 유지합니다. 칩 이름이나 평가 자료의 정답은 판단에 쓰지 않습니다.
+
+```sh
+python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101
+python3 puf.py correct --scores examples/stm32_scores.json --reference 9
+python3 puf.py correct --reference 9 --target-rmse 0.4 --trials 50000
+python3 puf.py correct --chip XMC2016 --reference 101 --format json
+```
+
+점수 파일은 24대, 36대 또는 48대의 보드별 평균 비트 불일치율을 측정 순서대로 나열한 JSON 배열입니다. 4%는 `4`로 넣으세요. 보드당 세 기록과 12대 단위 균형 배정을 전제로 합니다. 점수 파일을 생략하면 같은 모의실험에서 네 가지 추정 방식을 비교합니다.
+
+목표 0.4%p에 5만 회 반복했을 때 XMC2016의 101회 기준 RMSE는 무보정 0.3437%p, 자동 선택 0.2484%p, 항상 선형 보정 0.1741%p였습니다. STM32의 9회 기준에서는 99.746%를 보류했으며, 자동 선택 오차가 무보정보다 0.0001%p가량 컸습니다. 개별 시행에서 개선을 보장할 수 없습니다.
+
+[보정 조건과 실제 입력 예시](docs/correction.md) · [전체 비교표](results/correction.csv) · [조건별 효과](results/correction_conditions.csv)
 
 ## 예산별 측정 설계
 
@@ -72,11 +91,13 @@ STM32에서는 측정 날짜를, XMC에서는 재부팅 순번을 기준으로 �
 ```sh
 python3 -S -m unittest discover -s tests -p test_cli.py -v
 python3 -S -m unittest discover -s tests -p test_boot.py -v
+python3 -S -m unittest discover -s tests -p test_correction.py -v
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
 .venv/bin/python src/replicate.py
 .venv/bin/python src/export_boot.py
+.venv/bin/python src/export_correction.py
 .venv/bin/python src/diagnostics.py
 .venv/bin/python src/cost.py
 .venv/bin/python src/plots.py
@@ -84,7 +105,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `results/`와 `figures/`의 파일이 갱신됩니다. 문서와 집계 결과는 2026년 12월 16일 기준입니다.
+위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `data/correction.json`, `examples/`, `results/`와 `figures/`의 파일이 갱신됩니다. 문서와 집계 결과는 2026년 12월 16일 기준입니다.
 
 ## 원자료부터 다시 만들기
 

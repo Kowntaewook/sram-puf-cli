@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parent
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(ROOT/'src'))
 import boot
+import correction
 import cost
 
 CHIPS=('STM32','XMC2015','XMC2016')
@@ -112,6 +113,49 @@ def print_replay(rows):
     print('종료 기준은 경험적 지표입니다. 개별 절대오차 초과율과 전체 RMSE를 함께 확인하세요.')
 
 
+def run_correction(a):
+    if a.scores is not None:
+        if a.trials is not None or a.seed is not None:
+            raise ValueError('--trials와 --seed는 모의실험에서만 사용하세요.')
+        data = sys.stdin.read() if a.scores == '-' else Path(a.scores).read_text(encoding='utf-8')
+        rows = [correction.individual(json.loads(data), a.reference or 101, a.target_rmse)]
+    else:
+        cases = [('XMC2016', 101), ('XMC2016', 9), ('STM32', 9)]
+        rows = [correction.benchmark(chip, ref, a.target_rmse,
+                                     10000 if a.trials is None else a.trials,
+                                     boot.SEED if a.seed is None else a.seed)[0]
+                for chip, ref in cases if a.chip in (None, 'ALL', chip) and a.reference in (None, ref)]
+        if not rows:
+            raise ValueError('STM32는 9회 기준만 지원합니다.')
+    if a.format == 'json':
+        print(json.dumps(rows, ensure_ascii=False, indent=2, allow_nan=False))
+    elif a.format == 'csv':
+        emit_csv(rows)
+    elif a.scores is not None:
+        r = rows[0]
+        print(f"{r['reference']}회 기준 · {r['boards']}대에서 종료 · 미사용 {r['unused']}대")
+        print(f"관측 평균 {r['raw_pct']:.4f}% → 최종 추정 {r['estimate_pct']:.4f}%")
+        print(f"표준오차 {r['se_pp']:.4f}%p · 구간 {r['se_group']}/5 · "
+              f"사분위 범위 {r['iqr_pp']:.4f}%p (과거 {r['min_iqr_pp']:.4f}~{r['max_iqr_pp']:.4f})")
+        if r['reason'] not in ('se_range', 'iqr_range'):
+            print(f"이 구간의 범위 안에서 과거 유효 분할 {r['eligible_splits']}개 중 "
+                  f"{r['wins']}개에서 평균제곱오차가 감소했습니다.")
+        print(('적용 · ' if r['applied'] else '보류 · ') + correction.LABELS[r['reason']])
+        if not r['threshold_met']:
+            print('48대 상한에서 종료했습니다. 표준오차가 목표를 넘었습니다.')
+    else:
+        print(f"XMC2015 학습 · 목표 {a.target_rmse:g}%p · {rows[0]['trials']:,}회 · RMSE 단위 %p")
+        print('평가 자료   기준   평균 대수    무보정    대수별    항상 선형    자동 선택    적용률    적용 중 악화율')
+        for r in rows:
+            harm = r['harm_if_applied_pct']
+            harm_text = '해당 없음' if harm is None else f'{harm:.2f}%'
+            print(f"{r['chip']:9}  {r['reference']:3}회    {r['mean_boards']:6.2f}   "
+                  f"{r['raw_rmse_pp']:.4f}    {r['by_stop_rmse_pp']:.4f}     "
+                  f"{r['linear_rmse_pp']:.4f}      {r['auto_rmse_pp']:.4f}    "
+                  f"{r['applied_pct']:6.2f}%    {harm_text}")
+        print('같은 기준 안에서 비교하세요. 악화율은 보정한 시행 중 절대오차가 커진 비율입니다.')
+
+
 def config(a):
     cfg=cost.assumptions()
     if a.config:
@@ -147,8 +191,16 @@ def main():
     aseq.add_argument('--seed',type=int,default=boot.SEED,help='보드와 회차 무작위 배정 시드')
     for z in (b,aseq):
         z.add_argument('--chip',type=str.upper,choices=boot.CHIPS+('ALL',),default='ALL',help='평가 연도 (기본 ALL)')
+    cor = sub.add_parser('correct', help='종료 시점의 선형 보정 적용 여부를 판단하거나 비교')
+    inputs = cor.add_mutually_exclusive_group()
+    inputs.add_argument('--chip', type=str.upper, choices=('XMC2016','STM32','ALL'), help='모의실험 자료')
+    inputs.add_argument('--scores', help='보드별 불일치율(%%) JSON 배열 경로, 표준 입력은 -')
+    cor.add_argument('--reference', type=int, choices=(9,101), help='추정할 기준 회차 수 (점수 입력 기본 101)')
+    cor.add_argument('--target-rmse', type=float, choices=correction.TARGETS, default=0.4, help='종료 기준 (%%p)')
+    cor.add_argument('--trials', type=int, help='자료별 모의실험 횟수 (기본 10000)')
+    cor.add_argument('--seed', type=int, help='모의실험 시드')
     o=sub.add_parser('optimize',help='예산 안에서 RMSE가 작은 순서로 배정안 선택')
-    for z in (c,o,b,aseq):z.add_argument('--format',choices=('table','json','csv'),default='table',help='출력 형식')
+    for z in (c,o,b,aseq,cor):z.add_argument('--format',choices=('table','json','csv'),default='table',help='출력 형식')
     o.add_argument('--chip',type=str.upper,choices=CHIPS+('ALL',),default='STM32',help='기본 STM32. ALL은 칩별로 따로 최적화')
     o.add_argument('--budget',type=lambda x:int(x.replace(',','')),required=True,help='예산 상한 (원)')
     o.add_argument('--reads',default=144,type=int,help='분석할 판독 수 상한 2~144')
@@ -165,6 +217,12 @@ def main():
     o.add_argument('--fixed',type=float,help='실험 전체 고정비 (원)')
     o.add_argument('--config',type=Path,help='cost_inputs.json 설정 일부를 바꾸는 JSON 경로')
     a=p.parse_args()
+    if a.cmd == 'correct':
+        try:
+            run_correction(a)
+        except (ValueError, OSError, KeyError, OverflowError) as ex:
+            cor.error(str(ex))
+        return 0
     if a.cmd=='compare':
         compare(a.format,a.all_windows);return 0
     if a.cmd in ('bias','adaptive'):
