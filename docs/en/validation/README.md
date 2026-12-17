@@ -53,3 +53,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Bias of the consecutive-start audit center](CENTER48_PLAN.md)
 - [Stopping count and tail calibration for XMC](TAIL48_PLAN.md)
 - [Reducing stopping bias and RMSE under a coverage floor](MOMENT48_PLAN.md)
+- [XMC year and boot-window sensitivity at fixed width](STABLE48_PLAN.md)
