@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [결과표](results/balance48/)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [결과표](results/center48/)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -9,6 +9,10 @@
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
 ## 최신 결과
+
+[XMC 구간 중심의 가중 보정](docs/ko/center48.md)으로 기존 열세 20개의 평균 절대 편향을 **0.03236→0.01459%p**로 줄였습니다. 전체 24개 조건에서 모두 직전 방식보다 감소했습니다. 최대 48대에서 비용과 평균 폭 1.137%p를 유지했습니다. 대수별 포함률은 일반 배정에서 67/72개, 미리 지정한 여섯 조건에 별도 표본을 적용하면 72/72개가 통과했습니다. 대수별로 나누면 17개에서 절대 편향이 증가했습니다. 추가 구간의 전체 판정은 46/56개가 통과했습니다.
+
+### 이전 연속 부팅 및 UNO 측정
 
 [XMC 연속 부팅](docs/ko/balance48.md)은 일반 배정에서 대수별 68/72개를 통과했습니다. 미리 정한 희소 조건 여섯 곳을 별도로 평가하면 같은 배정에서 **57/72→72/72개**로 늘었습니다. 관측 포함률은 94.758~95.233%였으며 Wilson 구간 전체가 94.5~95.5% 안에 드는지로 판정했습니다. 최대 48대에서 비용을 유지하며 평균 폭을 1.277→1.137%p로 줄였습니다. 전체 24개 조건 중 20개에서 절대 편향이 커졌습니다.
 
@@ -27,6 +31,8 @@
 Arduino UNO 10대의 온도 실험에서는 가장 낮은 두 온도를 확보하고 서로 다른 쌍을 뽑아 포함률을 90.79%에서 95.31%로 높이고 폭을 5.36%p에서 2.07%p로 줄였습니다. 특이 기록을 저온 밖으로 옮기면 69.23%로 떨어졌고, XMC의 종료 대수별 선택 방식도 2015년 자료에서는 조기 종료 4개 중 1개만 통과했습니다. 새 기종에 그대로 적용할 수 있다는 근거는 아직 부족합니다.
 
 ```sh
+python3 src/center48.py --group focus20
+python3 src/center48.py --view diagnosis --focus
 python3 src/balance48.py
 python3 src/balance48.py --view changes
 python3 src/transfer48.py
