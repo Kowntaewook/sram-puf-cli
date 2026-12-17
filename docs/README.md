@@ -1,6 +1,6 @@
 # Research documentation · 연구 문서
 
-| Language | Project | Methods | 31 experiment reports | 37 validation plans |
+| Language | Project | Methods | 32 experiment reports | 37 validation plans |
 |---|---|---|---|---|
 | English | [Quick start](../README.md) | [Methods](../METHODS.md) | [Reports](en/README.md) | [Plans](en/validation/README.md) |
 | 한국어 | [실행 안내](../README.ko.md) | [수식과 재현 명세](../METHODS.ko.md) | [실험 보고서](ko/README.md) | [검증 계획](ko/validation/README.md) |

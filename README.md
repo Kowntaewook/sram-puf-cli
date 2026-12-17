@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Results](results/center48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Results](results/tail48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/tail48.py --group focus17
+python3 src/tail48.py --view diagnosis --group miss10
 python3 src/center48.py --group focus20
 python3 src/center48.py --view diagnosis --focus
 python3 src/balance48.py
@@ -29,6 +31,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Adjusting the center by stopping count and bit variation](docs/en/tail48.md) reduced mean absolute bias in all 17 flagged cells from **0.03082 to 0.01314 pp** on paired replays. Across 72 stops it fell by 19.4%, although 28 cells worsened and mean RMSE rose slightly. Mean overall width stayed at 1.137 pp with unchanged costs and a maximum of 48 boards.
+
+The pooled Wilson tolerance test passed 68/72 ordinary stops, 72/72 after the six planned conditional checks, and 56/56 additional cells. The ten recovered cells still had observed coverage of 94.666–94.862%. These are repeat draws on known XMC boards.
+
+### Previous weighted adjustment
 
 [Weighted adjustment of the XMC interval center](docs/en/center48.md) reduced mean absolute bias across the 20 prior regressions from **0.03236 to 0.01459 pp**. All 24 overall cells improved relative to balanced. Mean width stayed at 1.137 pp and acquisition costs were unchanged within 48 boards. Coverage passed 67/72 ordinary stopping checks and 72/72 with six prespecified conditional samples. Absolute bias still increased in 17 individual stopping cells. The additional windows passed 46/56 overall checks.
 
