@@ -55,3 +55,4 @@
 - [포함률 하한을 두고 종료 후 편향과 RMSE 줄이기](MOMENT48_PLAN.md)
 - [구간 폭을 고정한 XMC 연도·부팅 구간 제외 검증](STABLE48_PLAN.md)
 - [두 오차가 함께 증가한 XMC 조건에서의 중심과 구간 폭](NARROW48_PLAN.md)
+- [새로운 부팅 구간에서 XMC 추정 중심 검증](BRIDGE48_PLAN.md)
