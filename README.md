@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [48-board experiment](docs/en/portable48.md) · [Results](results/portable48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [48-board precision study](docs/en/precision48.md) · [Results](results/precision48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/precision48.py --view repeat --method staged --stop early
+python3 src/precision48.py --view follow_uno --method distinct
 python3 puf.py optimize --chip XMC2016 --budget 2000000 --owned 6 --reads 120
 python3 src/portable48.py --view diagnosis
 python3 src/portable48.py --view check --policy primary --stop early
@@ -21,6 +23,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Key findings
+
+**The same XMC2016 records support narrower intervals.** In [eight million new allocations](results/precision48/repeat.csv), a stop-dependent audit reduced mean width from 2.701 to 1.674 pp at the same acquisition cost. It passed all four overall and all four early checks, and 11 of 12 exact stopping checks. At 0.5 pp and 48 boards the Wilson lower bound was 94.4899%. A fixed 512 draws gave 0.909 pp width in a separate comparison but passed only 6 of 12 exact checks. The stop-dependent rule also missed three of four early checks on XMC2015. [Methods and limitations](docs/en/precision48.md)
+
+**The temperature schedule matters.** On ten Arduino UNO boards, reserving the coldest two records and sampling distinct pairs raised coverage from 90.79% to 95.31% while reducing width from 5.36 to 2.07 pp. Moving the unusual record outside the cold anchors in a synthetic permutation reduced coverage to 69.23%. [Temperature comparisons](results/precision48/follow_uno.csv)
 
 **Calibration can fail across years.** With eight random board-pair draws from XMC2016, the interval calibrated on XMC2015 covered the reference in **81.32%** of 600,000 trials. In a diagnostic replay, replacing the width alone recovered 85.33%, while replacing the center alone recovered 93.95%. Most missed intervals sat below the reference. [Paired diagnostic](results/portable48/diagnosis.csv)
 
@@ -36,7 +42,7 @@ Each check requires the 95% Wilson interval for simulated coverage to fall entir
 
 **Lower cost came with wider intervals.** After the 30-board audit missed the strictest XMC target, we reserved 36 boards for that setting. A fresh XMC2016 replay passed all four overall and all four early-stop checks. Across targets, the modeled mean additional cost fell from ₩503,136 to ₩63,840 (87.31%), and total cost fell by 22.71%. Mean interval width grew from 0.91 to 2.70 percentage points. Only five of twelve exact-stop checks passed. [XMC results](results/portable48/lean.csv) · [XMC costs](results/portable48/lean_cost.csv)
 
-**Transfer remains an open question.** The first locked test on two new Arduino UNO panels missed the criterion. After revision, the 8- and 10-board room-temperature panels passed, while the temperature sweep still failed. These panels are too small to test stopping after 24 or 36 boards. The revised results are replications on known hardware. [External test](results/portable48/external.csv) · [Follow-up](results/portable48/check_small.csv)
+**Transfer remains an open question.** The first locked test on two new Arduino UNO panels missed the criterion. Before the cold-anchor study, the 8- and 10-board room-temperature panels passed a revised test, while the temperature sweep still failed. These panels are too small to test stopping after 24 or 36 boards. The revised results are replications on known hardware. [External test](results/portable48/external.csv) · [Earlier follow-up](results/portable48/check_small.csv)
 
 ## Choose an analysis
 

@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [confidence intervals under the 48-board cap](portable48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [narrower intervals under the 48-board cap](precision48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -42,3 +42,4 @@ For the latest comparison, start with [confidence intervals under the 48-board c
 - [Additional measurements for a 95% interval within 48 boards](budget48.md)
 - [Revisiting five early-stop failures and the XMC eight-pair audit](conditional48.md)
 - [Confidence intervals without a calibration table from the measured panel](portable48.md)
+- [Narrower intervals on the same 48-board budget](precision48.md)

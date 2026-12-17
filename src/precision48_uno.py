@@ -1,9 +1,9 @@
 """Thermal replay on the pinned UNO archive. Export aggregates only."""
+import argparse
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 import re
-import sys
 from zipfile import ZipFile
 
 import numpy as np
@@ -13,6 +13,7 @@ import budget48_study as b
 import portable48_sweeps as sweeps
 import portable48_uno as uno
 import precision48_method as rule
+import precision48_design as design
 import precision48_study as study
 
 COUNT = 300000
@@ -69,26 +70,29 @@ def table(v):
     return table
 
 
-def thermal(bank,rng,size):
-    # Generate both draws, but only observe and charge the second on k random boards.
+def thermal(bank,rng,size,distinct=False):
+    # Only the k replicated boards receive a second draw.
     k = rule.REPEATED
     repeat = rng.permuted(np.broadcast_to(SLOTS,(size,10)),axis=1)[:,:k]
     ids = np.arange(size)[:,None]
     first = rng.integers(21,size=(size,10))
-    second = rng.integers(21,size=(size,k))
+    second = rng.integers(20 if distinct else 21,size=(size,k))
+    if distinct:
+        second += second>=first[ids,repeat]
     scores = bank[SLOTS,first]
     diff = bank[repeat,second]-scores[ids,repeat]
     scores[ids,repeat] += diff/2
     masks = WARM_MASKS[first]
     masks[ids,repeat] |= WARM_MASKS[second]
-    half = rule.thermal_half((diff**2).sum(axis=1))
+    half = (design.distinct_half if distinct else rule.thermal_half)((diff**2).sum(axis=1))
     return scores.mean(1),half,b.COUNT[masks].sum(1)
 
 
-def draw(v,seed,diag=None,count=COUNT):
+def draw(v,seed,diag=None,count=COUNT,follow=False):
     rng = np.random.default_rng([seed,10,1,3])
     bits = np.random.default_rng([seed,10,1,3,128])
     cold = np.random.default_rng([seed,10,rule.REPEATED,805])
+    distinct = np.random.default_rng([seed,10,rule.REPEATED,806])
     bank = table(v)
     out = defaultdict(list)
     for start in range(0,count,uno.BATCH):
@@ -104,6 +108,9 @@ def draw(v,seed,diag=None,count=COUNT):
         if diag is None:
             center,half,reads = thermal(bank,cold,size)
             out['cold2'].append(np.array([center-v.mean(),half,reads]))
+            if follow:
+                center,half,reads = thermal(bank,distinct,size,True)
+                out['distinct'].append(np.array([center-v.mean(),half,reads]))
         else:
             board,mask = diag
             out['exposure'].append(mask[cols[:,board]].sum(1))
@@ -145,23 +152,29 @@ def historical(v,levels):
     study.write('exposure',rows)
 
 
-def run(path):
+def run(path,follow=False):
     study.verify()
     rows,grids_used = [],[]
     for name,v,levels in grids(path):
-        if name=='Temperature':
+        if name=='Temperature' and not follow:
             historical(v,levels)
         grids_used.extend(dict(panel=name,rank=j,temperature_c=x) for j,x in enumerate(levels,1))
-        runs = {k:draw(v,seed) for k,seed in study.SEEDS.items()}
+        seeds = study.FOLLOW if follow else study.SEEDS
+        runs = {k:draw(v,seed,follow=follow) for k,seed in seeds.items()}
         pooled = {key:np.concatenate([r[key] for r in runs.values()],axis=1) for key in runs['fresh']}
         for sample,group in [*runs.items(),('pooled',pooled)]:
             for method,trip in group.items():
                 rows.append(dict(sample=sample,panel=name,method=method,truth_pct=v.mean(),
                                  **metrics(trip,group['sample3'])))
         print(name,'done',flush=True)
-    study.write('uno',rows)
-    study.write('levels',grids_used)
+    study.write('follow_uno' if follow else 'uno',rows)
+    if not follow:
+        study.write('levels',grids_used)
 
 
 if __name__=='__main__':
-    run(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive',type=Path)
+    parser.add_argument('--follow',action='store_true')
+    args = parser.parse_args()
+    run(args.archive,args.follow)

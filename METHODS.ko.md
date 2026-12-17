@@ -1,6 +1,6 @@
 # 수식 및 재현 명세
 
-[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md)
+[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md) · [구간 폭과 온도 변화 검증](docs/ko/precision48.md)
 
 ## 목표와 관측 단위
 
