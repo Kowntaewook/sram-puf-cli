@@ -41,6 +41,7 @@ python3 src/intervals.py --view early --chip XMC2016
 python3 src/interval_extension.py --view rare --target-rmse 0.2
 python3 src/interval_extension.py --view audit --method cf_288
 python3 src/budget48.py
+python3 src/conditional48.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -528,6 +529,29 @@ python3 src/budget48.py --view rare-check
 ```
 
 [비용 비교와 재현 방법](docs/budget48.md) · [고정한 계획](validation/BUDGET48_PLAN.md) · [기종별 포함률](results/budget48/coverage.csv) · [추가 비용](results/budget48/cost.csv) · [사후 분석](results/budget48/sensitivity.csv)
+
+## 48대 후속 · 조기 종료에서 미달한 다섯 조건을 개선했나요?
+
+**같은 패널 보정표를 쓰면 다섯 조건이 두 번의 새 배정에서 모두 통과했습니다.** 기존 종료와 점추정을 유지하면서 종료 대수별로 극단값을 제외한 평균과 양쪽 오차 순위로 구간을 계산했습니다. 직전의 방향별 보정도 다섯 조건을 통과했습니다. 두 방식 모두 기존 기록을 사용해 추가 측정비가 0원이며 새 구간의 평균 폭은 기존 방향별 보정보다 6.1~71.6% 좁았습니다. 보정표를 처음 만들기 위한 자료 확보 비용은 별도입니다.
+
+| 조기 종료 | 46대 × 7회 | 같은 패널의 새 구간 | 보정표 없이 기존 날짜 기록 활용 |
+|---|---:|---:|---:|
+| XMC2016 목표 0.4·0.3·0.2%p | 90.96~94.26% | 94.95~95.04% | 해당 없음 |
+| STM32 목표 0.3%p | 93.21% | 95.09% | 94.91% |
+| STM32 목표 0.2%p 별도 희소 표집 | 79.89% | 95.03% | 95.16% |
+
+일반 배정만 보면 조기 종료 통과 수가 23/28개에서 27/28개로 늘었습니다. STM32 목표 0.2%p는 일반 배정에서 490건뿐이어서 별도 238,957건으로 확인했습니다. 나머지 23개 조건의 방식과 비용은 그대로입니다.
+
+XMC 독립 8쌍은 큰 불일치가 발생한 회차를 놓쳐 표본 평균과 표준편차가 함께 작아졌습니다. 새 60만 회에서 t 구간은 67.97%, 같은 패널로 보정하면 95.05%, 2015년 자료로만 보정하면 81.32%였습니다. **새 기종에 같은 포함률을 보장할 수 없습니다.**
+
+```sh
+python3 src/conditional48.py --view focus
+python3 src/conditional48.py --view pairs
+python3 src/conditional48.py --view rare-cost
+python3 src/conditional48.py --view precision --target-rmse 0.2 --stop 36
+```
+
+[원인 분석과 사용법](docs/conditional48.md) · [일반 배정](results/conditional48/coverage.csv) · [희소 종료](results/conditional48/rare_coverage.csv) · [비용 비교](results/conditional48/cost.csv) · [추가 확인](results/conditional48/precision.csv)
 
 ## 예산별 측정 설계
 
