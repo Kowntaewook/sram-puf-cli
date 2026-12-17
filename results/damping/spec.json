@@ -1,0 +1,25 @@
+{
+  "freeze": "bdec22ab67c8a21df8d4481ef32ce2e7449231cf",
+  "hashes": {
+    "src/damping_adjustment.py": "b6a022591fe1b09ac9ced5b4e5b784b01f7cf7360e10d5aa3f15f4320b10f586",
+    "validation/DAMPING_PLAN.md": "ec2c8471e1ec2d1d0e227094b1b68b1095bc7f406b29b808bdd8afe6aba3d4ee",
+    "src/transfer_study.py": "2e1724c384e4fbe5c769c5ce22423219dfd715c0862751a48fb123a5d4eb7ed2",
+    "results/transfer/main.csv": "34194cd7afa7f911f50c52f32df905f040835457ea662334984f7c394b0ad5a7",
+    "results/transfer/repeat.csv": "4f896707d172011c33fcedf251441870c9b9d13c477dafaaccf7d287e6afa059",
+    "results/transfer/extra.csv": "7bde882dfe7084693cfff0112d29d1904bcf471927da677867dc9c83a4fd1ee3",
+    "results/transfer/fresh.csv": "4d7cf00838e27a6e0378b6570bac3abbdc51c17b0efedcd525b8e5ba98a6bdee",
+    "results/transfer/new.csv": "cb7ce143745df2eb349bc33cdea0b2a3e484ec9ff62c37ede013b40e0c110f40",
+    "results/transfer/confirm.csv": "0351b0c24534d4371ec4633e7aef80b1a774a567bdb9c6b89c4f0fe7fbf938b8",
+    "results/transfer/holdout.csv": "0a5bb39d37f28474f73482dc8d240434fe2e04b36cb2d089c84d1650f06b3402",
+    "results/transfer/check.csv": "ffec1d4664f97a32980b9ada34d0b61e73e937fd45bb6fe08f51e56b795bb195",
+    "results/transfer/stress.csv": "d1a74b22a3683a624f9149e28c42438fe1ad46bdd8bd25befbb0d081fe62781c",
+    "results/transfer/precision.csv": "4176ffa6de24fc153a3e79f57345bbc09685462acd7ae3cc1d3b3905e136afbc",
+    "results/transfer/replica.csv": "8cb90666659e284d919d9fb3ff8d0ec547eeebaa1db27167aad42ea69f658185",
+    "results/transfer/recheck.csv": "2030cbde3eff9687ce4bbb08e752c2b0c3ae742f141ac7d8d0c7e7852788053a",
+    "results/transfer/curve.csv": "9dff3fe7e58aeb76ba13c9b49e565059a72583628107de0fdac23df4db60d24b",
+    "results/transfer/replay.csv": "21a13992c245b59ef00dae2cd0f9478555768db5736634600498cdb6155890e7",
+    "results/transfer/asymmetry.csv": "01a77fbc872e330eea7f810545dc25ea48823867756c7141bb3f5d7a8e4a0911",
+    "results/transfer/radial.csv": "9443adbcb14589e8642e42cc2a812a16b42dfff77ccbe648f21fde3ca78aa6b2",
+    "results/transfer/p6.csv": "4f7a2e4cd26deecb6336b470c3792116e1316782dc9c11fc8ace6fdc4c90d84a"
+  }
+}

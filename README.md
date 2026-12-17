@@ -27,6 +27,7 @@ python3 src/joint.py --view focus29
 python3 src/early.py --view summary
 python3 src/evidence.py --view main7
 python3 src/transfer.py --view summary
+python3 src/damping.py --view summary
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -250,6 +251,33 @@ python3 src/transfer.py --sample p6 --view summary
 ```
 
 [분석과 재현 방법](docs/transfer.md) · [고정 194개](results/transfer/focus.csv) · [전체 요약](results/transfer/summary.csv) · [패널별 비교](results/transfer/panels.csv) · [P6 후속 검사](results/transfer/p6.csv)
+
+## 고분산과 두 봉우리 분포에서 기본 보정 조절하기
+
+24대 종료 시 직전 방식의 기본 보정을 그대로 증폭하면 일부 조건에서 과소추정이 늘었습니다. `damping`은 관측한 점수의 사분위 범위, 표준편차와 양쪽 끝에 점수가 모인 정도를 확인해 기본 보정의 비중을 조절합니다. 추가 측정은 필요하지 않습니다.
+
+기준 가상 340개에서 `early` 대비 **RMSE 열세가 21개에서 5개로, 목표 초과율 열세가 15개에서 6개로** 줄었습니다. 기존 보호 목록 29개를 포함한 340개 전부에서 중점보다 RMSE가 낮았습니다.
+
+| 비교 집합 | 평균 RMSE(%p) | 평균 초과율 |
+|---|---:|---:|
+| 기준 가상 340개 | 0.099346 → 0.098288 | 2.6529% → 2.5762% |
+| 새 난수로 재검증한 P6 52개 | 0.049205 → 0.048867 | 0.07961% → 0.07852% |
+| 추가 분포 144개 | 0.132538 → 0.127610 | 5.8329% → 5.4539% |
+
+화살표는 `transfer → damping`입니다. P6 표준편차 2배·목표 0.2%p의 새 100만 회에서 초과가 455건 줄었습니다. 다만 기준 340개 중 직전 `transfer`보다 RMSE가 높은 조건도 110개 있습니다. 같은 공개 칩을 재사용했고 새 기종에서의 검증은 남아 있습니다.
+
+```sh
+python3 src/damping.py --view union29
+python3 src/damping.py --view focus29
+python3 src/damping.py --sample p6 --view controls
+python3 src/damping.py --sample p6check --view sd2
+python3 src/damping.py --sample trial --view new-loss
+python3 src/damping.py --sample peaks --view stages
+```
+
+`union29`는 이번 열세 21개와 15개의 합집합이고 `focus29`는 기존 보호 목록입니다. 두 목록은 6개가 겹칩니다.
+
+[원인과 검증 방법](docs/damping.md) · [고정 조건별 결과](results/damping/focus.csv) · [전체 요약](results/damping/summary.csv) · [P6 재검증](results/damping/p6check.csv)
 
 ## 예산별 측정 설계
 
