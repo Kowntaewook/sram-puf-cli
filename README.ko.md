@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [결과표](results/stable48/)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [결과표](results/narrow48/)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -9,6 +9,12 @@
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
 ## 최신 결과
+
+[XMC 구간 폭 축소 실험](docs/ko/narrow48.md)에서는 기존 측정비와 최대 48대 한도를 유지하면서 구간 폭을 **45%** 줄였습니다. 같은 배정에서 176개 평균 절대 편향은 **80.7%**, 평균 RMSE는 **27.7%** 감소했습니다. 176개 모두 RMSE가 줄었고 기존 동시 악화 14개 중 13개를 포함해 160개에서 두 지표가 함께 개선됐습니다.
+
+최소 관측 포함률은 전체 학습 97.57%, 연도·구간 제외 중 95.73%였습니다. 전체적으로 제외 시 편향 격차가 줄었지만, XMC2015에서는 구간을 뺀 직전 방식보다 편향이 커졌습니다. 두 패널과 분할 결과를 모두 개발에 사용했습니다.
+
+### 이전 홀드아웃 검증
 
 [XMC 홀드아웃 검증](docs/ko/stable48.md)에서 같은 배정의 직전 방식과 비교해 176개 평균 절대 편향을 **42.7%**, 평균 RMSE를 **4.3%** 줄였습니다. 기존 열세 22개 중 21개에서 절대 편향이, 16개에서 두 지표가 함께 줄었습니다. 전체 중 14개에서는 두 지표가 모두 커졌습니다.
 
@@ -49,6 +55,8 @@
 Arduino UNO 10대의 온도 실험에서는 가장 낮은 두 온도를 확보하고 서로 다른 쌍을 뽑아 포함률을 90.79%에서 95.31%로 높이고 폭을 5.36%p에서 2.07%p로 줄였습니다. 특이 기록을 저온 밖으로 옮기면 69.23%로 떨어졌고, XMC의 종료 대수별 선택 방식도 2015년 자료에서는 조기 종료 4개 중 1개만 통과했습니다. 새 기종에 그대로 적용할 수 있다는 근거는 아직 부족합니다.
 
 ```sh
+python3 src/narrow48.py --group focus14
+python3 src/narrow48.py --group total
 python3 src/stable48.py --group focus22
 python3 src/stable48.py --group total
 python3 src/moment48.py --group focus28
