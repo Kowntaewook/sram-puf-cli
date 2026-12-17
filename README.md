@@ -34,6 +34,7 @@ python3 src/compact.py
 python3 src/route.py
 python3 src/shape.py
 python3 src/margin.py
+python3 src/residual.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -409,6 +410,26 @@ python3 src/margin.py --scores examples/margin_scores.json --order 1 2 3 4 5 6 7
 ```
 
 [원인과 두 배정의 검증 결과](docs/margin.md) · [검증 계획](validation/MARGIN_PLAN.md) · [집단별 수치](results/margin/summary.csv) · [분기별 기여](results/margin/events.csv)
+
+## XMC2015 기준을 고정해도 개선되나요?
+
+24대 종료 시 상단 점수와 첫 회차의 영향을 살피고, 36·48대 종료 시 분포의 비대칭을 반영했습니다. 가상 328개 조건의 세 집단 평균은 세 번의 배정에서 모두 낮아졌습니다. 아래는 추가 배정의 결과입니다.
+
+| XMC2015 고정 기준 | 평균 RMSE(%p) | 평균 목표 초과율(%) | 과거 340개에서 `transfer` 대비 열세(RMSE / 초과율) |
+|---|---:|---:|---:|
+| 직전 방식 | 0.15182162 | 7.236175 | 1 / 0 |
+| 세 규칙 적용 | 0.15136416 | 7.188605 | 1 / 1 |
+| 첫 회차 보정 강화 제외 | 0.15181886 | 7.235312 | 1 / 0 |
+
+첫 회차 보정 강화를 빼면 기존 열세 수를 유지하지만 평균 개선 폭도 작아집니다. 기종별 홀드아웃에서 추적한 5개 조건 중 재확인 배정의 XMC 2개에서는 `shape`보다 초과가 각각 1건 많았습니다. 같은 칩의 재배정이므로 새 기종 검증은 남아 있습니다.
+
+```sh
+python3 src/residual.py --sample check
+python3 src/residual.py --sample check --candidate without_first_gain
+python3 src/residual.py --sample confirm --lane holdout --subset focus5 --against shape
+```
+
+[종료 대수별 원인과 규칙 제거 결과](docs/residual.md) · [주 검증 계획](validation/RESIDUAL_PLAN.md) · [추가 확인](validation/RESIDUAL_CHECK.md) · [조건별 결과](results/residual/conditions.csv)
 
 ## 예산별 측정 설계
 

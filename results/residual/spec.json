@@ -1,0 +1,95 @@
+{
+  "freeze": "a3952184ecc2c7c6c9f134edafc5e4cec00d8e73",
+  "check_freeze": "c2f70f81251f55c9a097c7893368747942275aee",
+  "hashes": {
+    "validation/RESIDUAL_CHECK.md": "e75a9f828c2654c4b1e15f7470c6e8a8aa9e21bf8f35a90afee0d94d52cd4c2b",
+    "src/residual_adjustment.py": "ea65a3b5848ed51c3723495d61ac5a7cc63025722512208253bc424f307978e0",
+    "validation/RESIDUAL_PLAN.md": "75f6a2acc8efb714cb8c630219d2fc1ebce6eaaea007c6e366ac9b69009ce95f",
+    "src/margin_study.py": "778d5bf6e579e5ffbef34d68aaac2c9900b2c1279deb2be5bc0269f9d1e4601b",
+    "results/margin/conditions.csv": "9bfa30c3aef150fe15ac6476353b0773a6c85da089128aff7b8da2e01600bb76"
+  },
+  "seeds": {
+    "main": 20270218,
+    "confirm": 20270219,
+    "stress": 20270220,
+    "peaks": 20270221,
+    "atan": 20270222,
+    "power": 20270223,
+    "check": 20270224
+  },
+  "blocks": 20,
+  "evaluations": [
+    {
+      "sample": "fresh",
+      "lane": "holdout",
+      "conditions": 740,
+      "trials": 14800000
+    },
+    {
+      "sample": "fresh",
+      "lane": "fixed",
+      "conditions": 356,
+      "trials": 7120000
+    },
+    {
+      "sample": "confirm",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "confirm",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "check",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "check",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "replay",
+      "lane": "fixed",
+      "conditions": 372,
+      "trials": 8400000
+    },
+    {
+      "sample": "prior",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "dev1",
+      "lane": "holdout",
+      "conditions": 356,
+      "trials": 7120000
+    },
+    {
+      "sample": "dev1",
+      "lane": "fixed",
+      "conditions": 356,
+      "trials": 7120000
+    },
+    {
+      "sample": "dev2",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "focus",
+      "lane": "holdout",
+      "conditions": 18,
+      "trials": 360000
+    }
+  ]
+}
