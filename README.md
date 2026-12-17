@@ -36,6 +36,8 @@ python3 src/shape.py
 python3 src/margin.py
 python3 src/residual.py
 python3 src/efficiency.py
+python3 src/intervals.py --view overview
+python3 src/intervals.py --view early --chip XMC2016
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -454,6 +456,29 @@ python3 src/efficiency.py --chip STM32 --view schedule --seed 42
 
 [비용과 정확도 공동 최적화](docs/efficiency.md) · [검증 계획](validation/EFFICIENCY_PLAN.md) · [비용 비교표](results/efficiency/validation.csv) · [정확도 비교표](results/efficiency/accuracy.csv)
 
+## 4번 연구 · 일찍 멈춰도 95% 구간이 기준값을 포함하나요?
+
+기존 추정값에 표준오차의 1.96배를 더하고 뺀 구간은 조기 종료 후 95%를 일관되게 유지하지 못했습니다. XMC2016에서 목표 0.4%p로 48대 전에 끝난 71,244건의 결과입니다. 기준값은 전체 보드의 9회 평균 비트 불일치율입니다.
+
+| 구간을 정하는 방식 | 실제 포함률 | 포함률의 95% 윌슨 구간 | 평균 전체 폭 |
+|---|---:|---:|---:|
+| 기존 추정값 ± 1.96 표준오차 | 88.851% | 88.618~89.080% | 0.968%p |
+| 같은 패널에서 종료 대수를 합쳐 보정 | 92.941% | 92.751~93.127% | 0.616%p |
+| 같은 패널에서 종료 대수별로 보정 | **94.948%** | **94.785~95.107%** | **0.634%p** |
+
+7개 패널과 4개 목표를 조합해 조건별로 5만 회씩 두 번 검증했습니다. **조기 종료만** 집계했을 때 포함률의 95% 윌슨 구간 전체가 사전에 정한 94.5~95.5% 안에 든 조건은 순서대로 8개, 22개, 27개였습니다. 48대까지 포함하면 8개, 28개, 28개입니다. STM32 목표 0.2%p에서는 조기 종료가 71건뿐이어서 전체 폭을 대신 썼고 52건만 포함했습니다.
+
+보정에는 같은 패널의 알려진 기준값이 필요합니다. 평가할 기종을 제외하고 다른 기종에서 구간 폭을 정하면 전체 시행 기준 28개 조건 모두 허용 범위를 벗어났습니다. 새 칩에 95%를 보장할 수 없습니다.
+
+```sh
+python3 src/intervals.py --view overview
+python3 src/intervals.py --view early --chip XMC2016 --target-rmse 0.4
+python3 src/intervals.py --view stops --chip STM32 --target-rmse 0.2 --method by_stop
+python3 src/intervals.py --view cost --chip STM32
+```
+
+[검증 결과와 CLI 사용법](docs/intervals.md) · [고정한 검증 계획](validation/INTERVAL_PLAN.md) · [전체 시행](results/intervals/coverage.csv) · [조기 종료와 대수별 결과](results/intervals/stops.csv)
+
 ## 예산별 측정 설계
 
 `optimize`는 기본 설정에서 STM32의 판독 기록을 최대 144개까지 분석합니다. 예산은 원 단위로 입력하세요. `XMC2015`와 `XMC2016`은 같은 기종에서 서로 다른 해에 수집한 자료입니다. 칩 이름은 대소문자를 구분하지 않습니다.
@@ -496,6 +521,7 @@ python3.12 -B -S -m unittest discover -s tests -p test_guard.py -v
 python3.12 -B -S src/guard_study.py
 python3.12 -B -S -m unittest discover -s tests -p test_relative.py -v
 python3.12 -B -S src/relative_study.py
+python3.12 -B -S -m unittest discover -s tests -p test_intervals.py -v
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/analyze.py
@@ -509,7 +535,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `data/correction.json`, `examples/`, `results/`와 `figures/`의 파일이 갱신됩니다. 문서와 집계 결과는 2026년 12월 16일 기준입니다.
+위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `data/correction.json`, `examples/`, `results/`와 `figures/`의 파일이 갱신됩니다. 2026년 12월 17일에 추가한 4번 연구의 재계산 명령은 [구간 검증 문서](docs/intervals.md)에 있습니다.
 
 ## 원자료부터 다시 만들기
 
