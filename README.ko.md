@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [48대 한도에서 구간 폭 줄이기](docs/ko/precision48.md)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -8,13 +8,21 @@
 
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
-## 바로 실행
+## 최신 결과
+
+[두 연도 공통 보정](docs/ko/transfer48.md)은 기존 간격으로 부팅한 XMC 자료에서 희소 조건 하나의 별도 검증을 포함해 종료 대수별 24개 조건을 모두 통과했습니다. 일반 배정만으로는 23개입니다. 같은 측정 비용으로 평균 폭을 2016년 1.674→0.869%p, 2015년 1.495→0.885%p로 줄였습니다. 연속 부팅에는 별도 방식을 적용해 대수별 72개 중 55개를 통과했습니다.
+
+[UNO 선별 방식](results/transfer48/uno.csv)은 특이 보드의 두 번째 기록을 7번으로 옮겼을 때 포함률을 59.78%에서 95.13%로 높였습니다. 10대에서 평균 45.94개 기록을 사용했습니다. 전체 보드의 온도 표기가 틀렸을 때는 [별도 47개 기록 설계](results/transfer48/blind.csv)가 95.17%였습니다. 측정 전에 방식을 선택해 주세요. 두 연도와 UNO 자료 모두 개발 과정에서 확인했습니다.
+
+## 이전 결과와 실행 예시
 
 [기존 XMC 비용 절감안](docs/ko/portable48.md)은 46대 × 7회 검증에 비해 평균 추가 비용을 87.31% 줄였으나 구간 폭이 0.91%p에서 2.70%p로 늘었습니다. [새 방식](docs/ko/precision48.md)은 같은 측정비로 XMC2016 배정 800만 건에서 평균 폭을 1.674%p까지 줄였습니다. 전체와 조기 종료 조건은 각각 4개 모두 통과했습니다. 종료 대수별 12개 조건 중 통과 수는 5개에서 11개로 늘었습니다. 목표 0.5%p에서 48대까지 간 경우 Wilson 하한이 94.4899%로 미달했습니다. 별도 비교에서 512회 고정 방식은 평균 폭이 0.909%p로 더 좁았으나 대수별로는 6개만 통과했습니다.
 
 Arduino UNO 10대의 온도 실험에서는 가장 낮은 두 온도를 확보하고 서로 다른 쌍을 뽑아 포함률을 90.79%에서 95.31%로 높이고 폭을 5.36%p에서 2.07%p로 줄였습니다. 특이 기록을 저온 밖으로 옮기면 69.23%로 떨어졌고, XMC의 종료 대수별 선택 방식도 2015년 자료에서는 조기 종료 4개 중 1개만 통과했습니다. 새 기종에 그대로 적용할 수 있다는 근거는 아직 부족합니다.
 
 ```sh
+python3 src/transfer48.py
+python3 src/transfer48.py --view uno --chip OneBoard7
 python3 src/precision48.py --view repeat --method staged --stop early
 python3 src/precision48.py --view follow_uno --method distinct
 python3 src/portable48.py --view diagnosis

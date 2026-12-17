@@ -71,4 +71,6 @@ def blind_interval(rows,seed):
     obs = 100*hits/(36*PAIR_BITS)
     noise = fmean(v*(100-v) for v in mu)/(36*PAIR_BITS)
     center,half = blind_bounds(obs,noise,sqrt(sum(ss)/num),int(bool(high)),fmean(high or [0]))
+    if half<=0:
+        raise ValueError('Zero estimated uncertainty.')
     return main.prev.base.summarize(center,center-half,center+half)

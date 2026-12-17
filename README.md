@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [48-board precision study](docs/en/precision48.md) · [Results](results/precision48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Results](results/transfer48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/transfer48.py
+python3 src/transfer48.py --view uno --chip OneBoard7
 python3 src/precision48.py --view repeat --method staged --stop early
 python3 src/precision48.py --view follow_uno --method distinct
 python3 puf.py optimize --chip XMC2016 --budget 2000000 --owned 6 --reads 120
@@ -22,7 +24,13 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
-## Key findings
+## Latest results
+
+The [shared XMC audit](docs/en/transfer48.md) passed all 24 exact stopping checks across the two spaced-record campaigns, including a predeclared separate replay for one rare 2015 condition. The ordinary subset alone passed 23/24. Mean width fell from 1.674 to 0.869 pp in 2016 and from 1.495 to 0.885 pp in 2015 at the same acquisition cost as the previous staged audit. The result is specific to that schedule. A separate follow-up for consecutive starts passed 55 of 72 exact checks.
+
+[UNO screening](results/transfer48/uno.csv) reached 95.13% coverage when one board's unusual reading moved from position 2 to 7, up from 59.78%. The mean was 45.94 records across ten boards. With wrong labels across every board, the separate [47-record design](results/transfer48/blind.csv) reached 95.17%. Choose the schedule before acquisition. Both years and the UNO panels informed development.
+
+## Earlier findings
 
 **The same XMC2016 records support narrower intervals.** In [eight million new allocations](results/precision48/repeat.csv), a stop-dependent audit reduced mean width from 2.701 to 1.674 pp at the same acquisition cost. It passed all four overall and all four early checks, and 11 of 12 exact stopping checks. At 0.5 pp and 48 boards the Wilson lower bound was 94.4899%. A fixed 512 draws gave 0.909 pp width in a separate comparison but passed only 6 of 12 exact checks. The stop-dependent rule also missed three of four early checks on XMC2015. [Methods and limitations](docs/en/precision48.md)
 
