@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [XMC estimates for unseen boot windows](bridge48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [XMC bias by year and interval calibration](scale48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -51,3 +51,4 @@ For the latest comparison, start with [XMC estimates for unseen boot windows](br
 - [XMC holdout bias at fixed width](stable48.md)
 - [Narrower XMC intervals after stopping](narrow48.md)
 - [XMC estimates for unseen boot windows](bridge48.md)
+- [XMC bias by year and interval calibration](scale48.md)

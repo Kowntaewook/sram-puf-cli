@@ -1,6 +1,6 @@
 # Sampling error for SRAM measurements
 
-[한국어](METHODS.ko.md) · [Project guide](README.md) · [Post-stopping intervals](docs/en/portable48.md) · [Precision and thermal design](docs/en/precision48.md) · [Transfer tests](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md)
+[한국어](METHODS.ko.md) · [Project guide](README.md) · [Post-stopping intervals](docs/en/portable48.md) · [Precision and thermal design](docs/en/precision48.md) · [Transfer tests](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md)
 
 ## What the estimate measures
 
