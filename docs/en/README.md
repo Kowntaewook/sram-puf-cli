@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Narrower XMC intervals after stopping](narrow48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [XMC estimates for unseen boot windows](bridge48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -50,3 +50,4 @@ For the latest comparison, start with [Narrower XMC intervals after stopping](na
 - [Bias and RMSE after stopping on XMC](moment48.md)
 - [XMC holdout bias at fixed width](stable48.md)
 - [Narrower XMC intervals after stopping](narrow48.md)
+- [XMC estimates for unseen boot windows](bridge48.md)
