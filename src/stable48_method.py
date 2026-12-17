@@ -57,7 +57,13 @@ def calculate(data, total, target, stop):
     result = old.center48.calculate(data, total, target, stop)
     med, x = features(data['prefix'], stop, target)
     center = med+fsum(v*b for v,b in zip(x, models()['joint'], strict=True))
-    half = WIDTH*result['width_pp']/2
+    # Match the batch width directly. Subtracting the previous, randomized
+    # endpoints can carry a rounding bit from the discarded bit-sample center.
+    means = [fmean(row['pairs_pct']) for row in data['prefix']]
+    n = len(means)
+    noise = fmean(y*(100-y) for y in means)/(n*prior.BITS)
+    _, variance = prior.old.old.anchor(n, target, stop, med)
+    half = prior.old.old.base.base.Z*sqrt(variance+noise)*WIDTH
     result.update(prior.old.old.base.base.summarize(center, center-half, center+half),
                   method='stable')
     return result

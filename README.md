@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Results](results/moment48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Results](results/stable48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/stable48.py --group focus22
+python3 src/stable48.py --group total
 python3 src/moment48.py --group focus28
 python3 src/moment48.py --group total
 python3 src/tail48.py --group focus17
@@ -33,6 +35,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[XMC holdout checks](docs/en/stable48.md) paired the new center with the previous one on identical allocations. Across 176 cells, mean absolute bias fell **42.7%** and mean RMSE **4.3%**. Of 22 previous regressions, 21 improved in absolute bias and 16 improved in both metrics. Across all cells, 14 worsened in both.
+
+The lowest observed coverage was **99.02%** for the full fit and **98.64%** across holdout checks. Intervals remain conservative. Width and modeled cost matched the previous study, with at most 48 boards. Both panels informed development, so these checks measure sensitivity to removing a year or window on known data.
+
+### Previous deterministic center
 
 [A deterministic XMC interval center](docs/en/moment48.md) reduced absolute bias and RMSE together in all 28 prior regressions and all 72 stopping cells. In the 28, mean absolute bias fell **66.8%** and mean RMSE fell **52.3%**. Width fell 10% at the same modeled acquisition cost, with at most 48 boards.
 
