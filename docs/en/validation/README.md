@@ -45,3 +45,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Locked evaluation of intervals without a target calibration table](PORTABLE48_PLAN.md)
 - [Follow-up after observing the locked results](PORTABLE48_FOLLOWUP.md)
 - [Confirmation of lower-cost choices](PORTABLE48_BUDGET.md)
+- [Narrower intervals at fixed acquisition cost](PRECISION48_PLAN.md)
