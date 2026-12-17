@@ -49,7 +49,12 @@ def assignments(p,seed,count):
         boards,cols = b.draw(p,seed,count)
         return values(p)[boards,cols],b.stopping(p,boards,cols)
     # Its panel has one additional board. Draw a separate permutation of all 144.
-    _,cols = b.draw('XMC2016',seed,count)
+    # Same random permutation stream as the locked run, without loading 2016 scores.
+    order = np.random.default_rng([seed,0,1]).permuted(
+        np.broadcast_to(np.arange(9,dtype=np.int16),(count,9)),axis=1)
+    key = np.full(512,-1,dtype=np.int16)
+    key[b.TRIPLE_MASK] = np.arange(84)
+    cols = np.tile(key[b.BITS[order[:,np.asarray(boot.BLOCK)]].sum(axis=2)],(1,4))
     v = values(p)
     boards = np.random.default_rng([seed,2015]).permuted(
         np.broadcast_to(np.arange(len(v),dtype=np.int16),(count,len(v))),axis=1)[:,:48]
