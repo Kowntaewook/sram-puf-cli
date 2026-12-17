@@ -1,0 +1,13 @@
+# XMC center and width after joint regressions
+
+[Validation plans](README.md) · [Korean edition](../../ko/validation/NARROW48_PLAN.md) · [Original protocol](../../../validation/NARROW48_PLAN.md)
+
+Freeze the 14 pooled cells in [e1b1695](../../../results/stable48/diagnosis.csv) with negative absolute bias gain AND negative RMSE gain for stable against joint. Keep their 162 complements and the earlier 22. Decompose the historical MSE increase into squared bias and variance, and into mean squared movement and its cross term with the previous error. Check a fixed 75% stable mixture with joint. Use historical moments to separate changes in loss, board features and conditional training size.
+
+Before fresh draws, freeze the [center and width](../../../src/narrow48_method.py), [fit](../../../src/narrow48_fit.py) and [vectors](../../../src/narrow48.json). Retain the 2 to 1 stop-to-additional bias weights. Include four scaled moments and seven empirical tail frequencies. Use 180,000 historical conditional training allocations per rare cell. A single training year switches to the same fixed skew-adjusted fallback in either direction. Use one common width factor, 0.55 of stable. The development panels, their split behavior and historical error ratios informed design. New allocations measure replay performance on these panels.
+
+Pair stable with narrow, stable_year with narrow_year and stable_window with narrow_window. Exclude the evaluation year or the matching window in both years for both sides. Compare equally weighted cell means of absolute signed mean error and RMSE of the verification center over 14 and 176. Track individual regressions, the other 162, the prior 22 and the 72 exact stops. Report the increase in absolute bias from full to each exclusion, seed sensitivity and paired Monte Carlo errors. Keep original stopping and point estimation, 160 bit draws per reserved board, at most 48 boards and identical acquisition masks. Compare the first 1,250 allocations per main batch against fixed46.
+
+Follow the [previous protocol](STABLE48_PLAN.md) with 20290411 and 20290421, six batches of 200,000 per seed and year, 0–5 for main windows and 6–11 for additional windows. Retain ordinary counts. Replace just the six 0.5 pp / 48-board cells with 90,000 conditional draws per seed and year stream from 20290431 and 20290441. Keep conditional samples out of overall, early and cost summaries.
+
+Require pooled observed coverage ≥95% in each of 24 overall, 24 early, 72 exact and 56 additional cells for each candidate. Count invalid intervals as misses. Report two-sided Wilson limits, one-sided Bonferroni Wilson lower limits across 176 per method, the earlier 94.5–95.5% tolerance check and both individual seeds separately. Retain failures.

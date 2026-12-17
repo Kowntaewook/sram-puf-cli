@@ -54,3 +54,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Stopping count and tail calibration for XMC](TAIL48_PLAN.md)
 - [Reducing stopping bias and RMSE under a coverage floor](MOMENT48_PLAN.md)
 - [XMC year and boot-window sensitivity at fixed width](STABLE48_PLAN.md)
+- [XMC center and width after joint regressions](NARROW48_PLAN.md)
