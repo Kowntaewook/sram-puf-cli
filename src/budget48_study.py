@@ -68,8 +68,14 @@ def draw(panel,seed,count):
     return boards,np.tile(cols,(1,4))
 
 
+@lru_cache(None)
+def stopping_table(panel):
+    # Match the exact original float-to-tick conversion, including an SE threshold tie.
+    return np.asarray(next(v for p,v,_ in prior.panels() if p==panel))
+
+
 def stopping(panel,boards,cols):
-    scores = table(panel,3)[0][boards,cols]
+    scores = stopping_table(panel)[boards,cols]
     stops = {t:np.full(len(boards),48,dtype=np.int16) for t in prior.TARGETS}
     for n in (36,24):
         se = scores[:,:n].std(1,ddof=1)/math.sqrt(n)
