@@ -40,6 +40,7 @@ python3 src/intervals.py --view overview
 python3 src/intervals.py --view early --chip XMC2016
 python3 src/interval_extension.py --view rare --target-rmse 0.2
 python3 src/interval_extension.py --view audit --method cf_288
+python3 src/budget48.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -503,6 +504,30 @@ python3 src/interval_extension.py --view cost --size 288
 ```
 
 [원인과 재검증 결과](docs/interval_extension.md) · [기종 비교](results/interval_extension/coverage.csv) · [희소 조건](results/interval_extension/rare.csv) · [후보 선택 후 재확인](results/interval_extension/audit.csv)
+
+## 3·4번 결합 · 기존 측정과 합쳐 48대 안에서 95% 구간을 얻을 수 있나요?
+
+**STM32의 고정 설계는 추가 판독 없이 세 목표 모두 통과했습니다.** 목표 0.4%p에서 기존 30대 × 3회 기록을 그대로 쓰면 총비용은 1,049,862원이고, 30만 회 재배정에서 포함률은 95.164%였습니다. 기존 적응형 종료와 점추정도 그대로 유지했습니다.
+
+| STM32 목표 0.2%p의 조기 종료 238,523건 | 포함률 | 평균 폭 | 평균 추가 비용 |
+|---|---:|---:|---:|
+| 기존 패널의 방향별 보정 | 95.026% | 0.896%p | 0원 |
+| 공통 40대 × 8회 | 73.104% | 0.641%p | 68,007원 |
+| 종료와 독립적으로 추출한 8쌍 | 95.154% | 2.980%p | 3,439원 |
+
+같은 패널의 보정표가 있으면 기존 방식을 권합니다. 8쌍은 별도 검증 평균을 사용하며 XMC에서는 전체 포함률이 68.011%에 그쳤습니다.
+
+**기종을 제외하고 고른 설계는 전체 28개 조건 중 24개, 조기 종료만 보면 22개를 통과했습니다.** 처음 실패한 XMC를 살펴본 뒤 보드 수를 늘린 46대 × 7회는 각각 28개, 23개였습니다. 28개는 7개 패널과 4개 목표의 조합이며 전체 결과는 네 목표가 같은 표본을 공유합니다. 통과 기준은 포함률의 95% 윌슨 구간 전체가 94.5~95.5% 안에 드는 경우입니다. 새 기종의 모든 종료 조건에서 95%를 유지하는 방법은 아직 확인하지 못했습니다.
+
+```sh
+python3 src/budget48.py --view cost --chip XMC2016 --target-rmse 0.4
+python3 src/budget48.py --view coverage --method calendar
+python3 src/budget48.py --view early --method holdout
+python3 src/budget48.py --view rare --method reserve_8
+python3 src/budget48.py --view rare-check
+```
+
+[비용 비교와 재현 방법](docs/budget48.md) · [고정한 계획](validation/BUDGET48_PLAN.md) · [기종별 포함률](results/budget48/coverage.csv) · [추가 비용](results/budget48/cost.csv) · [사후 분석](results/budget48/sensitivity.csv)
 
 ## 예산별 측정 설계
 
