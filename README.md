@@ -25,6 +25,7 @@ python3 src/rounds.py --view prior62
 python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9
 python3 src/joint.py --view focus29
 python3 src/early.py --view summary
+python3 src/evidence.py --view main7
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -201,6 +202,29 @@ python3 src/early.py --scores examples/joint_scores.json --reference 9 --order 3
 이번 `exceed23`은 직전 배정표 보정에서 발생한 초과율 열세입니다. 앞 단계의 `joint.py --view exceed23`과 11개만 겹칩니다. 배정표를 모르면 `--order`를 생략해 주세요.
 
 [원인 분석과 검증 결과](docs/early.md) · [고정 64개 조건](results/early/focus.csv) · [열세 변화](results/early/transitions.csv) · [전체 요약](results/early/summary.csv)
+
+## 반복 측정 차이와 회차별 집단 분리 검증
+
+같은 조합을 쓴 두 블록의 점수 차이와 지정 회차를 공유한 집단의 분포를 확인해 24대 종료 보정을 조절했습니다. 추가 측정 없이 직전 방식과 비교했습니다.
+
+| 조건 | 중점 대비 RMSE 열세 | 중점 대비 초과율 열세 | 평균 초과율 |
+|---|---:|---:|---:|
+| 기준 가상 340개 | 0 → 0 | 7 → **3** | 2.6945% → 2.6845% |
+| 기존 29개 | 0 → 0 | 2 → **0** | 1.0959% → 1.0848% |
+| 비대칭 변환 156개 | 8 → **0** | 10 → **4** | 3.1596% → 3.1242% |
+
+기준 340개 중 직전보다 RMSE가 높아진 경우는 194개입니다. 추가 시드에서 비대칭 변환의 초과율 열세는 10개로 같았습니다. XMC2016을 제외하면 기준과 비대칭 변환 모두 직전보다 두 평균이 소폭 높아졌습니다. 새 칩에서의 검증이 필요해 보완식은 별도 명령으로 제공합니다.
+
+```sh
+python3 src/evidence.py --view main7
+python3 src/evidence.py --view stress8
+python3 src/evidence.py --view stress10
+python3 src/evidence.py --sample stress --view new-loss
+python3 src/evidence.py --sample recheck --view summary
+python3 src/evidence.py --sample curve --view losses
+```
+
+[원인 분석과 비교 검증](docs/evidence.md) · [고정 22개](results/evidence/focus.csv) · [전체 요약](results/evidence/summary.csv) · [패널별 비교](results/evidence/panels.csv)
 
 ## 예산별 측정 설계
 

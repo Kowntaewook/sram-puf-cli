@@ -1,0 +1,18 @@
+{
+  "freeze": "3b966bcc31c4200f6d7139b7082d13f94daf9696",
+  "hashes": {
+    "src/evidence_adjustment.py": "e8379d405209ef35c100c6062f1df6f5cbe548bbf48bbfc49c1d0827fbb1e9e8",
+    "validation/EVIDENCE_PLAN.md": "93e19d5d321a2e634cef2f14bccf315780c00b164558b8177ca42b598e78c64a",
+    "src/early_study.py": "e46fe1cdf3f529abcc929ecc1e0b49c6a49a6f54650de30c590186655247762a",
+    "results/early/main.csv": "9da964ecf18c8cd0e7702669cd2d293737b6a41f3590503cf83dfd702b1d9b7d",
+    "results/early/repeat.csv": "302fb68844eef1f48d0652769e6d3df541fff8410eb9ca256e45e5ec8f9255be",
+    "results/early/extra.csv": "efb82f0c02689ca25242623c6baf2e035d757f4ce531e71ae414c147b2801841",
+    "results/early/fresh.csv": "8a1b1ad869245e6ab8dfa08aae56e45f4cf53f6a53283e2c9c6945f2230853fa",
+    "results/early/new.csv": "52117bdc0123733ec0d69b9793f801944b6230b5d26985891a44c014bfd16bd5",
+    "results/early/confirm.csv": "25959e652368cb1bb6365bb7d63f6beb5e51ce21786e706250454892c55d2748",
+    "results/early/holdout.csv": "9ce42a287f5b5d47768287c6864b38447ca29a717a09528ea8916a9431000562",
+    "results/early/check.csv": "674740f5628ca488fe86726134acf9d332d328e3a629632e8f14dd55f0fa3b76",
+    "results/early/stress.csv": "bf3a3d94017d58b168c142894f3ad63e31e2bec277e32887b65f370b5883ce15",
+    "results/early/precision.csv": "0ba2f36e8089eb9b7b65a39137548bae1e5b05a1199302f60e220961fbc87c69"
+  }
+}
