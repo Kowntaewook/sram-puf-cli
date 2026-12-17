@@ -1,0 +1,13 @@
+lane,group,conditions,rmse_before,rmse_after,rmse_new,rmse_resolved,exceed_before,exceed_after,exceed_new,exceed_resolved
+replay,all,340,1,6,5,0,0,0,0,0
+replay,XMC,48,0,0,0,0,0,0,0,0
+replay,STM32,32,1,1,0,0,0,0,0,0
+replay,TalTech,260,0,5,5,0,0,0,0,0
+fixed,all,328,5,13,8,0,5,5,0,0
+fixed,XMC,36,0,0,0,0,0,0,0,0
+fixed,STM32,32,1,1,0,0,2,2,0,0
+fixed,TalTech,260,4,12,8,0,3,3,0,0
+holdout,all,328,9,9,0,0,2,2,0,0
+holdout,XMC,36,0,0,0,0,0,0,0,0
+holdout,STM32,32,1,1,0,0,1,1,0,0
+holdout,TalTech,260,8,8,0,0,1,1,0,0

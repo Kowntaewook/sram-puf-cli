@@ -1,0 +1,41 @@
+{
+  "freeze": "34109630109f17474a83503287aa03336de7e32c",
+  "inputs": {
+    "src/compact_policy.py": "bf533bc46b04d2ad0f094e58d6f6170863c061e8533536da995a730b683246f9",
+    "validation/COMPACT_PLAN.md": "225fed22436b9e9f582509adbeb0d9258b1caf114fb7151789041ec278336355",
+    "results/refine/main.csv": "6af8215d01b3010d5b0e295f883e5074fa91a763f0b94de8b639504e3a61cfbb",
+    "src/refine_study.py": "fef60756e2d536f9fef8b1734a0a7e5e21e37d1712fa746fb3fdae904a92c0f8"
+  },
+  "seeds": {
+    "main": 20270128,
+    "stress": 20270129,
+    "peaks": 20270130
+  },
+  "trials": 20000,
+  "blocks": 20,
+  "rules": [
+    "rounds",
+    "trim",
+    "spread",
+    "tail",
+    "weak",
+    "dense"
+  ],
+  "panels": {
+    "XMC2016": "XMC",
+    "STM32": "STM32",
+    "SRAM_1024x32_m16": "TalTech",
+    "RF_128x64_m2_a": "TalTech",
+    "RF_128x64_m2_b": "TalTech",
+    "RF_128x64_m4_a": "TalTech",
+    "RF_128x64_m4_b": "TalTech"
+  },
+  "evaluations": {
+    "XMC": 5840000,
+    "STM32": 5920000,
+    "TalTech": 1360000,
+    "fixed": 8400000
+  },
+  "held_per_lane": 13120000,
+  "replayed": 372
+}

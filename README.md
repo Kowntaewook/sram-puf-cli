@@ -30,6 +30,7 @@ python3 src/transfer.py --view summary
 python3 src/damping.py --view summary
 python3 src/selector.py --sample rfaudit --view controls
 python3 src/refine.py --view focus
+python3 src/compact.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -331,6 +332,22 @@ python3 src/refine.py --scores examples/refine_scores.json --reference 9 --order
 ```
 
 [원인과 검증 결과](docs/refine.md) · [고정 목록](results/refine/focus.csv) · [전체 요약](results/refine/summary.csv) · [새 RF 결과](results/refine/rfcheck.csv) · [추가 100만 회 결과](results/refine/pooled.csv)
+
+## 반도체 종류에 따라 보정 규칙을 줄여도 될까요?
+
+XMC·STM32·TalTech를 한 집단씩 빼고 나머지 두 집단에서 기준값과 규칙을 골랐습니다. 같은 칩 50개를 공유하는 TalTech의 P6와 RF 네 구성은 함께 제외했습니다. 가상 328조건에서 집단별로 선택한 조합은 세 집단 모두 평균 RMSE가 조금 올라 두 지표를 동시에 유지하지 못했습니다. XMC의 증가폭은 재배정 표준오차보다 작았습니다.
+
+기존 XMC2015 기준에서 64개 조합을 비교하면 `weak` 하나를 뺀 **다섯 규칙**이 평균을 유지하는 가장 작은 조합입니다. 새 배정에서 세 집단 동일 가중 평균 RMSE는 0.151219 → 0.151215%p, 초과율은 7.141168% → 7.141155%였습니다. 개선은 TalTech에 집중됐고, 기존 `transfer`보다 RMSE가 높은 조건은 5 → 13개로 늘었습니다. 여섯 규칙을 쓰는 `refine`을 유지하고 `compact`는 실험용으로 제공합니다.
+
+```sh
+python3 src/compact.py
+python3 src/compact.py --view gaps --group TalTech
+python3 src/compact.py --view ablations --group macro
+python3 src/compact.py --view transfer --group all
+python3 src/compact.py --scores examples/compact_scores.json --order 1 2 3 4 5 6 7 8 9
+```
+
+[분석과 재현 방법](docs/compact.md) · [사전 검증 계획](validation/COMPACT_PLAN.md) · [훈련과 평가 차이](results/compact/splits.csv) · [규칙별 제거 결과](results/compact/ablations.csv)
 
 ## 예산별 측정 설계
 
