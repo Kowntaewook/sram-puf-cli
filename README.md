@@ -28,6 +28,7 @@ python3 src/early.py --view summary
 python3 src/evidence.py --view main7
 python3 src/transfer.py --view summary
 python3 src/damping.py --view summary
+python3 src/selector.py --sample rfaudit --view controls
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -278,6 +279,33 @@ python3 src/damping.py --sample peaks --view stages
 `union29`는 이번 열세 21개와 15개의 합집합이고 `focus29`는 기존 보호 목록입니다. 두 목록은 6개가 겹칩니다.
 
 [원인과 검증 방법](docs/damping.md) · [고정 조건별 결과](results/damping/focus.csv) · [전체 요약](results/damping/summary.csv) · [P6 재검증](results/damping/p6check.csv)
+
+## 종료 후 기존 보정과 분산 조절 보정 중 하나 선택하기
+
+`selector`는 24대에서 측정이 끝나면 중앙부 재계산으로 추정값이 움직인 방향과 양 끝 점수가 전체 폭에 미친 영향을 확인합니다. 같은 관측에서 계산한 `transfer`와 `damping` 중 하나를 사용하며 추가 측정은 없습니다.
+
+기준 가상 340개에서 `transfer` 대비 RMSE 열세는 **110개에서 18개**, 초과율 열세는 **14개에서 5개**로 줄었습니다. RF의 기존 RMSE 열세 97개 중 84개가 우위로 바뀌었고 8개는 동률, 5개는 여전히 열세였습니다.
+
+| 새 난수로 RF 208개를 조건마다 10만 회 검증한 결과 | 평균 RMSE(%p) | 평균 목표 초과율 |
+|---|---:|---:|
+| 기존 보정 `transfer` | 0.08102316 | 0.760442% |
+| 분산 조절 `damping` | 0.08054541 | 0.746942% |
+| 자동 선택 `selector` | **0.08052584** | **0.746486%** |
+
+자동 선택으로 직전 방식보다 2,080만 회 중 초과가 95건 줄었습니다. RF m2_a에서는 10건 늘었습니다. 새 가상 340개에서도 평균 두 지표가 낮아졌으나 초과율 감소는 반복 오차에 비해 작았습니다. 같은 칩을 재배정한 결과이므로 새 기종에서의 검증은 남아 있습니다.
+
+```sh
+python3 src/selector.py --view rf97
+python3 src/selector.py --view changes --against transfer
+python3 src/selector.py --sample rfaudit --view uncertainty --against damping
+python3 src/selector.py --sample validation --view new-loss --against midpoint
+python3 src/selector.py --sample p6audit --view sd2
+python3 src/selector.py --scores examples/selector_scores.json --reference 9 --order 1 2 3 4 5 6 7 8 9
+```
+
+마지막 명령은 가상 입력 예시입니다. 실제 점수를 사용하실 때는 기록한 배정표를 넣어 주세요. 배정표가 없으면 `--order`를 생략하시면 됩니다.
+
+[원인과 검증 결과](docs/selector.md) · [고정 목록](results/selector/focus.csv) · [RF 추가 검증](results/selector/rfaudit.csv) · [전체 요약](results/selector/summary.csv) · [열세 변화](results/selector/changes.csv)
 
 ## 예산별 측정 설계
 
