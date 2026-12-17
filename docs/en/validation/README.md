@@ -50,3 +50,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Transfer and stopping under the existing budget](TRANSFER48_PLAN.md)
 - [Consecutive starts and unreliable temperatures](TRANSFER48_FOLLOWUP.md)
 - [Consecutive starts and unordered board samples](BALANCE48_PLAN.md)
+- [Bias of the consecutive-start audit center](CENTER48_PLAN.md)
