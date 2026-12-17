@@ -114,6 +114,10 @@ def compare(job):
                  method=('sample' if bits else 'stratified' if design else 'iid')+str(r),
                  pairs=r*len(v) if design else r)
     runs = {s:simulate(v,seed,design,r,bits,sweep) for s,seed in tests.items()}
+    return pool_runs(label,runs)
+
+
+def pool_runs(label,runs):
     merged = {}
     for k in next(iter(runs.values())):
         xs = [r[k] for r in runs.values()]

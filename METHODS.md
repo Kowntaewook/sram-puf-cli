@@ -1,79 +1,79 @@
-# 수식 및 재현 명세
+# Sampling error for SRAM measurements
 
-## 목표와 관측 단위
+[한국어](METHODS.ko.md) · [Project guide](README.md) · [Post-stopping intervals](docs/portable48.md)
 
-이 연구는 공개된 84대와 9개 날짜를 고정한 설계 기반 재표집 연구다. 모집단의 비트 불일치율을 새로 추론하는 문제와 구별한다. 예산 한 단위는 특정 보드에서 특정 날짜에 기록한 80 KiB 전체 판독 1회다. 160개 영역은 주소 순으로 맞춰 붙인다. 실제 비용이나 두 날짜를 확보하는 데 걸린 시간은 가중하지 않는다.
+## What the estimate measures
 
-한 보드 i의 날짜 u, v에서 같은 위치의 비트가 다른 비율을 백분율로 나타낸 값을 D(i,u,v)로 둔다. k개 날짜 부분집합 s의 점수 X(i,s)는 그 안의 모든 날짜 쌍에 대한 D의 산술평균이다. 추정량은 표본 보드 n대 각각의 X를 같은 가중치로 평균한다. 전체 기준값 μ는 84대 × 36개 날짜 쌍의 평균이다. 보드 한 대의 여러 쌍은 서로 종속될 수 있으므로 쌍들을 독립 표본으로 세지 않는다. 일치율을 사용하면 값은 100 − μ로 바뀌며 절대오차와 RMSE는 그대로다.
+For each board $i$, let $D(i,u,v)$ denote the percentage of bit addresses that differ between records $u$ and $v$. For a subset $s$ of $k$ positions, $X(i,s)$ averages all $\binom{k}{2}$ pair scores within the subset. Each sampled board contributes one such score. The target $\mu$ averages all 36 pairs on all $N$ boards in a specified nine-position frame. A pair can share measurements with other pairs on the same board. The sampling unit for this calculation is the board.
 
-## 설계
+The original STM32 study uses 84 boards and nine recording dates. A read covers 80 KiB, concatenated from 160 regions in address order. All reads have equal weight in this section. The cost model prices the actual acquisition schedule separately. Replacing mismatch by agreement changes the estimand to $100-\mu$ and preserves absolute errors and RMSE.
 
-* 공통 날짜(shared)에서는 k개 날짜를 균등하게 비복원 추출하고 표본의 모든 보드에 그 날짜들을 적용한다.
-* 개별 무작위(independent)에서는 보드마다 k개 날짜를 별도로 균등 비복원 추출한다. 각 보드에서 선택한 부분집합은 다른 보드의 부분집합과 우연히 같을 수 있다.
-* 균형 배정(balanced)에서는 모든 날짜 쌍이 같은 횟수 등장하도록 한 블록표를 사용한다. 9개의 날짜 이름을 한 번 무작위로 치환하고 서로 다른 n대의 보드를 표의 n개 행에 순서대로 무작위 배정한다. 모든 보드가 같은 날짜를 쓰는 설계에 비해 더 많은 날에 측정 설비를 가동할 수 있어야 한다. k=9는 세 설계가 같아지는 대조군이다.
+## Three fixed designs
 
-모든 주 분석에서 보드도 균등 비복원 추출한다. 각 보드에 주어지는 부분집합은 주변분포상 균등하다. 따라서 각 날짜 쌍의 포함 확률은 k(k−1)/(9×8)이며 세 추정량의 기댓값은 모두 μ다.
+Draw $n$ distinct boards uniformly without replacement. In the **shared** design, draw one uniform $k$-subset for every board to use. In the **independent** design, draw a separate uniform subset for each board. In the **balanced** design, randomly permute the nine position labels once and randomly assign boards to the rows of a pair-balanced block schedule. Every pair occurs equally often. This can require more active measurement days than a shared design.
 
-## 닫힌 형태의 표본 오차
+Each board has marginal pair inclusion probability $k(k-1)/(9\times8)$. All three means are unbiased under this fixed design. At $k=9$ the designs coincide. The result does not automatically extend to early stopping.
 
-k를 고정하고 가능한 모든 날짜 부분집합에 대해 다음과 같이 분해한다.
+## Exact mean squared error
 
-    X(i,s) = μ + A(i) + C(s) + E(i,s)
-    A(i) = mean_s X(i,s) − μ
-    C(s) = mean_i X(i,s) − μ
+For fixed $k$, decompose the complete board-by-subset matrix into its grand mean, board effect, subset effect and residual.
 
-Vb, Vt, Ve는 각각 A, C, E를 제곱한 후 전체 원소에 걸쳐 평균한 값이다. N은 전체 보드 수다. 분산 기여분의 단위는 (%p)²이다. 평균제곱오차는 각 행의 합이며 RMSE는 그 제곱근이다.
+```text
+X(i,s) = μ + A(i) + C(s) + E(i,s)
+A(i)   = mean over subsets of X(i,s) − μ
+C(s)   = mean over boards of X(i,s) − μ
+f      = (N − n) / [n(N − 1)]
+g      = N / [n(N − 1)]
+```
 
-    f = (N−n) / [n(N−1)]       g = N / [n(N−1)]
+Let $V_b$, $V_t$ and $V_e$ be the population means of the squares of $A$, $C$ and $E$. Sum each row below for MSE in squared percentage points. Take its square root for RMSE.
 
-| 일정 | 보드 | 날짜 부분집합 | 상호작용 |
+| Design | Boards | Subsets | Interaction |
 |---|---:|---:|---:|
-| 공통 | f Vb | Vt | f Ve |
-| 개별 무작위 | f Vb | Vt/n | Ve/n |
-| 균형 | f Vb | 0 | g Ve |
+| Shared | $f V_b$ | $V_t$ | $f V_e$ |
+| Independent | $f V_b$ | $V_t/n$ | $V_e/n$ |
+| Balanced | $f V_b$ | 0 | $g V_e$ |
 
-공통 일정은 한 열을 선택한 뒤 보드를 추출한다. 개별 무작위 일정에서는 보드가 주어지면 서로 다른 행의 일정 선택은 독립이다. 균형 일정은 각 날짜 쌍의 등장 횟수가 같아서 C의 합뿐 아니라 각 보드에 대해 배정표 전체에서 E의 합도 0이다. 서로 다른 행 두 개의 비복원 배정 공분산은 대응하는 열들의 모집단 공분산에 −1/(N−1)을 곱한 값이다. E의 열들을 배정표에 걸쳐 모두 더하면 보드마다 0이므로 비대각 공분산을 합하면 대각 분산 합의 −1배다. 이를 평균의 분산에 대입하고 전체 날짜 치환에 대해 평균하면 g Ve가 남는다. 복원추출 민감도 분석은 보드 프로필을 독립 추출하므로 f=g=1/n으로 바꾼다. 이 가정은 실제 다른 제조 로트를 검증하지 않는다.
+The shared schedule samples one column first. Independent schedules draw columns independently conditional on the chosen boards. A balanced schedule cancels the common subset effect and makes the sum of scheduled residuals zero for each board. For any two different assigned rows, sampling boards without replacement multiplies the corresponding population covariance by $-1/(N-1)$. The sum of off-diagonal covariances across scheduled residual columns equals the negative of the sum of diagonal variances. Substitution into the variance of the mean, followed by averaging over label permutations, gives $gV_e$.
 
-## 배정표 생성
+In the sensitivity analysis with replacement, both $f$ and $g$ equal $1/n$. This resamples observed profiles and supplies no independent manufacturing lots.
 
-날짜 인덱스는 1부터 9까지며 실제 날짜는 data/audit.json 순서다. results/schedules.csv는 치환 전 배정표다. 각 날짜는 16번씩 등장한다. k가 2, 3, 4, 6, 8, 9일 때 각 쌍은 차례로 2, 4, 6, 10, 14, 16번씩 등장한다.
+## Reconstructing the 144-read schedules
 
-* 2개는 모든 쌍을 두 번씩 쓴다. 8개는 한 날짜를 제외한 모든 경우를 두 번씩 쓴다. 9개는 전 날짜를 16번 쓴다.
-* 3개는 3×3 유한 아핀 평면의 직선 12개를 네 번씩, 6개는 그 여집합을 두 번씩 쓴다.
-* 4개는 0부터 시작하는 네 블록 (0,1,2,3), (0,1,3,6), (0,1,4,5), (0,2,4,6)을 법 9로 순환 이동한다.
+[Date order](data/audit.json) and [block rows](results/schedules.csv) use nine positions. Each occurs 16 times. For $k=2,3,4,6,8,9$, pair frequencies are 2, 4, 6, 10, 14 and 16 respectively.
 
-## 검증과 해석 범위
+- Use each pair twice for $k=2$, each leave-one-out set twice for $k=8$, and the complete set 16 times for $k=9$.
+- Repeat the 12 lines of the affine plane of order three four times for $k=3$. Repeat their complements twice for $k=6$.
+- For $k=4$, cyclically shift the zero-based blocks (0,1,2,3), (0,1,3,6), (0,1,4,5) and (0,2,4,6) modulo nine.
 
-주 분석에서는 수식으로 계산한 RMSE를 사용한다. 각 조건에서 50,000회 무작위로 표집한 값으로 교차검증하며 절대오차의 95번째 백분위수는 모의 표집으로만 계산한다. 이 값은 모집단 신뢰구간이 아니다. 엔진은 NumPy default_rng이며 조건별 시드는 20261216 + 10k + 설계 인덱스(공통 0, 개별 1, 균형 2)다.
+The primary estimates are analytic. A 50,000-draw Monte Carlo check per design uses NumPy's default generator and seed 20261216 + 10k + design index (0, 1, 2 in table order). The simulated 95th percentile of absolute error describes design error. Leave-one-board-out checks recompute the reference on the other 83 boards. Leave-one-date-out checks admit only feasible designs on eight dates, excluding nine-date blocks. Alternative budgets use exact equal allocations and shared or independent schedules. The feasible set varies with budget.
 
-보드 하나씩 제외하는 분석은 남은 83대의 전체 평균을 기준으로 삼는다. 날짜 하나씩 제외하는 분석은 8개 날짜에서 가능한 원래 조건만 비교한다. 9일용 균형표는 여기서 제외한다. 추가 예산 비교는 해당 예산을 정확히 소진하는 균등 배분과 공통·개별 일정만 고려한다. 예산에 따라 가능한 조합이 달라지므로 예산 증가의 순수한 인과 효과를 구하지 않는다. 이 분석은 연구 아이디어 도출을 위한 탐색적 재분석이다.
+## Holding daily workload fixed
 
-## 추가 분석. 하루 작업량을 맞춘 대조 조건
+An additional 72-board, two-read control keeps 16 reads on each of nine dates. Arrange dates in a random cycle and use its nine edges as the pairs for nine boards. Repeat independently eight times. This controls workload while allowing pair frequencies to vary. It samples a particular family of schedules.
 
-이 비교는 주 분석의 결과를 확인한 뒤 추가했다. 72대에 2회씩 배정하고 날짜 9개를 모두 쓰며 날짜별 16대씩을 유지한다. 날짜 9개를 고리 모양으로 무작위 배열해 이웃한 날짜들을 9개 쌍으로 만든다. 고리 하나에서 각 날짜는 두 번 나타난다. 독립적으로 고리 8개를 생성하면 각 날짜가 16번 등장하고 날짜 쌍의 등장 횟수는 달라질 수 있다. 보드 72대를 무작위 비복원 배정한다. 이 방식은 일별 수가 같은 모든 배정표에서 균일추출한 것이 아니다.
+Enumerate all $9! / 18 = 20{,}160$ undirected cycles. For each cycle define a vector $w$ with weight 1/9 on selected pairs and zero elsewhere. Write $u$ for the vector of 36 common pair effects, $H$ for the across-board mean of the cycle variance of $w^T E_i$, and $E_i$ for each board's residual vector. The resulting variance is
 
-역방향과 회전을 제외한 8!/2 = 20,160개 고리를 전부 열거한다. 고리의 36차원 벡터 w는 포함된 쌍에 1/9, 나머지에 0을 준다. u는 C(s)의 벡터, E는 앞서 정의한 잔차 행렬이다. 고리 8회가 독립이므로 공통 일정 분산은 mean_w[(w·u)²]/8이다. 잔차의 일정별 행평균에 대한 분산 H는 mean_{i,w}[(w·E_i)²]/8이다. 비복원 배정 공분산을 적용한 전체 분산은 f Vb + mean_w[(w·u)²]/8 + g Ve − H/(N−1)이다. src/matched.py에서 계산하고 별도로 50,000회 확인했다. 이 비교는 특정한 두 일정 사이의 차이만 보여 준다.
+$$fV_b + \operatorname{Var}_w(w^T u)/8 + gV_e - H/(N-1).$$
 
-## v2. 외부 검증과 인과 해석의 한계
+[The enumeration](src/matched.py) also runs a 50,000-draw check. For any fixed $n,k$, the advantage of balancing over shared scheduling in MSE is $V_t-V_e/(N-1)$. The corresponding advantage over independent scheduling divides this difference by $n$. Either difference can be negative.
 
-외부 자료는 [TUM 공개 저장소 안내](https://www.ce.cit.tum.de/en/eisec/mitarbeiter/florian-wilde/publication-downloads/)의 [2015](https://gitlab.lrz.de/tueisec/PQAS/-/tree/master/matlab/datasets/SRAMxmc/data) 및 [2016](https://gitlab.lrz.de/tueisec/PQAS/-/tree/master/matlab/datasets/SRAMxmc16/data) 캠페인이다. 정식 인용은 [Wilde, 2017](https://doi.org/10.1145/3031836.3031839)이다. 논문 초록의 개략적인 대수보다 [저자 학위논문 §1.9.4](https://mediatum.ub.tum.de/doc/1612868/#page=56) 및 실제 연도별 파일 수를 우선했다. 144대와 143대, 각각 101회로 총 28,987개 판독이다. 일부 기기가 교체된 반복 수집이다.
+For the cycle comparison, let $B$ be the 36-by-9 pair incidence matrix and $Q=I-B(B^T B)^{-1}B^T$. With $u$ treated as a row, define $C^*=\operatorname{mean}((uQ)^2)$ and $H^*=\operatorname{mean}((EQ)^2)$ using elementwise squares. The cycle MSE minus balanced MSE is
 
-원자료 6개 조각의 SHA-256은 Git LFS 해시와 모두 일치했다. 보드 번호를 16진수로 읽었다. 각 보드에 1~101번이 정확히 한 번씩 존재하며 각 판독은 163,840바이트다. 2016년 별도 센서 파일은 제외했다. 두 번째 메모리의 부트로더 영향 범위에 대해 학위논문은 bit, 공개된 [readXMCdata.m](https://gitlab.lrz.de/tueisec/PQAS/-/blob/master/matlab/datasets/SRAMxmc/readXMCdata.m)은 byte 단위에 해당하는 수식을 썼다. 코드 기준 앞 212바이트와 끝 128바이트를 제외해 1,308,000비트를 사용했다. 제외 전 1,310,720비트로도 다시 계산한 raw_spread에서 양쪽 주 배분의 1위는 같았다. 연도별 집계 행은 독립적으로 섞었다. 같은 행 번호가 같은 보드를 가리키지 않는다.
+$$[C^* - H^*/(N-1)]/72.$$
 
-- spread는 1·14·26·39·51·64·76·89·101번이다. 양 끝을 포함해 등간격 실수 위치를 반올림했다. 원자료 첫 회차를 포함한 주 비교다. no_first는 1번만 2번으로 바꾼다.
-- block_01~11은 2~100번을 9회씩 중복 없이 나눈다. 서로 같은 보드를 사용하므로 독립 실험 11개로 해석하지 않는다. 22개 구간 중 회차 쌍 균형에서 72 × 2가 15번, 48 × 3이 7번 앞섰다. 같은 72 × 2에서 균형 배정이 공통보다 유리한 구간은 11개였다.
-- 모든 RMSE는 해당 9회차의 전체 보드·36쌍 평균을 기준으로 한다. 101회 전체 5,050쌍의 평균은 2015년 4.0831%, 2016년 3.8842%로, 9회 대표 구간의 4.4055%와 4.2635%와 다르다. 9회 선택 자체의 차이는 주 RMSE에 포함되지 않는다. XMC 자료에서 회차는 실제 날짜가 아니다.
-- 두 외부 패널에서 84대씩 무작위로 1,000번 골라 기준값을 매번 갱신했다. 균형 일정에서 48대 × 3회가 825번 및 870번 1위였다. 시드는 20261216이다. 표본을 반복해 썼으므로 수치는 관측된 자료에 대한 민감도다.
-- src/replicate.py에서 주 결과와 추가 대조군을 포함한 50개 조건에 대해 각 50,000회 표집해 수식을 검산했다. 몬테카를로 결과의 최대 상대 오차는 0.713%다. 0.1% 이하의 효과는 모의실험만으로 구별하기 어려워 수식과 아래 재검산을 사용했다.
+Each edge has selection probability 1/4. Two incident edges have joint probability 2/56, and disjoint edges have probability 4/56. Projected residuals $z$ sum to zero at each vertex. The ordered adjacent and disjoint cross-products sum to $-2\sum z^2$ and $\sum z^2$. Their weighted contributions cancel. The cycle average has variance $\operatorname{mean}(z^2)/9$. Eight independent cycles divide this by eight, with the finite-board covariance adjustment above.
 
-## 회차 쌍 균형이 유리한 조건
+[Diagnostics](src/diagnostics.py) agree with enumeration to within $10^{-12}$ squared percentage points on 29 panels. The residual share of common pair variation was 28.09% on STM32, 1.36% on XMC2015 and 2.39% on XMC2016. These are retrospective diagnostics.
 
-같은 n과 k에서 공통 일정의 MSE에서 균형 일정의 MSE를 빼면 Vt − Ve/(N−1)이고, 개별 무작위의 MSE에서 균형의 MSE를 빼면 그 값의 1/n이다. 균형이 언제나 유리하다고 결론 내릴 수 없다.
+## XMC data processing and scope
 
-특히 n=72, k=2인 경우 B를 36쌍 × 9회차의 포함 행렬, Q를 I − B(BᵀB)⁻¹Bᵀ로 둔다. 날짜 쌍의 공통효과 벡터 u와 보드별 잔차 행렬 E에서 각 회차의 단순 합으로 설명 가능한 부분을 제거한다. C*=mean[(uQ)²], H*=mean[(EQ)²]이다.
+[TUM's archive](https://www.ce.cit.tum.de/en/eisec/mitarbeiter/florian-wilde/publication-downloads/) contains the [2015](https://gitlab.lrz.de/tueisec/PQAS/-/tree/master/matlab/datasets/SRAMxmc/data) and [2016](https://gitlab.lrz.de/tueisec/PQAS/-/tree/master/matlab/datasets/SRAMxmc16/data) campaigns. See [Wilde 2017](https://doi.org/10.1145/3031836.3031839) and [the dissertation, §1.9.4](https://mediatum.ub.tum.de/doc/1612868/#page=56). File counts give 144 and 143 boards, each with 101 ordered power cycles, or 28,987 reads. The campaigns share some boards. Independent row shuffles break cross-year identifier matching.
 
-    MSE(8개 무작위 고리) − MSE(쌍 균형) = [C* − H*/(N−1)] / 72
+The original checks verified SHA-256 for six archive parts, hexadecimal board identifiers, exactly one record for each index 1–101, and 163,840 bytes per record. The 2016 sensor file is excluded. Following [the reference code](https://gitlab.lrz.de/tueisec/PQAS/-/blob/master/matlab/datasets/SRAMxmc/readXMCdata.m), filtering the second memory in bytes removes 212 leading and 128 trailing bytes, leaving 1,308,000 bits. The unfiltered 1,310,720-bit control gave the same top allocation in both years.
 
-한 고리의 무작위 간선 선택 확률은 1/4이다. 정점을 공유하는 두 간선과 공유하지 않는 두 간선의 동시 포함 확률은 각각 2/56, 4/56이다. 잔차 벡터 z의 정점별 합은 0이다. 따라서 순서 있는 인접 간선의 곱을 모두 합하면 −2Σz², 떨어진 간선의 곱을 합하면 Σz²이다. 두 교차항이 상쇄되어 고리 평균 분산은 mean(z²)/9이고, 8개 고리를 평균하면 mean(z²)/72이다. 남는 비복원 보드 배정 공분산을 반영하면 위 식이 된다. src/diagnostics.py에서 29개 패널 모두에 대해 고리 20,160개 열거 결과와 차이가 1e−12 (%p)² 이내임을 검증했다.
-
-C*가 전체 회차 쌍 공통 분산에서 차지한 비율은 STM32 28.09%, XMC 2015년 1.36%, 2016년 2.39%였다. 이는 사후 진단량이다. 수집 전부터 알 수 있는 예측치가 아니다.
+- The spread window uses cycles 1, 14, 26, 39, 51, 64, 76, 89 and 101. The no-first window replaces cycle 1 with cycle 2. XMC positions are reboot indices.
+- Eleven disjoint nine-cycle blocks partition cycles 2–100. They reuse boards. Among the 22 balanced comparisons, 72 × 2 led in 15 and 48 × 3 in seven. At 72 × 2, balancing beat a shared schedule in 11.
+- Each nine-position analysis uses its own complete reference. The full 5,050-pair averages are 4.0831% and 3.8842%, compared with 4.4055% and 4.2635% for the two spread windows. Nine-position RMSE excludes this window discrepancy.
+- Repeated random subsets of 84 XMC boards gave 48 × 3 the best balanced result in 825 and 870 of 1,000 draws, with a new reference per draw and seed 20261216. This is a sensitivity check on existing observations.
+- [Replication](src/replicate.py) checked 50 settings at 50,000 draws each. The largest relative discrepancy was 0.713%. Effects below 0.1% require the analytic comparison for interpretation.
