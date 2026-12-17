@@ -48,3 +48,4 @@
 - [같은 측정 비용에서 구간 폭 줄이기](PRECISION48_PLAN.md)
 - [종료 대수와 온도 쌍에 따른 후속 비교](PRECISION48_FOLLOWUP.md)
 - [기존 측정비에서 연도 전이와 종료 대수별 검증](TRANSFER48_PLAN.md)
+- [연속 부팅과 신뢰하기 어려운 온도 표기](TRANSFER48_FOLLOWUP.md)

@@ -48,3 +48,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Narrower intervals at fixed acquisition cost](PRECISION48_PLAN.md)
 - [Follow-up by stopping count and temperature pair](PRECISION48_FOLLOWUP.md)
 - [Transfer and stopping under the existing budget](TRANSFER48_PLAN.md)
+- [Consecutive starts and unreliable temperatures](TRANSFER48_FOLLOWUP.md)
