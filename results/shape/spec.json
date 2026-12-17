@@ -1,0 +1,82 @@
+{
+  "freeze": "b281acd154b28889fef065251cd3c80f9b6c9a73",
+  "hashes": {
+    "src/shape_adjustment.py": "4b20d88691ec0c6f97380961476849f328362bed893eec88bd9105ff4f1c4366",
+    "validation/SHAPE_PLAN.md": "c123f611de68e3b8b13fa7be7908720258c0147b8307c68a37425b2d023a5193",
+    "src/route_adjustment.py": "c6e522ed40d8bf7ab30e2391e5a9466207841d21d21bda12e5d28666ffe2f421",
+    "src/route_study.py": "8dd60d64a1864fdba84863a2c0380f4ffcad6d0479b778404cc32e6183c8f75f",
+    "results/route/conditions.csv": "5b5da91a5acefa2c35c434bbcb55db86bfea2137a73c9265306d7260de913529"
+  },
+  "seeds": {
+    "main": 20270204,
+    "stress": 20270205,
+    "peaks": 20270206,
+    "atan": 20270207,
+    "power": 20270208
+  },
+  "blocks": 20,
+  "evaluations": [
+    {
+      "sample": "replay",
+      "lane": "fixed",
+      "conditions": 372,
+      "trials": 8400000
+    },
+    {
+      "sample": "dev",
+      "lane": "holdout",
+      "conditions": 684,
+      "trials": 13680000
+    },
+    {
+      "sample": "fresh",
+      "lane": "holdout",
+      "conditions": 740,
+      "trials": 14800000
+    },
+    {
+      "sample": "dev",
+      "lane": "fixed",
+      "conditions": 684,
+      "trials": 13680000
+    },
+    {
+      "sample": "fresh",
+      "lane": "fixed",
+      "conditions": 740,
+      "trials": 14800000
+    },
+    {
+      "sample": "prior",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "prior",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    }
+  ],
+  "power_panels": {
+    "power0.9": [
+      "RF_128x64_m2_a",
+      "RF_128x64_m2_b",
+      "RF_128x64_m4_a",
+      "RF_128x64_m4_b",
+      "SRAM_1024x32_m16",
+      "STM32",
+      "XMC2016"
+    ],
+    "power1.1": [
+      "RF_128x64_m2_a",
+      "RF_128x64_m2_b",
+      "RF_128x64_m4_a",
+      "RF_128x64_m4_b",
+      "SRAM_1024x32_m16",
+      "STM32",
+      "XMC2016"
+    ]
+  }
+}

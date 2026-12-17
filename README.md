@@ -32,6 +32,7 @@ python3 src/selector.py --sample rfaudit --view controls
 python3 src/refine.py --view focus
 python3 src/compact.py
 python3 src/route.py
+python3 src/shape.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -367,6 +368,24 @@ python3 src/route.py --scores examples/compact_scores.json --order 1 2 3 4 5 6 7
 ```
 
 [원인 분석과 검증 결과](docs/route.md) · [사전 계획](validation/ROUTE_PLAN.md) · [집단별 비교](results/route/summary.csv) · [P6의 두 배정](results/route/events.csv)
+
+## 두 봉우리 외의 분포에서도 효과가 있나요?
+
+`shape`는 24대에서 측정이 끝나면 점수가 양끝에 얼마나 모였는지, 중앙부가 얼마나 좁은지 확인해 기존 `route`의 보정량을 조절합니다. 종료 시점은 그대로입니다.
+
+- 개발에 사용한 배정에서 STM32와 추가 분포의 열세 18개가 해소됐습니다. 같은 조건에 새로 배정했을 때는 4개에서 열세가 남았습니다.
+- 두 봉우리 변환을 제외한 새 홀드아웃 300개에서 세 집단 평균 RMSE는 **0.19096977 → 0.19093673%p**, 목표 초과율은 **14.811916 → 14.807809%**였습니다. 변화는 STM32에서만 나타났습니다.
+- 두 봉우리 28개에서는 직전 방식보다 평균 초과율이 0.00417%p 올랐습니다. 기존 CLI 기본값을 유지하고 새 보정은 아래 명령으로 비교하실 수 있게 했습니다.
+
+```sh
+python3 src/shape.py
+python3 src/shape.py --view focus --sample fresh
+python3 src/shape.py --subset changed --against full
+python3 src/shape.py --view repeat
+python3 src/shape.py --scores examples/shape_scores.json --order 1 2 3 4 5 6 7 8 9 --target-rmse 0.5
+```
+
+[열세 원인과 새 배정 검증](docs/shape.md) · [검증 계획](validation/SHAPE_PLAN.md) · [고정 18개 비교](results/shape/focus.csv) · [추가 10만 회 반복](results/shape/repeat.csv)
 
 ## 예산별 측정 설계
 
