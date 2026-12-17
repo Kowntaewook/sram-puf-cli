@@ -31,6 +31,7 @@ python3 src/damping.py --view summary
 python3 src/selector.py --sample rfaudit --view controls
 python3 src/refine.py --view focus
 python3 src/compact.py
+python3 src/route.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -348,6 +349,24 @@ python3 src/compact.py --scores examples/compact_scores.json --order 1 2 3 4 5 6
 ```
 
 [분석과 재현 방법](docs/compact.md) · [사전 검증 계획](validation/COMPACT_PLAN.md) · [훈련과 평가 차이](results/compact/splits.csv) · [규칙별 제거 결과](results/compact/ablations.csv)
+
+## 기종을 몰라도 보정 방식을 선택할 수 있나요?
+
+`route`는 기존 여섯 규칙을 바탕으로 24대에서 측정이 끝났을 때 양끝의 점수 개수와 하단 집중도, 표준오차, 첫 회차 순위를 확인합니다. 기종명과 전체 평균을 입력하지 않아도 됩니다.
+
+새 홀드아웃의 가상 328조건에서 여섯 규칙 대비 평균 RMSE는 0.191550 → 0.191523%p, 평균 목표 초과율은 15.032841% → 15.032183%였습니다. XMC·STM32·TalTech 모두 두 지표를 유지했습니다. RMSE가 낮아진 23개와 초과율이 낮아진 6개는 모두 두 봉우리 변환에서 나왔습니다. 원본 28개에서는 차이가 없었고, 추가 분포에서는 RMSE가 악화된 조건도 있었습니다.
+
+기존 XMC2015 기준으로 직전 배정을 재생했을 때 다섯 규칙으로 바꾸면서 P6에서 생긴 `transfer` 대비 RMSE 열세 8개가 모두 해소됐습니다. 새 배정에서는 같은 8개에서 다섯 규칙도 열세가 없었습니다. 새 반도체에서의 독립 검증은 남아 있습니다.
+
+```sh
+python3 src/route.py
+python3 src/route.py --against compact
+python3 src/route.py --view events
+python3 src/route.py --view transfer --sample prior --lane fixed
+python3 src/route.py --scores examples/compact_scores.json --order 1 2 3 4 5 6 7 8 9
+```
+
+[원인 분석과 검증 결과](docs/route.md) · [사전 계획](validation/ROUTE_PLAN.md) · [집단별 비교](results/route/summary.csv) · [P6의 두 배정](results/route/events.csv)
 
 ## 예산별 측정 설계
 

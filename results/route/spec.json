@@ -1,0 +1,59 @@
+{
+  "freeze": "fb1bcd64339a479c6a5eedf8efa8751a61ce13f0",
+  "hashes": {
+    "src/route_adjustment.py": "c6e522ed40d8bf7ab30e2391e5a9466207841d21d21bda12e5d28666ffe2f421",
+    "validation/ROUTE_PLAN.md": "50dfde984968e2fd60bc8bdf501183c3d820969524ff2661bc292f1716c2c916",
+    "src/compact_study.py": "db7a5fea1ed1621a4e56849b607408d477b3ed1a537ae8600d464a3acdc80d04",
+    "src/compact_policy.py": "bf533bc46b04d2ad0f094e58d6f6170863c061e8533536da995a730b683246f9",
+    "results/compact/conditions.csv": "49b4ced3646478a6b2e54fd708dc00ff3d53a7dd4aafa7b0820be8899c4fcd8e",
+    "results/compact/splits.csv": "7ed07c674d9154c041a482ff2b6e30ed6ae273705ae2b43fc5b2fc42452327f4"
+  },
+  "seeds": {
+    "main": 20270131,
+    "stress": 20270201,
+    "peaks": 20270202,
+    "atan": 20270203
+  },
+  "blocks": 20,
+  "evaluations": [
+    {
+      "sample": "replay",
+      "lane": "fixed",
+      "conditions": 372,
+      "trials": 8400000
+    },
+    {
+      "sample": "fresh",
+      "lane": "holdout",
+      "conditions": 684,
+      "trials": 13680000
+    },
+    {
+      "sample": "fresh",
+      "lane": "fixed",
+      "conditions": 684,
+      "trials": 13680000
+    },
+    {
+      "sample": "prior",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "prior",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    }
+  ],
+  "atan_panels": [
+    "RF_128x64_m2_a",
+    "RF_128x64_m2_b",
+    "RF_128x64_m4_a",
+    "RF_128x64_m4_b",
+    "SRAM_1024x32_m16",
+    "STM32",
+    "XMC2016"
+  ]
+}
