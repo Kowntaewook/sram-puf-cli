@@ -1,0 +1,9 @@
+design,held,train,target,n,k,rule,passed,increment
+grid,pooled,XMC+STM32+TalTech,all,40,8,cf,5,0.4149363896578014
+grid,XMC,STM32+TalTech,all,24,6,t,47,0.0822772834589429
+grid,STM32,XMC+TalTech,all,40,8,cf,5,0.6014400674642212
+grid,TalTech,XMC+STM32,all,40,8,cf,13,0.15082076290760277
+calendar,local,STM32,0.5,26,5,t,10,0.0
+calendar,local,STM32,0.4,30,3,t,14,0.0
+calendar,local,STM32,0.3,44,3,t,14,0.0
+reserve,local,STM32,0.2,8,2,t,3,0.002049491134016059
