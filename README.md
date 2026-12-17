@@ -38,6 +38,8 @@ python3 src/residual.py
 python3 src/efficiency.py
 python3 src/intervals.py --view overview
 python3 src/intervals.py --view early --chip XMC2016
+python3 src/interval_extension.py --view rare --target-rmse 0.2
+python3 src/interval_extension.py --view audit --method cf_288
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -478,6 +480,29 @@ python3 src/intervals.py --view cost --chip STM32
 ```
 
 [검증 결과와 CLI 사용법](docs/intervals.md) · [고정한 검증 계획](validation/INTERVAL_PLAN.md) · [전체 시행](results/intervals/coverage.csv) · [조기 종료와 대수별 결과](results/intervals/stops.csv)
+
+## 4번 후속 · 다른 기종과 드문 조기 종료에서도 95%에 가까운가요?
+
+**STM32의 드문 조기 종료는 기존 측정량을 유지하면서 개선했습니다.** 목표 0.2%p에서 처음에는 71건 중 52건만 기준값을 포함했습니다. 같은 패널 기록을 다시 배정해 24·36대에서 멈춘 사례를 별도로 모으고, 과대 추정이 잦은 만큼 구간을 아래로 더 넓혔습니다.
+
+| 같은 조기 종료 238,523건에서 비교 | 포함률 | 평균 폭 |
+|---|---:|---:|
+| 기존 통합 폭 | 67.483% | 0.650%p |
+| 종료 대수별 대칭 구간 | 94.942% | 1.172%p |
+| 종료 대수별 방향을 반영한 구간 | **95.026%** | **0.896%p** |
+
+**기종을 통째로 제외했을 때 기존 점수만으로는 문제가 남았습니다.** 훈련 패널의 최대 배수와 중앙 배수 모두 0/28개를 통과했습니다. 전체 보드와 회차 쌍에서 독립적으로 288쌍을 추출하고 그 검증 평균에 구간을 붙이면 별도 재확인에서 7개 패널 모두 허용 범위에 들었습니다. 조기 종료만 보면 27/28개, 종료 대수별로는 38/43개였습니다.
+
+독립 검증은 중복 포함 576개 기록을 요청합니다. XMC2016은 평균 약 124대, STM32는 약 81대의 기록이 필요합니다. 기존 48대 한도에서 같은 효과를 얻을 수 있다고 해석하기 어렵습니다. 새 기종의 실측 일반화도 아직 확인하지 못했습니다.
+
+```sh
+python3 src/interval_extension.py --view diagnosis --target-rmse 0.4
+python3 src/interval_extension.py --view rare --target-rmse 0.2
+python3 src/interval_extension.py --view audit --method cf_288
+python3 src/interval_extension.py --view cost --size 288
+```
+
+[원인과 재검증 결과](docs/interval_extension.md) · [기종 비교](results/interval_extension/coverage.csv) · [희소 조건](results/interval_extension/rare.csv) · [후보 선택 후 재확인](results/interval_extension/audit.csv)
 
 ## 예산별 측정 설계
 
