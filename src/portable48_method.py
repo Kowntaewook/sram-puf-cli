@@ -80,11 +80,16 @@ def bit_interval(counts,total,n,bits):
     if (type(total)!=int or total<48 or n not in SIZES or bits not in BITS or not isinstance(counts,list)
             or len(counts)!=n or any(type(x)!=int or not 0<=x<=bits for x in counts)):
         raise ValueError('Check the per-board mismatch counts.')
+    return count_interval(counts,total,n,bits)
+
+
+def count_interval(counts,total,n,bits):
+    """Shared moment calculation after the caller validates the sampling plan."""
     y = [100*x/bits for x in counts]
     center = fmean(y)
     d = [x-center for x in y]
     var = fmean(x*x for x in d)
-    if not var:
+    if min(counts)==max(counts) or not var:
         raise ValueError('Zero variance across boards. No interval.')
     within = fmean(x*(100-x)/(bits-1) for x in y)
     skew = fmean(x**3 for x in d)/var**1.5
