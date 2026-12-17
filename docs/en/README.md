@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [XMC campaigns and displaced UNO records](transfer48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [consecutive starts and unlabeled UNO records](balance48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -44,3 +44,4 @@ For the latest comparison, start with [XMC campaigns and displaced UNO records](
 - [Confidence intervals without a calibration table from the measured panel](portable48.md)
 - [Narrower intervals on the same 48-board budget](precision48.md)
 - [Coverage across XMC campaigns and displaced UNO records](transfer48.md)
+- [Consecutive starts and unlabeled UNO records](balance48.md)

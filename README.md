@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Results](results/transfer48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Results](results/balance48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/balance48.py
+python3 src/balance48.py --view changes
 python3 src/transfer48.py
 python3 src/transfer48.py --view uno --chip OneBoard7
 python3 src/precision48.py --view repeat --method staged --stop early
@@ -25,6 +27,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Consecutive XMC starts](docs/en/balance48.md) passed 68/72 stopping checks in ordinary allocations. With separate samples for the six prespecified rare stops, the paired comparison improved from **57/72 to 72/72**. Coverage ranged from 94.758% to 95.233% under a 94.5–95.5% tolerance for the full Wilson interval. Mean width fell from 1.277 to 1.137 pp at unchanged acquisition cost within 48 boards. Absolute bias increased in 20 of 24 overall cells.
+
+[UNO without temperature labels](results/balance48/exact.csv) passed **14/14** simulated checks. Reading all nine records on five randomly selected boards used 45 records, down from 47. Full pair calculations rose from 88 to 180. Exactly 240 of 252 possible samples covered in each frame. The same data informed tuning, and permutations share outcomes.
+
+### Previous schedules
 
 The [shared XMC audit](docs/en/transfer48.md) passed all 24 exact stopping checks across the two spaced-record campaigns, including a predeclared separate replay for one rare 2015 condition. The ordinary subset alone passed 23/24. Mean width fell from 1.674 to 0.869 pp in 2016 and from 1.495 to 0.885 pp in 2015 at the same acquisition cost as the previous staged audit. The result is specific to that schedule. A separate follow-up for consecutive starts passed 55 of 72 exact checks.
 
