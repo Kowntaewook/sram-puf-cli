@@ -1,0 +1,76 @@
+{
+  "freeze": "79a1188a19cdfff90028d57358fe1f62c6664ca2",
+  "hashes": {
+    "src/margin_adjustment.py": "85616f294bb8b7291b0ae4d2d219129adda783483146ad642158dededa898ea2",
+    "validation/MARGIN_PLAN.md": "0eff8f1a23491124630c469ab2363339178e75dc24a86d4a7fcb8c6ee49d8b85",
+    "src/shape_study.py": "0b7b5f03c738fac6844cb08e9e573cacef135c85d21a7373b07d4d8120bde524",
+    "results/shape/conditions.csv": "3429283357f54470cf968956b3dd4e18fdf7860378acd7a204a4e8f458ae616c",
+    "results/shape/repeat_conditions.csv": "abb596cd839c9c7024a331cbf8a19edd9fb78af08bf2c7677438c7b1e2c78006",
+    "results/compact/splits.csv": "7ed07c674d9154c041a482ff2b6e30ed6ae273705ae2b43fc5b2fc42452327f4"
+  },
+  "seeds": {
+    "main": 20270212,
+    "confirm": 20270213,
+    "stress": 20270214,
+    "peaks": 20270215,
+    "atan": 20270216,
+    "power": 20270217
+  },
+  "blocks": 20,
+  "evaluations": [
+    {
+      "sample": "fresh",
+      "lane": "holdout",
+      "conditions": 740,
+      "trials": 14800000
+    },
+    {
+      "sample": "fresh",
+      "lane": "fixed",
+      "conditions": 356,
+      "trials": 7120000
+    },
+    {
+      "sample": "confirm",
+      "lane": "holdout",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "replay",
+      "lane": "fixed",
+      "conditions": 372,
+      "trials": 8400000
+    },
+    {
+      "sample": "prior",
+      "lane": "fixed",
+      "conditions": 328,
+      "trials": 6560000
+    },
+    {
+      "sample": "dev",
+      "lane": "fixed",
+      "conditions": 356,
+      "trials": 7120000
+    },
+    {
+      "sample": "dev",
+      "lane": "holdout",
+      "conditions": 360,
+      "trials": 7200000
+    },
+    {
+      "sample": "focus",
+      "lane": "holdout",
+      "conditions": 18,
+      "trials": 360000
+    },
+    {
+      "sample": "repeat",
+      "lane": "holdout",
+      "conditions": 4,
+      "trials": 400000
+    }
+  ]
+}

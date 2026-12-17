@@ -33,6 +33,7 @@ python3 src/refine.py --view focus
 python3 src/compact.py
 python3 src/route.py
 python3 src/shape.py
+python3 src/margin.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -386,6 +387,28 @@ python3 src/shape.py --scores examples/shape_scores.json --order 1 2 3 4 5 6 7 8
 ```
 
 [열세 원인과 새 배정 검증](docs/shape.md) · [검증 계획](validation/SHAPE_PLAN.md) · [고정 18개 비교](results/shape/focus.csv) · [추가 10만 회 반복](results/shape/repeat.csv)
+
+## XMC와 TalTech의 추정 오차도 줄어드나요?
+
+새 보정 `margin`은 첫 회차를 포함한 집단의 분산과 절사평균을 확인합니다. 두 번의 새 기종별 홀드아웃에서 `shape`보다 XMC와 TalTech의 평균 RMSE와 목표 초과율이 모두 낮아졌고 STM32 결과는 유지됐습니다.
+
+| 첫 번째 홀드아웃 328개 | 평균 RMSE(%p) | 평균 목표 초과율(%) |
+|---|---:|---:|
+| XMC 36개 | 0.283031 → 0.255775 | 31.350972 → 25.055139 |
+| STM32 32개 | 0.216889 → 0.216889 | 13.088437 → 13.088437 |
+| TalTech 260개 | 0.074941 → 0.074925 | 0.629942 → 0.626577 |
+
+TalTech의 변화는 주로 RF에서 나타났으며 개선 폭이 작습니다. 두 배정에서 각각 RMSE가 높아진 조건 2개, 초과율이 높아진 조건 4개가 있었습니다. **개별 추정의 기본값인 XMC2015 고정 기준에서는 결과가 같았습니다.** 아래 예제의 `--train`은 XMC를 제외한 두 집단에서 구한 기준값을 사용합니다.
+
+```sh
+python3 src/margin.py
+python3 src/margin.py --subset changed
+python3 src/margin.py --sample confirm --subset changed
+python3 src/margin.py --subset xmc05 --view events
+python3 src/margin.py --scores examples/margin_scores.json --order 1 2 3 4 5 6 7 8 9 --target-rmse 0.5 --train STM32+TalTech
+```
+
+[원인과 두 배정의 검증 결과](docs/margin.md) · [검증 계획](validation/MARGIN_PLAN.md) · [집단별 수치](results/margin/summary.csv) · [분기별 기여](results/margin/events.csv)
 
 ## 예산별 측정 설계
 
