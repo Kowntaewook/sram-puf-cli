@@ -1,0 +1,9 @@
+# Reweighting the extremes in wide samples
+
+[Validation plans](README.md) · [Korean edition](../../ko/validation/BALANCED_PLAN.md) · [Original protocol](../../../validation/BALANCED_PLAN.md)
+
+In the additional experiment, the [first candidate](ROUND_PLAN.md) performed worse than the midpoint in all 12 STM32 conditions with an upper-tail expansion coefficient of 0.375. At a standard deviation multiplier of 0.875 and a target of 0.2 percentage points (pp), RMSE was 0.153142 pp for the midpoint and 0.171993 pp for the first candidate. Removing the tail correction still yielded 0.172132 pp. We revised the base estimate after seeing these results and pilot runs. The initial additional experiment now counts as development data.
+
+- The [revision](../../../src/balanced_adjustment.py) changes only the base formula for the nine-position reference when neither tail candidate is selected and the sample range is at least six historical IQRs. It combines the median and the midrange, reducing the weight of the extremes as the upper extreme moves farther away. If the central half spans at least half the range, retain the previous midrange contribution. If the central spread is wide and scores cluster strongly by measurement position, use the two group medians.
+- Recompute the first candidate's 968 rows on the same paths and check agreement. Record both estimators separately in the same files. Keep the midpoint and previous tail correction comparisons, the decomposition of 62 conditions and the list for the separate seed fixed. Leave the 101-cycle results unchanged.
+- For an additional check, cross upper-tail expansion coefficients 0.2 and 0.325 with standard deviation multipliers 1, 0.7 and 0.95 on the nine-position data. Run 10,000 trials for each of four targets with seed 20261221. Apply the existing range checks. Reusing the same physical chips limits this check to internal validation.

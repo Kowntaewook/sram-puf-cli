@@ -1,0 +1,44 @@
+# Experiment reports
+
+[Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
+
+For the latest comparison, start with [confidence intervals under the 48-board cap](portable48.md). Earlier reports follow the order of development. Run commands from the repository root.
+
+## Study design and data
+
+- [Prior work and the scope of the contribution](novelty.md)
+- [Cost model in Korean won and sources for unit prices](cost.md)
+- [First-boot selection and early stopping across boards](boot.md)
+- [When should we correct a stopped estimate?](correction.md)
+- [Estimation error on 50 TalTech SRAM PUF chips](taltech.md)
+
+## Point correction under distribution shift
+
+- [Why correction failed on TalTech and when to skip it](guard.md)
+- [Do correction decisions survive shifts in the mean?](relative.md)
+- [Does correction work when variance and distribution shape change?](robust.md)
+- [What happened to the 62 conditions that trailed midpoint?](rounds.md)
+- [Can we reduce both RMSE and target exceedance after stopping early?](joint.md)
+- [Adjusting estimates at 24 boards and comparing two error metrics](early.md)
+- [Testing a 24-board adjustment using repeated scores and position groups](evidence.md)
+- [Do correction gains persist without XMC2016?](transfer.md)
+- [Adjusting 24-board estimates for high variance and concentration near the extremes](damping.md)
+- [Choosing between two corrections after stopping at 24 boards](selector.md)
+- [Does adjusting the correction after a 24-board stop reduce the remaining losses?](refine.md)
+
+## Ablation and family holdout
+
+- [Chip-family holdout and simpler correction rules](compact.md)
+- [Choosing correction rules from the stopping sample across chip families](route.md)
+- [Correcting the stopping sample after losses on STM32 and additional distributions](shape.md)
+- [Testing stopping-sample correction on XMC and TalTech](margin.md)
+- [Residual error by stopping count](residual.md)
+
+## Measurement cost and coverage
+
+- [Minimizing measurement cost while preserving estimation accuracy](efficiency.md)
+- [How often do 95% intervals cover after stopping?](intervals.md)
+- [Why family transfer and rare early stops miss 95% coverage](interval_extension.md)
+- [Additional measurements for a 95% interval within 48 boards](budget48.md)
+- [Revisiting five early-stop failures and the XMC eight-pair audit](conditional48.md)
+- [Confidence intervals without a calibration table from the measured panel](portable48.md)

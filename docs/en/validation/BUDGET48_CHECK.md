@@ -1,0 +1,9 @@
+# Sensitivity analysis after the first 48-board evaluation
+
+[Validation plans](README.md) · [Korean edition](../../ko/validation/BUDGET48_CHECK.md) · [Original protocol](../../../validation/BUDGET48_CHECK.md)
+
+Under the [initial locked plan](BUDGET48_PLAN.md), coverage for the family-holdout design was only 83.64% on XMC2016. The STM32 validation sample for a 48-board stop at a target of 0.4 percentage points (pp) was also too small. We specified the following additional analyses after seeing these results. Retain the original failures and limit interpretation to the hardware already studied.
+
+1. Compare the costs of larger board and position samples to reduce the risk of missing tail observations. Restrict the development candidates to the skewness-adjusted `cf` method. Assume a rare group accounts for 10% of boards in a binomial model. Require the probability of observing fewer than two such boards to be at most 5%. Also require enough positions to observe at least half the 36 pairs of nine positions on each board. These post hoc assumptions give no guarantee about actual outlier prevalence or coverage.
+2. Repeat selection on the same development table with each hardware family held out. Validate with 300,000 trials each using new seeds 20270711 and 20270721. The four targets share the same full audit sample, so overall coverage on each of the seven panels is the primary metric. Also check early stops and each stopping count. Compare incremental costs on the same seeds against the existing read-skipping plan.
+3. Recover the board and position assignments for STM32 paths that stopped at 48 boards at 0.4 pp from the [previous precision check](INTERVAL_RARE_CHECK.md). Assign new independent samples of 8 and 12 pairs to these 41,211 paths. Keep them separate from the original 10,162 cases. Keep the target and calibration fixed.

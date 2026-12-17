@@ -1,6 +1,6 @@
 # Sampling error for SRAM measurements
 
-[한국어](METHODS.ko.md) · [Project guide](README.md) · [Post-stopping intervals](docs/portable48.md)
+[한국어](METHODS.ko.md) · [Project guide](README.md) · [Post-stopping intervals](docs/en/portable48.md)
 
 ## What the estimate measures
 

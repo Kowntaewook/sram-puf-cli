@@ -1,0 +1,47 @@
+# Validation plans
+
+[Experiment reports](../README.md) · [Korean edition](../../ko/validation/README.md)
+
+These reading copies accompany the [original validation files](../../../validation/). Reproduction uses the original paths and hashes. Each plan links to its original.
+
+## External data and distribution shifts
+
+- [TalTech external validation protocol](TALTECH_PROTOCOL.md)
+- [Fixed conditions for changes in dispersion and distribution shape](DISTRIBUTION_PLAN.md)
+- [Correction under changes in round assignment and distributions](ROUND_PLAN.md)
+- [Reweighting the extremes in wide samples](BALANCED_PLAN.md)
+- [Joint comparison of RMSE and target exceedance rates](JOINT_PLAN.md)
+- [Follow-up comparison by stopping size](JOINT_REFINEMENT.md)
+- [Correction at the first stopping point and evaluation on fixed sets](EARLY_PLAN.md)
+- [Correction using repeat differences and separation of round groups](EVIDENCE_PLAN.md)
+- [Correction validation on panels excluding XMC2016](TRANSFER_PLAN.md)
+- [Testing base correction under dispersion and concentration at both extremes](DAMPING_PLAN.md)
+- [Automatic correction selection](SELECTOR_PLAN.md)
+- [Testing correction magnitude after selection](REFINE_PLAN.md)
+
+## Family holdout and residual error
+
+- [Family holdout and ablation of the final correction rules](COMPACT_PLAN.md)
+- [Selecting corrections from observed scores](ROUTE_PLAN.md)
+- [Correction based on the shape of the sample at stopping](SHAPE_PLAN.md)
+- [Reducing residual error by family](MARGIN_PLAN.md)
+- [Residual error by stopping size and validation with fixed parameters](RESIDUAL_PLAN.md)
+- [Additional check without first-round reinforcement](RESIDUAL_CHECK.md)
+
+## Cost and uncertainty
+
+- [Minimizing cost while preserving accuracy](EFFICIENCY_PLAN.md)
+- [Coverage of 95% intervals after early stopping](INTERVAL_PLAN.md)
+- [Rechecking 95% intervals for family transfer and rare stops](INTERVAL_EXTENSION_PLAN.md)
+- [Additional precision check for STM32 stopping at 48 boards at 0.4 pp](INTERVAL_RARE_CHECK.md)
+- [Rechecking the selected independent-pair validation method](INTERVAL_AUDIT_CHECK.md)
+
+## Audits with at most 48 boards
+
+- [Evaluating measurement cost and coverage under a 48-board cap](BUDGET48_PLAN.md)
+- [Sensitivity analysis after the first 48-board evaluation](BUDGET48_CHECK.md)
+- [Improving early-stop intervals within 48 boards](CONDITIONAL48_PLAN.md)
+- [Additional precision check for XMC stops at 36 boards](CONDITIONAL48_CHECK.md)
+- [Locked evaluation of intervals without a target calibration table](PORTABLE48_PLAN.md)
+- [Follow-up after observing the locked results](PORTABLE48_FOLLOWUP.md)
+- [Confirmation of lower-cost choices](PORTABLE48_BUDGET.md)

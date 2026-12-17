@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [48-board experiment](docs/portable48.md) · [Results](results/portable48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [48-board experiment](docs/en/portable48.md) · [Results](results/portable48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -18,7 +18,7 @@ python3 src/portable48.py --view check --policy primary --stop early
 python3 src/portable48.py --view lean_cost --stop all --format csv
 ```
 
-The new interval CLI and research guide are in English. Earlier CLI messages and detailed historical reports are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
+The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Key findings
 
@@ -47,9 +47,9 @@ Each check requires the 95% Wilson interval for simulated coverage to fall entir
 | How much does the first boot matter? | `python3 puf.py bias` |
 | When does the sequential rule stop? | `python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4` |
 | How does point correction behave? | `python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101` |
-| What happens under shifts and held-out hardware? | [TalTech](docs/taltech.md), [rule ablation](docs/compact.md), [transfer](docs/residual.md) |
-| How do stopping, uncertainty and cost interact? | [Efficiency](docs/efficiency.md), [original intervals](docs/intervals.md), [48-board comparison](docs/budget48.md), [same-panel calibration](docs/conditional48.md) |
-| How do I plan a new audit or calculate an interval? | [English protocol and CLI reference](docs/portable48.md) |
+| What happens under shifts and held-out hardware? | [TalTech](docs/en/taltech.md), [rule ablation](docs/en/compact.md), [transfer](docs/en/residual.md) |
+| How do stopping, uncertainty and cost interact? | [Efficiency](docs/en/efficiency.md), [original intervals](docs/en/intervals.md), [48-board comparison](docs/en/budget48.md), [same-panel calibration](docs/en/conditional48.md) |
+| How do I plan a new audit or calculate an interval? | [English protocol and CLI reference](docs/en/portable48.md) |
 
 The 144-read fixed-design study and the 48-board interval study use different constraints. Under 144 balanced reads, the best observed allocation was 72 boards × 2 dates for STM32 and 48 boards × 3 cycles in both primary XMC windows. The choice depends on the available frame and window.
 
@@ -62,7 +62,20 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests
 ```
 
-The [audit report](docs/portable48.md#reproduction) lists the simulation commands, input hash and replay seeds. NumPy is required for simulations, a C++17 compiler for rare-event replay, and Matplotlib for the older figures. See [the original reconstruction guide](README.ko.md#원자료부터-다시-만들기) for optional raw-data preparation. Rebuilding results overwrites corresponding tables. The repository contains derived counts and study outputs. Raw memory dumps are excluded.
+The [audit report](docs/en/portable48.md#reproduction) lists the simulation commands, input hash and replay seeds. NumPy is required for simulations, a C++17 compiler for rare-event replay, and Matplotlib for the older figures. The [experiment index](docs/en/README.md) links to the earlier commands. Rebuilding results overwrites corresponding tables. The repository contains derived counts and study outputs. Raw memory dumps are excluded.
+
+### Optional reconstruction from source recordings
+
+The bundled aggregates are sufficient for the historical STM32 and XMC replays. To reconstruct them from raw recordings, review the data providers' terms and allow about 4.8 GB of downloads. The commands require network access, `curl` and `cat`. Use the environment above.
+
+```sh
+.venv/bin/python src/prepare.py --download
+.venv/bin/python src/check_raw.py
+.venv/bin/python src/reduce_xmc.py --year 2015 --download
+.venv/bin/python src/reduce_xmc.py --year 2016 --download
+```
+
+The earlier STM32 check matched the published MD5 digest and counted 93,262,192 differences. Direct address comparisons and bit-frequency reconstruction agreed on all 84 boards. XMC archive segments were verified by SHA-256. Use `--raw` with `src/reduce_xmc.py` for an existing directory of binary files. The [TalTech report](docs/en/taltech.md) and [UNO replay](docs/en/portable48.md#reproduction) describe the separate inputs for those studies.
 
 ## Data and attribution
 

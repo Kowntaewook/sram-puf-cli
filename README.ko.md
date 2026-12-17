@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [수식과 재현 명세](METHODS.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서(영문)](docs/portable48.md)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -72,7 +72,7 @@ python3 puf.py adaptive --target-rmse 0.2 --format json
 - `adaptive`는 24대와 36대에서 보드를 더 측정할지 결정하며 최대 48대까지 진행합니다. 목표 RMSE의 단위는 퍼센트포인트(%p)입니다. 기본값은 0.4%p, 연도별 10,000회 모의실험입니다. `--chip`을 생략하면 두 연도를 모두 보여 줍니다.
 - 2015년 자료의 편향을 종료 기준에 반영해 2016년 자료에서 5만 회 모의실험을 했습니다. 2번 기록부터 사용하고 목표를 0.4%p로 두면 **평균 33.70대에서 종료했고 RMSE는 0.3435%p**였습니다. 개별 실험의 21.54%는 절대오차가 목표를 넘었습니다. 종료 기준은 정확도를 보장하지 않습니다.
 
-[실험 설계와 한계](docs/boot.md) · [첫 기록 교체 결과](results/boot_bias.csv) · [종료 기준별 결과](results/adaptive.csv)
+[실험 설계와 한계](docs/ko/boot.md) · [첫 기록 교체 결과](results/boot_bias.csv) · [종료 기준별 결과](results/adaptive.csv)
 
 ## 종료 후 보정을 적용할까요?
 
@@ -89,11 +89,11 @@ python3 puf.py correct --chip XMC2016 --reference 101 --format json
 
 목표 0.4%p에 5만 회 반복했을 때 XMC2016의 101회 기준 RMSE는 무보정 0.3437%p, 자동 선택 0.2484%p, 항상 선형 보정 0.1741%p였습니다. STM32의 9회 기준에서는 99.746%를 보류했으며, 자동 선택 오차가 무보정보다 0.0001%p가량 컸습니다. 개별 시행에서 개선을 보장할 수 없습니다.
 
-[보정 조건과 실제 입력 예시](docs/correction.md) · [전체 비교표](results/correction.csv) · [조건별 효과](results/correction_conditions.csv)
+[보정 조건과 실제 입력 예시](docs/ko/correction.md) · [전체 비교표](results/correction.csv) · [조건별 효과](results/correction_conditions.csv)
 
 ## TalTech 독립 외부 검증
 
-XMC2015 모델과 평가 기준을 [측정 파일을 받기 전에 고정](validation/TALTECH_PROTOCOL.md)했습니다. TalTech의 칩 50개에서 P6 메모리의 2~10회차를 사용했습니다. 목표 0.4%p에서 **무보정 RMSE는 0.0474%p, 자동 선택 RMSE는 0.3799%p**였습니다. 보정을 적용한 46,958회 모두 절대오차가 커졌습니다. 5만 회 모두 첫 판단 시점인 칩 24개에서 종료했습니다. 여러 종료 시점 중 하나를 선택하는 효과는 확인할 수 없었습니다.
+XMC2015 모델과 평가 기준을 [측정 파일을 받기 전에 고정](docs/ko/validation/TALTECH_PROTOCOL.md)했습니다. TalTech의 칩 50개에서 P6 메모리의 2~10회차를 사용했습니다. 목표 0.4%p에서 **무보정 RMSE는 0.0474%p, 자동 선택 RMSE는 0.3799%p**였습니다. 보정을 적용한 46,958회 모두 절대오차가 커졌습니다. 5만 회 모두 첫 판단 시점인 칩 24개에서 종료했습니다. 여러 종료 시점 중 하나를 선택하는 효과는 확인할 수 없었습니다.
 
 첫 명령은 저장된 결과를 표시하고, 두 번째 명령은 저장소의 집계로 20개 조건을 다시 계산합니다. 기존 모델과 실행 파일의 해시를 확인하므로 이 실험은 별도 CLI로 실행해 주세요.
 
@@ -102,7 +102,7 @@ python3.12 -B -S src/taltech.py
 python3.12 -B -S src/taltech.py --run --all --format csv
 ```
 
-[결과와 원본 재현 방법](docs/taltech.md) · [입력 검사와 제외 사유](data/taltech/audit.csv) · [평가 결과](results/taltech.csv) · [보정 판단별 결과](results/taltech_conditions.csv)
+[결과와 원본 재현 방법](docs/ko/taltech.md) · [입력 검사와 제외 사유](data/taltech/audit.csv) · [평가 결과](results/taltech.csv) · [보정 판단별 결과](results/taltech_conditions.csv)
 
 ## 오차를 키울 수 있는 보정 자동 보류
 
@@ -119,7 +119,7 @@ python3.12 -B -S src/guard.py --all --format csv
 
 **TalTech 결과를 확인한 뒤 설계한 탐색적 규칙입니다.** P6의 측정값과 기준값을 함께 2%p 낮춘 실험에서는 기존 오차를 막지 못했습니다. 기존 외부 검증 모델과 결과는 그대로 보존했습니다.
 
-[실패 원인과 보류 규칙의 한계](docs/guard.md) · [32개 조건 비교](results/guard.csv) · [다른 보류 규칙](results/guard_alternatives.csv) · [시드와 평균 수준 변경 실험](results/guard_stress.csv)
+[실패 원인과 보류 규칙의 한계](docs/ko/guard.md) · [32개 조건 비교](results/guard.csv) · [다른 보류 규칙](results/guard_alternatives.csv) · [시드와 평균 수준 변경 실험](results/guard_stress.csv)
 
 ## 평균 수준이 달라져도 같은 판단을 유지하려면
 
@@ -137,7 +137,7 @@ python3.12 -B -S src/relative.py --shifts --all --format csv
 
 평균 수준이 일정하면 기존 방식이 유리할 수 있습니다. 이동 전 XMC2016의 9회 기준에서는 기존 0.23179%p, 새 방식 0.25677%p였습니다. `--peaks`로 원래 자료와 시험한 이동량 중 가장 큰 RMSE를, `--shifts`로 각 이동량의 결과를 확인하세요.
 
-[판정 근거와 한계](docs/relative.md) · [원래 자료 비교](results/relative.csv) · [이동별 결과](results/relative_shifts.csv) · [조건별 최대 오차 비교](results/relative_peaks.csv)
+[판정 근거와 한계](docs/ko/relative.md) · [원래 자료 비교](results/relative.csv) · [이동별 결과](results/relative_shifts.csv) · [조건별 최대 오차 비교](results/relative_peaks.csv)
 
 ## 분산과 분포 모양이 달라질 때의 보정
 
@@ -156,7 +156,7 @@ python3 src/robust.py --view recheck
 
 가상 변환 340개 조건에서는 직전 방식보다 179개 개선, 149개 동률, 12개 악화였습니다. 중점 방식과 비교하면 49개 개선, 229개 동률, 62개 악화였습니다. 특히 XMC2016의 표준편차를 0.75배로 줄이거나 큰 값 쪽을 넓히면 중점 방식이 더 정확한 조건이 있었습니다. 기존 자료에서 설계한 실험용 후보이며 새 하드웨어에서의 효과는 검증이 필요합니다.
 
-[보정식과 실패 사례](docs/robust.md) · [실험 계획](validation/DISTRIBUTION_PLAN.md) · [비교 요약](results/robust/summary.csv) · [열세 조건 재검산](results/robust/recheck.csv)
+[보정식과 실패 사례](docs/ko/robust.md) · [실험 계획](docs/ko/validation/DISTRIBUTION_PLAN.md) · [비교 요약](results/robust/summary.csv) · [열세 조건 재검산](results/robust/recheck.csv)
 
 ## 중점 방식보다 오차가 컸던 62개 조건의 재검증
 
@@ -175,7 +175,7 @@ python3 src/rounds.py --view fresh --format csv
 
 목표 0.4%p에서 XMC2016 상단 확대 시 RMSE는 중점 0.21991%p, 직전 꼬리 보정 0.24854%p, 수정안 0.21019%p였습니다. 다만 절대오차가 목표를 넘은 비율은 중점 7.020%, 수정안 9.918%였습니다. 새 변환 강도로 시험한 168개에서도 11개는 중점이 유리했습니다. 새 칩에서의 독립 검증은 별도로 필요합니다.
 
-[원인 분석과 수정안](docs/rounds.md) · [기존 손실 분해](results/round/causes.csv) · [비교 요약](results/round/summary.csv) · [새 강도 검증](results/round/fresh.csv)
+[원인 분석과 수정안](docs/ko/rounds.md) · [기존 손실 분해](results/round/causes.csv) · [비교 요약](results/round/summary.csv) · [새 강도 검증](results/round/fresh.csv)
 
 ## RMSE와 목표 오차 초과율을 함께 낮출 수 있나요?
 
@@ -200,7 +200,7 @@ python3 src/joint.py --scores examples/joint_scores.json --reference 9 --order 3
 
 `--order`는 예제 점수를 얻을 때 사용한 배정표입니다. 직접 측정한 자료에서는 설계 위치 1~9에 실제 배정한 회차 번호를 넣어 주세요. 배정표가 없으면 이 옵션을 생략해 주세요. 12대 균형 배정 순서를 반복한 점수가 필요합니다. 기존 명령과 101회 기준의 보정은 유지했습니다.
 
-[원인 분석과 검증 결과](docs/joint.md) · [고정 29개 비교표](results/joint/focus29.csv) · [전체 요약](results/joint/summary.csv)
+[원인 분석과 검증 결과](docs/ko/joint.md) · [고정 29개 비교표](results/joint/focus29.csv) · [전체 요약](results/joint/summary.csv)
 
 ## 24대에서 종료한 경우의 보정과 재검증
 
@@ -227,7 +227,7 @@ python3 src/early.py --scores examples/joint_scores.json --reference 9 --order 3
 
 이번 `exceed23`은 직전 배정표 보정에서 발생한 초과율 열세입니다. 앞 단계의 `joint.py --view exceed23`과 11개만 겹칩니다. 배정표를 모르면 `--order`를 생략해 주세요.
 
-[원인 분석과 검증 결과](docs/early.md) · [고정 64개 조건](results/early/focus.csv) · [열세 변화](results/early/transitions.csv) · [전체 요약](results/early/summary.csv)
+[원인 분석과 검증 결과](docs/ko/early.md) · [고정 64개 조건](results/early/focus.csv) · [열세 변화](results/early/transitions.csv) · [전체 요약](results/early/summary.csv)
 
 ## 반복 측정 차이와 회차별 집단 분리 검증
 
@@ -250,7 +250,7 @@ python3 src/evidence.py --sample recheck --view summary
 python3 src/evidence.py --sample curve --view losses
 ```
 
-[원인 분석과 비교 검증](docs/evidence.md) · [고정 22개](results/evidence/focus.csv) · [전체 요약](results/evidence/summary.csv) · [패널별 비교](results/evidence/panels.csv)
+[원인 분석과 비교 검증](docs/ko/evidence.md) · [고정 22개](results/evidence/focus.csv) · [전체 요약](results/evidence/summary.csv) · [패널별 비교](results/evidence/panels.csv)
 
 ## XMC2016을 제외한 보정 효과와 194개 열세 분석
 
@@ -274,7 +274,7 @@ python3 src/transfer.py --sample radial --view weights
 python3 src/transfer.py --sample p6 --view summary
 ```
 
-[분석과 재현 방법](docs/transfer.md) · [고정 194개](results/transfer/focus.csv) · [전체 요약](results/transfer/summary.csv) · [패널별 비교](results/transfer/panels.csv) · [P6 후속 검사](results/transfer/p6.csv)
+[분석과 재현 방법](docs/ko/transfer.md) · [고정 194개](results/transfer/focus.csv) · [전체 요약](results/transfer/summary.csv) · [패널별 비교](results/transfer/panels.csv) · [P6 후속 검사](results/transfer/p6.csv)
 
 ## 고분산과 두 봉우리 분포에서 기본 보정 조절하기
 
@@ -301,7 +301,7 @@ python3 src/damping.py --sample peaks --view stages
 
 `union29`는 이번 열세 21개와 15개의 합집합이고 `focus29`는 기존 보호 목록입니다. 두 목록은 6개가 겹칩니다.
 
-[원인과 검증 방법](docs/damping.md) · [고정 조건별 결과](results/damping/focus.csv) · [전체 요약](results/damping/summary.csv) · [P6 재검증](results/damping/p6check.csv)
+[원인과 검증 방법](docs/ko/damping.md) · [고정 조건별 결과](results/damping/focus.csv) · [전체 요약](results/damping/summary.csv) · [P6 재검증](results/damping/p6check.csv)
 
 ## 종료 후 기존 보정과 분산 조절 보정 중 하나 선택하기
 
@@ -328,7 +328,7 @@ python3 src/selector.py --scores examples/selector_scores.json --reference 9 --o
 
 마지막 명령은 가상 입력 예시입니다. 실제 점수를 사용하실 때는 기록한 배정표를 넣어 주세요. 배정표가 없으면 `--order`를 생략하시면 됩니다.
 
-[원인과 검증 결과](docs/selector.md) · [고정 목록](results/selector/focus.csv) · [RF 추가 검증](results/selector/rfaudit.csv) · [전체 요약](results/selector/summary.csv) · [열세 변화](results/selector/changes.csv)
+[원인과 검증 결과](docs/ko/selector.md) · [고정 목록](results/selector/focus.csv) · [RF 추가 검증](results/selector/rfaudit.csv) · [전체 요약](results/selector/summary.csv) · [열세 변화](results/selector/changes.csv)
 
 ## 자동 선택 후 남은 오차 줄이기
 
@@ -352,7 +352,7 @@ python3 src/refine.py --view pooled
 python3 src/refine.py --scores examples/refine_scores.json --reference 9 --order 1 2 3 4 5 6 7 8 9
 ```
 
-[원인과 검증 결과](docs/refine.md) · [고정 목록](results/refine/focus.csv) · [전체 요약](results/refine/summary.csv) · [새 RF 결과](results/refine/rfcheck.csv) · [추가 100만 회 결과](results/refine/pooled.csv)
+[원인과 검증 결과](docs/ko/refine.md) · [고정 목록](results/refine/focus.csv) · [전체 요약](results/refine/summary.csv) · [새 RF 결과](results/refine/rfcheck.csv) · [추가 100만 회 결과](results/refine/pooled.csv)
 
 ## 반도체 종류에 따라 보정 규칙을 줄여도 될까요?
 
@@ -368,7 +368,7 @@ python3 src/compact.py --view transfer --group all
 python3 src/compact.py --scores examples/compact_scores.json --order 1 2 3 4 5 6 7 8 9
 ```
 
-[분석과 재현 방법](docs/compact.md) · [사전 검증 계획](validation/COMPACT_PLAN.md) · [훈련과 평가 차이](results/compact/splits.csv) · [규칙별 제거 결과](results/compact/ablations.csv)
+[분석과 재현 방법](docs/ko/compact.md) · [사전 검증 계획](docs/ko/validation/COMPACT_PLAN.md) · [훈련과 평가 차이](results/compact/splits.csv) · [규칙별 제거 결과](results/compact/ablations.csv)
 
 ## 기종을 몰라도 보정 방식을 선택할 수 있나요?
 
@@ -386,7 +386,7 @@ python3 src/route.py --view transfer --sample prior --lane fixed
 python3 src/route.py --scores examples/compact_scores.json --order 1 2 3 4 5 6 7 8 9
 ```
 
-[원인 분석과 검증 결과](docs/route.md) · [사전 계획](validation/ROUTE_PLAN.md) · [집단별 비교](results/route/summary.csv) · [P6의 두 배정](results/route/events.csv)
+[원인 분석과 검증 결과](docs/ko/route.md) · [사전 계획](docs/ko/validation/ROUTE_PLAN.md) · [집단별 비교](results/route/summary.csv) · [P6의 두 배정](results/route/events.csv)
 
 ## 두 봉우리 외의 분포에서도 효과가 있나요?
 
@@ -404,7 +404,7 @@ python3 src/shape.py --view repeat
 python3 src/shape.py --scores examples/shape_scores.json --order 1 2 3 4 5 6 7 8 9 --target-rmse 0.5
 ```
 
-[열세 원인과 새 배정 검증](docs/shape.md) · [검증 계획](validation/SHAPE_PLAN.md) · [고정 18개 비교](results/shape/focus.csv) · [추가 10만 회 반복](results/shape/repeat.csv)
+[열세 원인과 새 배정 검증](docs/ko/shape.md) · [검증 계획](docs/ko/validation/SHAPE_PLAN.md) · [고정 18개 비교](results/shape/focus.csv) · [추가 10만 회 반복](results/shape/repeat.csv)
 
 ## XMC와 TalTech의 추정 오차도 줄어드나요?
 
@@ -426,7 +426,7 @@ python3 src/margin.py --subset xmc05 --view events
 python3 src/margin.py --scores examples/margin_scores.json --order 1 2 3 4 5 6 7 8 9 --target-rmse 0.5 --train STM32+TalTech
 ```
 
-[원인과 두 배정의 검증 결과](docs/margin.md) · [검증 계획](validation/MARGIN_PLAN.md) · [집단별 수치](results/margin/summary.csv) · [분기별 기여](results/margin/events.csv)
+[원인과 두 배정의 검증 결과](docs/ko/margin.md) · [검증 계획](docs/ko/validation/MARGIN_PLAN.md) · [집단별 수치](results/margin/summary.csv) · [분기별 기여](results/margin/events.csv)
 
 ## XMC2015 기준을 고정해도 개선되나요?
 
@@ -446,7 +446,7 @@ python3 src/residual.py --sample check --candidate without_first_gain
 python3 src/residual.py --sample confirm --lane holdout --subset focus5 --against shape
 ```
 
-[종료 대수별 원인과 규칙 제거 결과](docs/residual.md) · [주 검증 계획](validation/RESIDUAL_PLAN.md) · [추가 확인](validation/RESIDUAL_CHECK.md) · [조건별 결과](results/residual/conditions.csv)
+[종료 대수별 원인과 규칙 제거 결과](docs/ko/residual.md) · [주 검증 계획](docs/ko/validation/RESIDUAL_PLAN.md) · [추가 확인](docs/ko/validation/RESIDUAL_CHECK.md) · [조건별 결과](results/residual/conditions.csv)
 
 ## 3번 연구 · 기존 정확도를 유지하면 비용을 얼마나 줄일 수 있나요?
 
@@ -468,7 +468,7 @@ python3 src/efficiency.py --chip XMC2016 --scenario owned
 python3 src/efficiency.py --chip STM32 --view schedule --seed 42
 ```
 
-[비용과 정확도 공동 최적화](docs/efficiency.md) · [검증 계획](validation/EFFICIENCY_PLAN.md) · [비용 비교표](results/efficiency/validation.csv) · [정확도 비교표](results/efficiency/accuracy.csv)
+[비용과 정확도 공동 최적화](docs/ko/efficiency.md) · [검증 계획](docs/ko/validation/EFFICIENCY_PLAN.md) · [비용 비교표](results/efficiency/validation.csv) · [정확도 비교표](results/efficiency/accuracy.csv)
 
 ## 4번 연구 · 일찍 멈춰도 95% 구간이 기준값을 포함하나요?
 
@@ -491,7 +491,7 @@ python3 src/intervals.py --view stops --chip STM32 --target-rmse 0.2 --method by
 python3 src/intervals.py --view cost --chip STM32
 ```
 
-[검증 결과와 CLI 사용법](docs/intervals.md) · [고정한 검증 계획](validation/INTERVAL_PLAN.md) · [전체 시행](results/intervals/coverage.csv) · [조기 종료와 대수별 결과](results/intervals/stops.csv)
+[검증 결과와 CLI 사용법](docs/ko/intervals.md) · [고정한 검증 계획](docs/ko/validation/INTERVAL_PLAN.md) · [전체 시행](results/intervals/coverage.csv) · [조기 종료와 대수별 결과](results/intervals/stops.csv)
 
 ## 4번 후속 · 다른 기종과 드문 조기 종료에서도 95%에 가까운가요?
 
@@ -514,7 +514,7 @@ python3 src/interval_extension.py --view audit --method cf_288
 python3 src/interval_extension.py --view cost --size 288
 ```
 
-[원인과 재검증 결과](docs/interval_extension.md) · [기종 비교](results/interval_extension/coverage.csv) · [희소 조건](results/interval_extension/rare.csv) · [후보 선택 후 재확인](results/interval_extension/audit.csv)
+[원인과 재검증 결과](docs/ko/interval_extension.md) · [기종 비교](results/interval_extension/coverage.csv) · [희소 조건](results/interval_extension/rare.csv) · [후보 선택 후 재확인](results/interval_extension/audit.csv)
 
 ## 3·4번 결합 · 기존 측정과 합쳐 48대 안에서 95% 구간을 얻을 수 있나요?
 
@@ -538,7 +538,7 @@ python3 src/budget48.py --view rare --method reserve_8
 python3 src/budget48.py --view rare-check
 ```
 
-[비용 비교와 재현 방법](docs/budget48.md) · [고정한 계획](validation/BUDGET48_PLAN.md) · [기종별 포함률](results/budget48/coverage.csv) · [추가 비용](results/budget48/cost.csv) · [사후 분석](results/budget48/sensitivity.csv)
+[비용 비교와 재현 방법](docs/ko/budget48.md) · [고정한 계획](docs/ko/validation/BUDGET48_PLAN.md) · [기종별 포함률](results/budget48/coverage.csv) · [추가 비용](results/budget48/cost.csv) · [사후 분석](results/budget48/sensitivity.csv)
 
 ## 48대 후속 · 조기 종료에서 미달한 다섯 조건을 개선했나요?
 
@@ -561,7 +561,7 @@ python3 src/conditional48.py --view rare-cost
 python3 src/conditional48.py --view precision --target-rmse 0.2 --stop 36
 ```
 
-[원인 분석과 사용법](docs/conditional48.md) · [일반 배정](results/conditional48/coverage.csv) · [희소 종료](results/conditional48/rare_coverage.csv) · [비용 비교](results/conditional48/cost.csv) · [추가 확인](results/conditional48/precision.csv)
+[원인 분석과 사용법](docs/ko/conditional48.md) · [일반 배정](results/conditional48/coverage.csv) · [희소 종료](results/conditional48/rare_coverage.csv) · [비용 비교](results/conditional48/cost.csv) · [추가 확인](results/conditional48/precision.csv)
 
 ## 예산별 측정 설계
 
@@ -590,7 +590,7 @@ python3 puf.py compare --all-windows --format csv > comparison.csv
 
 STM32에서는 측정 날짜를, XMC에서는 재부팅 순번을 기준으로 회차를 구분했습니다. 결과를 해석할 때 이 차이를 고려해 주세요. 이 도구는 측정 설계의 추정 오차를 비교하며, 개별 보드의 상태나 인증 성공률을 판정하지 않습니다.
 
-[독창성 검토](docs/novelty.md) · [비용 출처와 가정](docs/cost.md) · [수식과 검증](METHODS.ko.md)
+[독창성 검토](docs/ko/novelty.md) · [비용 출처와 가정](docs/ko/cost.md) · [수식과 검증](METHODS.ko.md)
 
 ## 전체 실험 재계산
 
@@ -619,7 +619,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `data/correction.json`, `examples/`, `results/`와 `figures/`의 파일이 갱신됩니다. 2026년 12월 17일에 추가한 4번 연구의 재계산 명령은 [구간 검증 문서](docs/intervals.md)에 있습니다.
+위 명령어를 실행하면 `data/xmc/boot_pairs.csv`, `data/correction.json`, `examples/`, `results/`와 `figures/`의 파일이 갱신됩니다. 2026년 12월 17일에 추가한 4번 연구의 재계산 명령은 [구간 검증 문서](docs/ko/intervals.md)에 있습니다.
 
 ## 원자료부터 다시 만들기
 
@@ -648,6 +648,6 @@ python src/reduce_xmc.py --year 2016 --download
 
 S. Vinagrero 외, [Scientific Data 10, 333 (2023)](https://doi.org/10.1038/s41597-023-02225-9), Zenodo v1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). F. Wilde, [CS2 2017](https://doi.org/10.1145/3031836.3031839), TUM PQAS 2015/2016.
 
-Z. Ul Abideen 외, [Impact of Orientation on the Bias of SRAM-Based PUFs](https://doi.org/10.1109/MDAT.2023.3322621). [TalTech 공개 측정 자료](https://github.com/Centre-for-Hardware-Security/TALTECH-PUF/tree/73ad07da9b7459c562111cca17737d14a509f3ce)에서 추출한 집계와 분석 방법은 [외부 검증 보고서](docs/taltech.md)에 정리했습니다.
+Z. Ul Abideen 외, [Impact of Orientation on the Bias of SRAM-Based PUFs](https://doi.org/10.1109/MDAT.2023.3322621). [TalTech 공개 측정 자료](https://github.com/Centre-for-Hardware-Security/TALTECH-PUF/tree/73ad07da9b7459c562111cca17737d14a509f3ce)에서 추출한 집계와 분석 방법은 [외부 검증 보고서](docs/ko/taltech.md)에 정리했습니다.
 
 자료 변환 과정은 `METHODS.ko.md`에 정리했습니다. 자료 제공자는 이번 분석 결과에 대한 해석을 검토하지 않았습니다. 이 연구는 공개 자료를 재분석해 후속 실측의 표본을 설계하는 방법을 보여 줍니다.

@@ -1,0 +1,7 @@
+# Confirmation of lower-cost choices
+
+[Validation plans](README.md) · [Korean edition](../../ko/validation/PORTABLE48_BUDGET.md) · [Original protocol](../../../validation/PORTABLE48_BUDGET.md)
+
+The follow-up used the original panels to choose the lowest observed cost among designs passing overall and early checks. Fix a simple schedule before new simulations. Use the existing calendar option where applicable. For a large fraction sampled (48/N ≥ 1/2), use five positions on the first 24 boards. Otherwise use the original economy rule at 0.4 and 0.5 pp, and the 30-board, 32-comparison prefix at 0.2 and 0.3 pp. Compare the follow-up primary and the earlier 46 × 7 audit on identical assignments. Summarize two independent draws of 300,000 assignments each (20280211 and 20280221) and separate rare replays as before. Recheck the same Wilson criterion. Report every failure. These simulations are internal replication.
+
+For UNO, check three pairs per board with 128 bit draws per pair and the four-pair revision. The temperature sweep failed in the prior test. Add an exploratory control that stratifies by the 36 position pairs and samples two, three or four different boards within each pair. Use complete pair scores and the standard finite-population variance within each pair with a pooled Student critical value. Charge unique records and room-temperature cycles. All four UNO frames have already informed development. Do not claim new external confirmation.

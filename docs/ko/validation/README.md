@@ -1,0 +1,47 @@
+# 검증 계획
+
+[실험 보고서](../README.md) · [English](../../en/validation/README.md)
+
+이 문서들은 [검증용 원본](../../../validation/)을 언어별로 정리한 자료입니다. 실험을 재현할 때는 기존 경로와 검증 해시를 사용합니다. 각 문서에서 원본을 확인하실 수 있습니다.
+
+## 외부 자료와 분포 변화
+
+- [TalTech 외부 검증 사전 계획](TALTECH_PROTOCOL.md)
+- [분산과 분포 형태 변화 실험의 고정 조건](DISTRIBUTION_PLAN.md)
+- [회차 배정과 분포 변화에 따른 보정 비교 계획](ROUND_PLAN.md)
+- [넓은 표본 범위에서 양끝의 영향 재조정](BALANCED_PLAN.md)
+- [RMSE와 목표 오차 초과율의 동시 비교 계획](JOINT_PLAN.md)
+- [종료 대수에 따른 후속 비교](JOINT_REFINEMENT.md)
+- [첫 종료 시점의 보정과 고정 집합 평가](EARLY_PLAN.md)
+- [반복 차이와 회차 집단 분리를 이용한 보정 검증 계획](EVIDENCE_PLAN.md)
+- [XMC2016을 제외한 패널에서의 보정 검증 계획](TRANSFER_PLAN.md)
+- [분산과 양끝 집중을 반영한 기본 보정 검증 계획](DAMPING_PLAN.md)
+- [보정 자동 선택 검증 계획](SELECTOR_PLAN.md)
+- [선택 후 보정량 조정 검증 계획](REFINE_PLAN.md)
+
+## 기종 홀드아웃과 잔여 오차
+
+- [기종별 홀드아웃과 마지막 보정 규칙 제거 계획](COMPACT_PLAN.md)
+- [관측값에 따른 보정 선택 검증 계획](ROUTE_PLAN.md)
+- [종료 표본의 모양에 따른 보정 검증 계획](SHAPE_PLAN.md)
+- [기종별 잔여 오차를 줄이기 위한 검증 계획](MARGIN_PLAN.md)
+- [종료 대수별 잔여 오차와 고정 기준 검증 계획](RESIDUAL_PLAN.md)
+- [첫 회차 보정 강화 제거안의 추가 확인](RESIDUAL_CHECK.md)
+
+## 비용과 불확실성
+
+- [비용 최소화와 기존 정확도 유지 검증 계획](EFFICIENCY_PLAN.md)
+- [조기 종료 후 95% 구간의 포함률 검증 계획](INTERVAL_PLAN.md)
+- [기종 전이와 희소 종료의 95% 구간 재검증 계획](INTERVAL_EXTENSION_PLAN.md)
+- [STM32 0.4%p에서 48대 종료의 추가 정밀도 점검](INTERVAL_RARE_CHECK.md)
+- [독립 쌍 검증 후보 선택 후의 재확인](INTERVAL_AUDIT_CHECK.md)
+
+## 48대 한도 내 검증
+
+- [측정 비용과 포함률을 함께 평가하는 48대 실험 계획](BUDGET48_PLAN.md)
+- [최초 48대 평가 후의 민감도 분석](BUDGET48_CHECK.md)
+- [48대 안에서 조기 종료 구간을 보완하는 평가 계획](CONDITIONAL48_PLAN.md)
+- [XMC 36대 종료의 추가 정밀도 확인](CONDITIONAL48_CHECK.md)
+- [측정 패널의 보정표를 사용하지 않는 구간의 최초 평가 계획](PORTABLE48_PLAN.md)
+- [최초 결과를 확인한 뒤의 후속 검증 계획](PORTABLE48_FOLLOWUP.md)
+- [추가 비용을 낮춘 후보 재확인](PORTABLE48_BUDGET.md)
