@@ -44,7 +44,7 @@ def independent(scores,method='adjusted'):
     mean = math.fsum(scores)/n
     dif = [x-mean for x in scores]
     sd = math.sqrt(math.fsum(x*x for x in dif)/n)
-    if not sd:
+    if min(scores)==max(scores) or not sd:
         raise ValueError('표본의 변동이 없어 구간을 추정할 수 없습니다.')
     skew = math.fsum((x/sd)**3 for x in dif)/n
     excess = math.fsum((x/sd)**4 for x in dif)/n-3
