@@ -46,3 +46,4 @@
 - [최초 결과를 확인한 뒤의 후속 검증 계획](PORTABLE48_FOLLOWUP.md)
 - [추가 비용을 낮춘 후보 재확인](PORTABLE48_BUDGET.md)
 - [같은 측정 비용에서 구간 폭 줄이기](PRECISION48_PLAN.md)
+- [종료 대수와 온도 쌍에 따른 후속 비교](PRECISION48_FOLLOWUP.md)

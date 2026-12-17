@@ -46,3 +46,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Follow-up after observing the locked results](PORTABLE48_FOLLOWUP.md)
 - [Confirmation of lower-cost choices](PORTABLE48_BUDGET.md)
 - [Narrower intervals at fixed acquisition cost](PRECISION48_PLAN.md)
+- [Follow-up by stopping count and temperature pair](PRECISION48_FOLLOWUP.md)

@@ -1,0 +1,2 @@
+rank,temperature_c,affected_pairs,inside_min_pct,inside_max_pct,outside_min_pct,outside_max_pct,board_sd_pp,variance_share_pct,miss_probability_pct
+2,-11.0,8,40.5029296875,47.91259765625,2.81982421875,20.15380859375,16.13861279161163,55.70164426184496,47.05075445816187
