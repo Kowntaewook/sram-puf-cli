@@ -47,3 +47,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Confirmation of lower-cost choices](PORTABLE48_BUDGET.md)
 - [Narrower intervals at fixed acquisition cost](PRECISION48_PLAN.md)
 - [Follow-up by stopping count and temperature pair](PRECISION48_FOLLOWUP.md)
+- [Transfer and stopping under the existing budget](TRANSFER48_PLAN.md)
