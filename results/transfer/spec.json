@@ -1,0 +1,21 @@
+{
+  "freeze": "674812dd489f8e11be880744b697f35499c45ea5",
+  "hashes": {
+    "src/transfer_adjustment.py": "194286fdf558e618bff769f2fb7f34aab687e11f1d9efd73ccb11370aad8235c",
+    "validation/TRANSFER_PLAN.md": "6c75315502842cbdc0aedd666a6a0047bda2d933ac40f72ba49f779b7c31ee40",
+    "src/evidence_study.py": "d4bca48c8f47176e154b49f309fc82cbb962b859f4dc543f9b3ca1d5ad3fb116",
+    "results/evidence/main.csv": "139548e1c75af3912b9f00f24f215a0bc54a3410d9c52d4c5be037db98b1e551",
+    "results/evidence/repeat.csv": "3f41ebbb045cc588e3e54388abc94c05af18b5a38b6daa42af8bfd9b291cfbcf",
+    "results/evidence/extra.csv": "277e171637169c2f11b43d91f6be7866ab4c6c074540486c2d2b70bda8b35ef5",
+    "results/evidence/fresh.csv": "f9d36bf6aea7907bfb7c73f3c76abd785a5eb57aed1b5a0cffc1fa81d149c75d",
+    "results/evidence/new.csv": "3018fe48847f528633d13ba2dbbbe8f12d80fbf082ea07dacf93879503a8fdd5",
+    "results/evidence/confirm.csv": "7e1221ae7ab7c35d0b5f4bbb090c081f017f649a2cbceb1ec7c3f2ca2f540ce8",
+    "results/evidence/holdout.csv": "6210f321ef0a1e41e72ef29f10916baa31a58d09955c0b0025305cf6079e738d",
+    "results/evidence/check.csv": "8a62133df7d7a6baf6c5e22c6fd294a007d5e4c49fc70d9e0283e0df4e957fd2",
+    "results/evidence/stress.csv": "4ee0db5e2a83ef0ecc4ad35cf9d5372d03458889e63bc5c0a923b86570b86730",
+    "results/evidence/precision.csv": "e0136f3270a890aa7778a0c2f73f4c3c9c968e29a1d59b1940c53ac384c29fce",
+    "results/evidence/replica.csv": "8eebd2cd5555991c7d2c2d9c44e91cb93d38c20fdaa3968d8f66f9e8bbeb72c4",
+    "results/evidence/recheck.csv": "53844fc6843e573b21261a9481e9b77383bdeddd2648c843ce774f1b741f0349",
+    "results/evidence/curve.csv": "7a7cd5e3399339f532172c8a9c2537e246eeb0b316c5681c71d5632e4ffb97ca"
+  }
+}

@@ -26,6 +26,7 @@ python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9
 python3 src/joint.py --view focus29
 python3 src/early.py --view summary
 python3 src/evidence.py --view main7
+python3 src/transfer.py --view summary
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -225,6 +226,30 @@ python3 src/evidence.py --sample curve --view losses
 ```
 
 [원인 분석과 비교 검증](docs/evidence.md) · [고정 22개](results/evidence/focus.csv) · [전체 요약](results/evidence/summary.csv) · [패널별 비교](results/evidence/panels.csv)
+
+## XMC2016을 제외한 보정 효과와 194개 열세 분석
+
+`evidence`가 `early`보다 RMSE가 높았던 194개 중 165개는 반복 차이를 근거로 기본 보정을 줄인 단계에서 손실이 가장 컸습니다. 새 `transfer`는 종료한 24대의 중앙부 폭과 회차별 집단의 분리 정도에 따라 보정량을 조절합니다. 측정 대수는 그대로입니다.
+
+**XMC2016을 제외한 가상 292개**에서 이전 두 방식보다 평균 RMSE와 목표 초과율이 모두 낮아졌습니다.
+
+| 방법 | 평균 RMSE(%p) | 평균 초과율 |
+|---|---:|---:|
+| `early` | 0.091249 | 2.0583% |
+| `evidence` | 0.091292 | 2.0591% |
+| `transfer` | **0.090875** | **2.0371%** |
+
+기준 가상 340개에서 `early` 대비 RMSE 열세는 **194개에서 21개**로 줄었습니다. 기존 193개가 회복됐고 20개가 새로 생겼습니다. 중점보다 낮은 RMSE는 기존 29개를 포함한 340개에서 유지됐습니다. 새 난수로 검증했을 때는 P6 표준편차 2배의 네 목표에서 중점보다 RMSE가 높았습니다. 50만 회로 늘리면 중점보다 낮아졌지만 `evidence`보다 높았습니다. P6의 초과율도 일관되게 개선되지는 않았습니다.
+
+```sh
+python3 src/transfer.py --view regressed194
+python3 src/transfer.py --view new-loss --against early
+python3 src/transfer.py --sample replay --view panels
+python3 src/transfer.py --sample radial --view weights
+python3 src/transfer.py --sample p6 --view summary
+```
+
+[분석과 재현 방법](docs/transfer.md) · [고정 194개](results/transfer/focus.csv) · [전체 요약](results/transfer/summary.csv) · [패널별 비교](results/transfer/panels.csv) · [P6 후속 검사](results/transfer/p6.csv)
 
 ## 예산별 측정 설계
 
