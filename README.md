@@ -24,6 +24,7 @@ python3 src/robust.py --scores examples/xmc2016_scores.json --reference 9
 python3 src/rounds.py --view prior62
 python3 src/rounds.py --scores examples/xmc2016_scores.json --reference 9
 python3 src/joint.py --view focus29
+python3 src/early.py --view summary
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -173,6 +174,33 @@ python3 src/joint.py --scores examples/joint_scores.json --reference 9 --order 3
 `--order`는 예제 점수를 얻을 때 사용한 배정표입니다. 직접 측정한 자료에서는 설계 위치 1~9에 실제 배정한 회차 번호를 넣어 주세요. 배정표가 없으면 이 옵션을 생략해 주세요. 12대 균형 배정 순서를 반복한 점수가 필요합니다. 기존 명령과 101회 기준의 보정은 유지했습니다.
 
 [원인 분석과 검증 결과](docs/joint.md) · [고정 29개 비교표](results/joint/focus29.csv) · [전체 요약](results/joint/summary.csv)
+
+## 24대에서 종료한 경우의 보정과 재검증
+
+배정표가 있는 9회 기준에서 24대에 측정이 끝났을 때, 중앙부 점수의 비중과 회차별 추가 보정량을 조절했습니다. 보드 수와 판독 횟수는 그대로입니다.
+
+| 기준 가상 분포 340개 | 평균 RMSE(%p) | 평균 초과율 | 중점 대비 RMSE 열세 | 중점 대비 초과율 열세 |
+|---|---:|---:|---:|---:|
+| 중점 방식 | 0.111816 | 3.8356% | — | — |
+| 직전 배정표 보정 | 0.101181 | 2.8078% | 17 | 23 |
+| 24대 종료 보완 | **0.099866** | **2.6945%** | **0** | **7** |
+
+**기존 29개 모두에서 중점보다 낮은 RMSE를 유지했습니다.** 이 29개를 직전 보정과 비교하면 RMSE는 20개에서 낮아지고 9개에서 높아졌습니다. 초과율은 10개에서 낮아지고 18개에서 같았으며 1개에서 높아졌습니다.
+
+추가로 모든 조건을 5만 회씩 비교했을 때 가상 340개에서 중점 대비 RMSE 열세는 20개에서 0개로, 초과율 열세는 28개에서 19개로 줄었습니다. 새 분포 변환 156개에서는 두 평균이 낮아졌지만 초과율 열세가 8개에서 10개로 늘었습니다. 같은 칩으로 배정과 분포를 바꾼 결과입니다.
+
+```sh
+python3 src/early.py --view rmse17
+python3 src/early.py --view exceed23
+python3 src/early.py --view focus29 --sample precision
+python3 src/early.py --view new-loss
+python3 src/early.py --view losses --sample stress
+python3 src/early.py --scores examples/joint_scores.json --reference 9 --order 3 4 5 7 2 6 8 1 9
+```
+
+이번 `exceed23`은 직전 배정표 보정에서 발생한 초과율 열세입니다. 앞 단계의 `joint.py --view exceed23`과 11개만 겹칩니다. 배정표를 모르면 `--order`를 생략해 주세요.
+
+[원인 분석과 검증 결과](docs/early.md) · [고정 64개 조건](results/early/focus.csv) · [열세 변화](results/early/transitions.csv) · [전체 요약](results/early/summary.csv)
 
 ## 예산별 측정 설계
 

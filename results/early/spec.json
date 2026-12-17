@@ -1,0 +1,15 @@
+{
+  "freeze": "5f49709fa9987216920abefb7e00b5e4703c1380",
+  "hashes": {
+    "src/early_adjustment.py": "6b15e4c7c548d50bd97e309def5f3af98ded91c7986d7a5138d4548e4b93ab30",
+    "validation/EARLY_PLAN.md": "5e65c72c985ad89eb43ecd95ebd0a5702305d732d689e40eff9e198983539286",
+    "src/joint_study.py": "f21d7f15f5c1bc573d2f647bd4adac5e3e51a0835415d351bb1b71cb51c343c3",
+    "results/joint/main.csv": "10550d1d4fb1968c586c34ed246255429138757eccd120c231d4f5afeda72f05",
+    "results/joint/repeat.csv": "33445e3a0e77898ac50cee341f28e40f077bfc4aee9120001739d1eb7a7fe028",
+    "results/joint/confirm.csv": "5a45879ad2ee892f56c3109e270a4943f0aa292822a779326bbd28473a20215b",
+    "results/joint/extra.csv": "ad8743b8452890f118a4f284aa21f13d03f75fdb0fd16d2526c03f5f3e93b03f",
+    "results/joint/fresh.csv": "e1cf66ec78d8ed6c64188fe2c31aa7e9807a6c0de712e99fd50426d883ac12bd",
+    "results/joint/new.csv": "072e6f5075410546acf3bd97a82502ebc8e88576230751e88798556a6263fbce",
+    "results/joint/holdout.csv": "effa180cd9fe18a453ce156f5b077f0d9cc2412f01b5d2f890c3c420c5943277"
+  }
+}
