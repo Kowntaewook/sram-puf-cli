@@ -56,3 +56,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC year and boot-window sensitivity at fixed width](STABLE48_PLAN.md)
 - [XMC center and width after joint regressions](NARROW48_PLAN.md)
 - [Transporting the XMC interval center to an unseen boot window](BRIDGE48_PLAN.md)
+- [XMC year exclusion and calibration of interval width](SCALE48_PLAN.md)
