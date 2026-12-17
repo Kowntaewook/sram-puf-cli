@@ -49,3 +49,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Follow-up by stopping count and temperature pair](PRECISION48_FOLLOWUP.md)
 - [Transfer and stopping under the existing budget](TRANSFER48_PLAN.md)
 - [Consecutive starts and unreliable temperatures](TRANSFER48_FOLLOWUP.md)
+- [Consecutive starts and unordered board samples](BALANCE48_PLAN.md)
