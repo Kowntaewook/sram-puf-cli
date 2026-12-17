@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Results](results/tail48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Results](results/moment48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/moment48.py --group focus28
+python3 src/moment48.py --group total
 python3 src/tail48.py --group focus17
 python3 src/tail48.py --view diagnosis --group miss10
 python3 src/center48.py --group focus20
@@ -31,6 +33,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[A deterministic XMC interval center](docs/en/moment48.md) reduced absolute bias and RMSE together in all 28 prior regressions and all 72 stopping cells. In the 28, mean absolute bias fell **66.8%** and mean RMSE fell **52.3%**. Width fell 10% at the same modeled acquisition cost, with at most 48 boards.
+
+All 176 checks exceeded 95% observed coverage. The lowest was 97.59%, so all exceeded the earlier tolerance ceiling as well. Absolute bias worsened in 22 checks. The model was fitted to these populations. Holding out an entire year or matching window increased bias substantially.
+
+### Previous stop and tail adjustment
 
 [Adjusting the center by stopping count and bit variation](docs/en/tail48.md) reduced mean absolute bias in all 17 flagged cells from **0.03082 to 0.01314 pp** on paired replays. Across 72 stops it fell by 19.4%, although 28 cells worsened and mean RMSE rose slightly. Mean overall width stayed at 1.137 pp with unchanged costs and a maximum of 48 boards.
 

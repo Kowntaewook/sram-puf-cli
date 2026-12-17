@@ -1,0 +1,13 @@
+panel,sample,proposed,rejected_in_guard,retained
+XMC2016_block_04,fresh,81294750,0,90000
+XMC2016_block_08,fresh,6830275,0,90000
+XMC2016_block_11,fresh,3663972,0,90000
+XMC2016_block_04,confirm,80941857,0,90000
+XMC2016_block_08,confirm,6809316,0,90000
+XMC2016_block_11,confirm,3671332,0,90000
+XMC2015_block_04,fresh,66149010,0,90000
+XMC2015_block_08,fresh,61231478,0,90000
+XMC2015_block_11,fresh,67285593,0,90000
+XMC2015_block_04,confirm,66008150,0,90000
+XMC2015_block_08,confirm,61407386,0,90000
+XMC2015_block_11,confirm,67520649,0,90000
