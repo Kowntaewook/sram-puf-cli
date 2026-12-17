@@ -66,9 +66,10 @@ def stratified(y):
     return center,half
 
 
-def simulate(v,seed,design,r):
+def simulate(v,seed,design,r,bits=None,sweep=False):
     n = len(v)
     rng = np.random.default_rng([seed,n,design,r])
+    bit_rng = np.random.default_rng([seed,n,design,r,128])
     truth = v.mean()
     hits = invalid = 0
     width = squared = 0.
@@ -76,7 +77,10 @@ def simulate(v,seed,design,r):
         count = min(BATCH,study.COUNT-begin)
         if design:
             cols = rng.integers(36,size=(count,n,r))
-            center,half = stratified(v[np.arange(n)[None,:,None],cols])
+            scores = v[np.arange(n)[None,:,None],cols]
+            if bits:
+                scores = bit_rng.binomial(bits,scores/100)*100/bits
+            center,half = stratified(scores)
             masks = np.bitwise_or.reduce(b.PAIR_MASK[cols[:BATCH]],axis=2) if not begin else None
         else:
             labels = rng.integers(n,size=(count,r))
@@ -90,7 +94,7 @@ def simulate(v,seed,design,r):
         if not begin:
             cost = dict(cost_trials=count,peak=int((masks>0).sum(1).max()),
                         boards=float((masks>0).sum(1).mean()),
-                        records=float(b.COUNT[masks].sum(1).mean()),cycles=float(LAST[masks].sum(1).mean()))
+                        records=float(b.COUNT[masks].sum(1).mean()),cycles=None if sweep else float(LAST[masks].sum(1).mean()))
         ok = half>0
         hits += int((ok&(abs(center-truth)<=half)).sum())
         invalid += int((~ok).sum())
@@ -101,15 +105,21 @@ def simulate(v,seed,design,r):
 
 
 def compare(job):
-    v,design,r = job
-    label = dict(panel=f'UNO{len(v)}',total=len(v),truth_pct=v.mean(),
-                 method=('stratified' if design else 'iid')+str(r),
+    v,design,r,*options = job
+    if options:
+        panel,bits,tests,sweep = options
+    else:
+        panel,bits,tests,sweep = f'UNO{len(v)}',None,study.TESTS,False
+    label = dict(panel=panel,total=len(v),truth_pct=v.mean(),
+                 method=('sample' if bits else 'stratified' if design else 'iid')+str(r),
                  pairs=r*len(v) if design else r)
-    runs = {s:simulate(v,seed,design,r) for s,seed in study.TESTS.items()}
+    runs = {s:simulate(v,seed,design,r,bits,sweep) for s,seed in tests.items()}
     merged = {}
     for k in next(iter(runs.values())):
         xs = [r[k] for r in runs.values()]
-        if k in ('trials','hits','invalid','cost_trials'):
+        if all(x is None for x in xs):
+            merged[k] = None
+        elif k in ('trials','hits','invalid','cost_trials'):
             merged[k] = sum(xs)
         elif k=='peak':
             merged[k] = max(xs)
