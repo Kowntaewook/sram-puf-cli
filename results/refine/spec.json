@@ -1,0 +1,16 @@
+{
+  "freeze": "1edc2226c61f145cdbe76ef159b78ed8c92d91ca",
+  "hashes": {
+    "src/refine_adjustment.py": "63e12d82c070384a68ca3bf94f73e321d1c2ccceecf09b42d3b33d411836fd91",
+    "validation/REFINE_PLAN.md": "27f8b23e1d3a7bcbc6bb0854fc5429f411af86816197eb9dd98b1977c0797726",
+    "src/selector_study.py": "5610cbdedf33e373345ec831e156d735a7ddecd46117de63192bbd327b5c6227",
+    "results/selector/main.csv": "210ee9af9cfb19b8f348884fdec830bf3653ff807061a22145a5785123b449d8",
+    "results/selector/stress.csv": "a50d9c0da95a324584eadb19bcd3e209db5bf8390a809fee53a006d4db840d1c",
+    "results/selector/rfaudit.csv": "11e14cd444e149292e590a6f435d718a037432cb21111235b59e25b3cd95f80a",
+    "results/selector/p6.csv": "bf25eb9a2c1817a4bc0cb6b6e6a465a2ab24e2ab6a27c93b57d4cd75cc144824",
+    "results/selector/validation.csv": "5049dce64c5931b2cbe79cd2a9c46322f4df01cb24ebfd4552d746f60b5dc915",
+    "results/selector/skewcheck.csv": "fca4ec39f1e803ee9e9fe729c0c631c1367c06395b8e8573fbe9423fbd37d181",
+    "results/selector/p6audit.csv": "0d3303782afac8bdd2f9ba0aa0cd53801667461a1eb389b1d32e54326eb8dee7",
+    "results/selector/peaks.csv": "72859b5b17a2335c395342f246153084dd2e5236cd35243279ecde888612f540"
+  }
+}

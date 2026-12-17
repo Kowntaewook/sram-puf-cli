@@ -29,6 +29,7 @@ python3 src/evidence.py --view main7
 python3 src/transfer.py --view summary
 python3 src/damping.py --view summary
 python3 src/selector.py --sample rfaudit --view controls
+python3 src/refine.py --view focus
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -306,6 +307,30 @@ python3 src/selector.py --scores examples/selector_scores.json --reference 9 --o
 마지막 명령은 가상 입력 예시입니다. 실제 점수를 사용하실 때는 기록한 배정표를 넣어 주세요. 배정표가 없으면 `--order`를 생략하시면 됩니다.
 
 [원인과 검증 결과](docs/selector.md) · [고정 목록](results/selector/focus.csv) · [RF 추가 검증](results/selector/rfaudit.csv) · [전체 요약](results/selector/summary.csv) · [열세 변화](results/selector/changes.csv)
+
+## 자동 선택 후 남은 오차 줄이기
+
+`refine`은 두 후보의 보정량이 서로 다를 때 첫 회차의 순위, 절사평균과 표본평균의 차이, 양끝 집중도에 따라 선택한 보정량을 조정합니다. 기존 배정표와 종료한 24대의 점수만 사용합니다.
+
+기준 340개에서 `transfer` 대비 **RMSE 열세는 18개에서 1개로, 초과율 열세는 5개에서 0개로** 줄었습니다. RMSE 열세 18개 중 5개는 우위로 바뀌었고 12개는 동률입니다. 새 난수로 같은 340개를 검증했을 때는 각각 24 → 9개, 7 → 1개였습니다.
+
+| 새 검증 집합 | 직전 선택 → 추가 조정, 평균 RMSE(%p) | 평균 목표 초과율 |
+|---|---:|---:|
+| 가상 340개 | 0.098338 → 0.098103 | 2.586132% → 2.575794% |
+| RF 208개 | 0.080651 → 0.080543 | 0.750212% → 0.746837% |
+| RF m2_a 52개 | 0.078571 → 0.078348 | 0.718731% → 0.714731% |
+
+RF m2_a에서 `damping` 대비 기존 초과 10건 증가는 같은 배정에서 188건 감소로 바뀌었습니다. 새 520만 회에서도 직전 `selector`보다 초과가 208건 줄었습니다. 새 가상 340개 중 11개는 직전 방식보다 두 지표가 모두 높았습니다. 같은 칩을 재배정한 결과이므로 새 기종에서의 검증은 남아 있습니다.
+
+```sh
+python3 src/refine.py --view union21
+python3 src/refine.py --sample rfcheck --view m2-high
+python3 src/refine.py --sample fresh --view changes --against transfer
+python3 src/refine.py --view pooled
+python3 src/refine.py --scores examples/refine_scores.json --reference 9 --order 1 2 3 4 5 6 7 8 9
+```
+
+[원인과 검증 결과](docs/refine.md) · [고정 목록](results/refine/focus.csv) · [전체 요약](results/refine/summary.csv) · [새 RF 결과](results/refine/rfcheck.csv) · [추가 100만 회 결과](results/refine/pooled.csv)
 
 ## 예산별 측정 설계
 
