@@ -52,3 +52,4 @@
 - [연속 부팅과 온도 표기 없는 보드 표본](BALANCE48_PLAN.md)
 - [연속 부팅 구간 중심의 편향](CENTER48_PLAN.md)
 - [XMC 종료 대수와 큰 표본 변동에 따른 보정](TAIL48_PLAN.md)
+- [포함률 하한을 두고 종료 후 편향과 RMSE 줄이기](MOMENT48_PLAN.md)
