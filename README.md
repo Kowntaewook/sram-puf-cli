@@ -35,6 +35,7 @@ python3 src/route.py
 python3 src/shape.py
 python3 src/margin.py
 python3 src/residual.py
+python3 src/efficiency.py
 python3 puf.py optimize --budget 1000000
 python3 puf.py optimize --budget 1000000 --exact --top 1
 python3 puf.py optimize --chip all --budget 1500000 --top 1
@@ -430,6 +431,28 @@ python3 src/residual.py --sample confirm --lane holdout --subset focus5 --agains
 ```
 
 [종료 대수별 원인과 규칙 제거 결과](docs/residual.md) · [주 검증 계획](validation/RESIDUAL_PLAN.md) · [추가 확인](validation/RESIDUAL_CHECK.md) · [조건별 결과](results/residual/conditions.csv)
+
+## 3번 연구 · 기존 정확도를 유지하면 비용을 얼마나 줄일 수 있나요?
+
+목표 0.4%p에서 기존 적응형 추정의 RMSE와 목표 초과율을 모두 유지하는 조건으로 비용을 최소화했습니다. 보드당 2~9회인 고정 설계 521개와 적응형 후보를 기종별로 비교했습니다. 이전 배정에서 계획을 선택하고 새 배정 두 번에서 각각 5만 회씩 확인했습니다.
+
+| 대상 | 선택한 측정 방식 | 예상 비용 전 → 후 | 절감률 |
+|---|---|---:|---:|
+| STM32 | 30대에 각 3회 독립 배정 | 1,620,273 → 1,049,862원 | 35.20% |
+| XMC2016 | 보드별 마지막 배정 회차에서 부팅 종료 | 1,349,441 → 1,342,670원 | 0.50% |
+
+**STM32의 비교 기준은 같은 9개 날짜에 48대를 확보해 기존 적응형 추정을 실행하는 경우입니다.** 30대 안은 RMSE가 0.283211 → 0.269602%p, 초과율이 15.579 → 13.924%로 낮아졌습니다. 48대를 모두 추정에 쓰는 별도 대조군은 RMSE 0.171571%p로 더 정확합니다. 종료 대수만 결제할 수 있다고 가정하면 기존 예상 비용은 958,481원으로 더 저렴합니다.
+
+XMC는 추정값을 그대로 유지하며 판독 수를 18.36% 줄였습니다. 구매비가 그대로여서 총비용 감소 폭은 작습니다. 101회를 전부 보존해야 하면 절감액은 0원입니다. TalTech는 원화 단가가 없어 판독 수만 비교했습니다. 모두 공개 기록을 이용한 모의실험입니다.
+
+```sh
+python3 src/efficiency.py
+python3 src/efficiency.py --chip STM32 --view split
+python3 src/efficiency.py --chip XMC2016 --scenario owned
+python3 src/efficiency.py --chip STM32 --view schedule --seed 42
+```
+
+[비용과 정확도 공동 최적화](docs/efficiency.md) · [검증 계획](validation/EFFICIENCY_PLAN.md) · [비용 비교표](results/efficiency/validation.csv) · [정확도 비교표](results/efficiency/accuracy.csv)
 
 ## 예산별 측정 설계
 
