@@ -58,3 +58,4 @@
 - [새로운 부팅 구간에서 XMC 추정 중심 검증](BRIDGE48_PLAN.md)
 - [XMC 연도 제외와 구간 폭 보정](SCALE48_PLAN.md)
 - [XMC 조건별 구간 폭과 연도 제외 편향 증가 세 조건](LOCAL48_PLAN.md)
+- [XMC 중앙값 편차 제한과 절대 오차 예측](TRIM48_PLAN.md)
