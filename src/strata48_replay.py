@@ -7,11 +7,15 @@ from itertools import permutations
 import numpy as np
 
 import residual48_external as prev
-from strata48_external import adjustment
+from strata48_external import adjustment, permutation_change, compact
 from strata48_study import write, lower, PREFIX
 from strata48_rare import conditional
 
 SEEDS = dict(fresh=20301211,confirm=20301221)
+# Exploratory inventory follow-up after seeing the first stop-balanced width increase.
+# Keep the same 24 cells, counts and criteria on fresh assignments. Compare both
+# mean widths against the fixed reserved mean and keep both initial tables intact.
+FOLLOW = dict(fresh=20301311,confirm=20301321)
 RARE = ((.2,36),(.2,24),(.3,36),(.3,24),(.4,24))
 LABELS = ('AuthentiMem_02_10','AuthentiMem_11_19')
 COUNT = 6000
@@ -43,21 +47,26 @@ def block_change(z,t,k):
     s=raw.sum(2)
     sq=(raw**2).sum(2)
     prefix=z[:,:n].sum(1)
+    borderline = np.zeros(len(z),dtype=bool)
     possible=0
     avg=0
     for order in permutations(range(k//12)):
         first=s[:,order[0]]+s[:,order[1]]
-        good=(sq[:,order[0]]+sq[:,order[1]]-first**2/24>24*23*t*t)
+        left = sq[:,order[0]]+sq[:,order[1]]-first**2/24-24*23*t*t
         ss=first+s[:,order[2]]
-        cond=sq[:,order[0]]+sq[:,order[1]]+sq[:,order[2]]-ss**2/36>36*35*t*t
-        good &= cond==(k==48)
+        right = sq[:,order[0]]+sq[:,order[1]]+sq[:,order[2]]-ss**2/36-36*35*t*t
+        borderline |= (abs(left)<1e-8)|(abs(right)<1e-8)
+        good = (left>0)&((right>0)==(k==48))
         if n==30: first=first+raw[:,order[2],:6].sum(1)
         if n==36:first=ss
         possible=possible+good.astype(int)
         avg=avg+first*good
-    if not (possible>0).all():
+    if not (possible[~borderline]>0).all():
         raise ValueError('No admissible permutation.')
-    return (avg/possible-prefix)/n
+    change = (avg/np.maximum(possible,1)-prefix)/n
+    for j in np.flatnonzero(borderline):
+        change[j] = permutation_change(z[j].tolist(),t,k)
+    return change
 
 
 def predict(y,z,ids,sizes,t,k):
@@ -77,7 +86,7 @@ def predict(y,z,ids,sizes,t,k):
         yield method+'_stop',c+shift,c+shift,h
 
 
-def evaluate(f,triples,sizes,ids,cols,t,required=None):
+def evaluate(f,triples,sizes,ids,cols,t,required=None,tight=False):
     n = PREFIX[t]
     z = triples[ids,cols]
     ns = prev.stops(z,t)
@@ -90,6 +99,9 @@ def evaluate(f,triples,sizes,ids,cols,t,required=None):
         selected = ids[mask,:n]
         y = f[selected]
         for m,center,mid,h in predict(y,z[mask,:k],selected,sizes,t,k):
+            if tight and m.startswith('inventory'):
+                h = compact(h,k)
+                m = m.replace('inventory','compact')
             truth = f.mean()
             err = center-truth
             ok = np.isfinite(center)&np.isfinite(mid)&np.isfinite(h)&(h>0)
@@ -100,28 +112,30 @@ def evaluate(f,triples,sizes,ids,cols,t,required=None):
 
 
 def rare_job(args):
-    label,f,x,sizes,i,t,k,j = args
-    seed = SEEDS[label]*100+10*i+j
+    label,f,x,sizes,i,t,k,j,seeds = args
+    seed = seeds[label]*100+10*i+j
     ids,cols,proposed = conditional(x,t,k,seed,COUNT)
-    return (i,label,t,k,seed,proposed,list(evaluate(f,x,sizes,ids,cols,t,k)))
+    return (i,label,t,k,seed,proposed,list(evaluate(f,x,sizes,ids,cols,t,k,seeds==FOLLOW)))
 
 
-def replay(frames,sizes,workers):
+def replay(frames,sizes,workers,tight=False):
+    seeds = FOLLOW if tight else SEEDS
+    prefix = 'tight_' if tight else ''
     from collections import defaultdict
     def bucket():
         return np.zeros(10)
     bank = defaultdict(bucket)
-    jobs = [(s,f,x,sizes,i,t,k,j) for j,(t,k) in enumerate(RARE)
+    jobs = [(s,f,x,sizes,i,t,k,j,seeds) for j,(t,k) in enumerate(RARE)
             for i,(f,x) in enumerate(frames) for s in SEEDS]
     proposals = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
         tails = pool.map(rare_job,jobs)
         for i,(f,x) in enumerate(frames):
-            for s,seed in SEEDS.items():
+            for s,seed in seeds.items():
                 for j in range(10):
                     ids,cols = prev.draw(len(f),seed*100+50+j,10000)
                     for t in PREFIX:
-                        for k,m,values in evaluate(f,x,sizes,ids,cols,t):
+                        for k,m,values in evaluate(f,x,sizes,ids,cols,t,tight=tight):
                             bank[i,s,t,k,m,'ordinary'] += values
         for i,s,t,k,seed,proposed,rows in tails:
             proposals.append(dict(panel=LABELS[i],sample=s,target=t,stop=k,seed=seed,
@@ -130,13 +144,15 @@ def replay(frames,sizes,workers):
                 if k!=stop or values[0]!=COUNT:
                     raise ValueError('Incomplete rare sample.')
                 bank[i,s,t,k,m,'conditional'] += values
-    write('external_proposals',proposals)
+    write(prefix+'external_proposals',proposals)
     table = []
     for i,p in enumerate(LABELS):
         for sample in (*SEEDS,'pooled'):
             streams = list(SEEDS) if sample=='pooled' else [sample]
             for t,n in PREFIX.items():
                 for m in METHODS:
+                    if tight:
+                        m = m.replace('inventory','compact')
                     def get(k,kind):
                         return sum(bank[i,s,t,k,m,kind] for s in streams)
                     regular = [get(k,'ordinary') for k in (24,36,48)]
@@ -159,10 +175,10 @@ def replay(frames,sizes,workers):
                             sd_pp=sd/trials,above=int(above),below=int(below),centered_hits=int(symmetric),
                             stopped24=counts[0],stopped36=counts[1],stopped48=counts[2],
                             peak=max(n,k) if k!='all' else 48,boards=boards,records=9*n+3*(boards-n)))
-    write('external',table)
+    write(prefix+'external',table)
 
 
-def run(path,workers):
+def run(path,workers,tight=False):
     prev.verify()
     audit,first,later = prev.authentimem(path)
     sizes = {}
@@ -171,12 +187,13 @@ def run(path,workers):
     if [r['maker'] for r in audit]!=sorted(r['maker'] for r in audit):
         raise ValueError('Check the order of inventory groups.')
     frames = [prev.prepare(x)[:2] for x in (first,later)]
-    replay(frames,np.array(list(sizes.values())),workers)
+    replay(frames,np.array(list(sizes.values())),workers,tight)
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--workers',type=int,default=2)
+    parser.add_argument('--tight',action='store_true')
     args = parser.parse_args()
-    run(args.data,args.workers)
+    run(args.data,args.workers,args.tight)

@@ -52,7 +52,11 @@ def inventory_change(y,labels,sizes):
     return fmean(changes)
 
 
-def calculate(data,total,target,stop):
+def compact(half,stop):
+    return half*(.875 if stop<48 else .925)
+
+
+def calculate(data,total,target,stop,tight=False):
     if not isinstance(data,dict):
         raise ValueError('Expected a JSON object.')
     data = data.copy()
@@ -77,7 +81,11 @@ def calculate(data,total,target,stop):
             raise ValueError('Invalid inventory or mismatched prefix labels.')
         center = fmean(y)+.5*delta+inventory_change(y,labels,sizes)
     shift,half = adjustment(stdev(y),len(y),total,target,stop,info is not None)
+    if tight:
+        if info is None:
+            raise ValueError('Tighter intervals require a known inventory.')
+        half = compact(half,stop)
     mid = center+shift
-    out.update(summarize(center,mid-half,mid+half),method='inventory' if info is not None else 'blocks',
+    out.update(summarize(center,mid-half,mid+half),method='compact' if tight else 'inventory' if info is not None else 'blocks',
                conditional_center_pct=mid,interval_shift_pp=shift,permutation_change_pp=delta)
     return out
