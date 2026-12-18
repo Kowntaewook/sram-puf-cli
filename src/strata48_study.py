@@ -38,8 +38,20 @@ def write(name, rows):
     prev.write(name, rows, folder=rule.OUT)
 
 
-def values(anchor, before, after, half, training):
-    for m, e in zip(ALL, (anchor, before, after), strict=True):
+class Strata:
+    seeds = SEEDS
+    tail = TAIL
+    methods = ALL
+    folder = rule.OUT
+
+    @staticmethod
+    def adjustments(x, radius):
+        prior = follow.scale(rule.prior.correction(x.T, radius), radius)
+        return 0.0, prior, rule.correction(x.T, radius)
+
+
+def values(anchor, before, after, half, training, methods=ALL):
+    for m, e in zip(methods, (anchor, before, after), strict=True):
         fields = [e, e * e]
         if not training:
             valid = np.isfinite(e) & np.isfinite(half) & (half > 0)
@@ -51,7 +63,7 @@ def values(anchor, before, after, half, training):
         yield m, fields
 
 
-def records(panel, window, f, boards, v, med, x, stops, conditional):
+def records(panel, window, f, boards, v, med, x, stops, conditional, study=Strata):
     t = next(iter(stops))
     (opposite,) = [p for p in PANELS if p != panel]
     first = window == HOLDOUT
@@ -72,18 +84,17 @@ def records(panel, window, f, boards, v, med, x, stops, conditional):
                     continue
                 shared.append(([target], k, np.flatnonzero(mask)))
     radius = rule.prior.baseline.rank.radius(x.T, PREFIX[t])
-    change = rule.correction(x.T, radius)
-    prior = follow.scale(rule.prior.correction(x.T, radius), radius)
+    original, prior, change = study.adjustments(x, radius)
     for source in [opposite] if first else [opposite, panel]:
         training = source == panel
         omits = ['none'] if first else [o for o in OMITS if not training or o != window]
         for o, blend, reg, picks, half in decisions(x, t, source, omits, False):
             shift = np.where(picks[1], blend, reg)
-            anchor = np.where(enabled, fallback, shift) if first else shift
+            anchor = np.where(enabled, fallback, shift + original) if first else shift + original
             before = np.where(enabled, fallback, shift + prior) if first else shift + prior
             after = np.where(enabled, fallback, shift + change) if first else shift + change
             err = med - f.mean()
-            for m, fields in values(err + anchor, err + before, err + after, half, training):
+            for m, fields in values(err + anchor, err + before, err + after, half, training, study.methods):
                 for targets, k, mask in shared:
                     if training and ((window in EXTRA) != (k == 'all') or k == 'early'):
                         continue
@@ -95,7 +106,7 @@ def records(panel, window, f, boards, v, med, x, stops, conditional):
                         yield (panel + '_' + window, target, k, m, o, source), row
 
 
-def scores(panel, w, f, boards, x, v, stops, conditional=False):
+def scores(panel, w, f, boards, x, v, stops, conditional=False, study=Strata):
     # The shared center uses the target and actual stop. Only ordinary profiles can share.
     subsets = (
         [{t: ns} for t, ns in stops.items()]
@@ -107,23 +118,23 @@ def scores(panel, w, f, boards, x, v, stops, conditional=False):
     for subset in subsets:
         t = next(iter(subset))
         med, features = base.profiles(panel, w, f, boards, x, v, t, subset[t])
-        yield from records(panel, w, f, boards, v, med, features, subset, conditional)
+        yield from records(panel, w, f, boards, v, med, features, subset, conditional, study)
 
 
-def batch(job):
+def batch(job, study=Strata):
     panel, sample, j = job
-    seed = SEEDS[sample] * 100 + j
+    seed = study.seeds[sample] * 100 + j
     boards, cols = draw(panel, seed, 100000)
     rows, costs = [], []
     for window in old.WINDOWS if j < 6 else (*EXTRA, HOLDOUT):
         f, x, v, stops = assignments(panel, window, boards, cols)
-        rows.extend(scores(panel, window, f, boards, x, v, stops))
+        rows.extend(scores(panel, window, f, boards, x, v, stops, study=study))
         if j < 6:
             for t, ns in stops.items():
                 bills = list(base.invoices(panel, window, seed, sample + '-' + str(j), t, ns, cols))
                 costs.extend(r for r in bills if r['method'] in ('fixed46', 'balanced'))
                 ref = next(r for r in bills if r['method'] == 'switch')
-                costs.extend(dict(ref, method=m) for m in ALL)
+                costs.extend(dict(ref, method=m) for m in study.methods)
     return rows, costs
 
 
@@ -143,8 +154,8 @@ def payload(panel, windows):
     return ' '.join(map(str, [meta['boards'], meta['bits'], *np.ravel(boot.BLOCK), *grid.ravel()])).encode()
 
 
-def tail(exe, panel, sample, index, windows):
-    seed = TAIL[sample] * 100 + index + old.PANELS.index(panel)
+def tail(exe, panel, sample, index, windows, study=Strata):
+    seed = study.tail[sample] * 100 + index + old.PANELS.index(panel)
     count = rare.COUNT if not index else 15000
     result = subprocess.run(
         [exe, str(seed), str(count + 32)], input=payload(panel, windows), stdout=subprocess.PIPE, check=True
@@ -167,7 +178,7 @@ def tail(exe, panel, sample, index, windows):
         ids = np.flatnonzero(stops[0.5] == 48)[:count]
         if len(ids) != count:
             raise ValueError('Insufficient conditional draws.')
-        rows.extend(scores(panel, w, f, boards[ids], x[ids], v, {0.5: stops[0.5][ids]}, True))
+        rows.extend(scores(panel, w, f, boards[ids], x[ids], v, {0.5: stops[0.5][ids]}, True, study))
         totals.append(
             dict(
                 panel=panel + '_' + w,
@@ -183,15 +194,23 @@ def supplemental(r):
     return r['panel'][8:] not in old.WINDOWS and r['stop'] != 'all'
 
 
-def run(workers):
+def run(workers, study=Strata):
+    from functools import partial
+
+    save = partial(prev.write, folder=study.folder)
     prev.verify()
-    streams = {s: [] for s in SEEDS}
+    streams = {s: [] for s in study.seeds}
     costs, totals = [], []
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(max_workers=workers) as pool:
         exe = rare.build(tmp)
-        tails = [(s, pool.submit(tail, exe, p, s, i, w)) for i, w in groups() for p in PANELS for s in SEEDS]
-        jobs = [(p, s, j) for j in range(12) for p in PANELS for s in SEEDS]
-        for (_, s, _), (rows, bills) in zip(jobs, pool.map(batch, jobs), strict=True):
+        tails = [
+            (s, pool.submit(tail, exe, p, s, i, w, study))
+            for i, w in groups()
+            for p in PANELS
+            for s in study.seeds
+        ]
+        jobs = [(p, s, j) for j in range(12) for p in PANELS for s in study.seeds]
+        for (_, s, _), (rows, bills) in zip(jobs, pool.map(partial(batch, study=study), jobs), strict=True):
             streams[s].extend(rows)
             costs.extend(bills)
         for s, future in tails:
@@ -200,7 +219,7 @@ def run(workers):
             totals.extend(proposals)
     data = [r for s in streams for r in merge(streams[s], s)]
     data.extend(merge(streams['fresh'] + streams['confirm'], 'pooled'))
-    write('training', [r for r in data if 'hits' not in r])
+    save('training', [r for r in data if 'hits' not in r])
     data = [r for r in data if 'hits' in r]
     table = dict(complete=[], deletion=[], holdout=[], supplement=[])
     for r in data:
@@ -219,9 +238,9 @@ def run(workers):
             raise ValueError('Incomplete XMC replay for ' + name)
         for r in table[name]:
             r['simultaneous_low_pct'] = lower(r['hits'], r['trials'], size)
-        write(name, table[name])
-    write('cost', costs)
-    write('proposals', totals)
+        save(name, table[name])
+    save('cost', costs)
+    save('proposals', totals)
 
 
 if __name__ == '__main__':
