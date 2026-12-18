@@ -1,12 +1,12 @@
 """Rebalanced XMC residual with explicit penalties on the worst source gaps."""
-from statistics import fmean, stdev
-from math import sqrt
 
 import residual48_method as prior
-from residual48_method import PANELS, PREFIX, models, guard, clip, summarize
+from residual48_method import PANELS as PANELS
+from residual48_method import PREFIX, clip, guard, summarize
+from residual48_method import models as models
 
-OUT = prior.OUT.parent/'strata48'
-METHODS = ('refined','strata')
+OUT = prior.OUT.parent / 'strata48'
+METHODS = ('refined', 'strata')
 TERMS = (
     (0, 0.0, 1.0, -4.64),
     (12, 0.023642177477692008, 0.0018069045889169148, -0.79),
@@ -64,17 +64,21 @@ TERMS = (
 )
 
 
-def correction(x,half):
-    shift = sum(w*clip((x[i]-loc)/sd,-3.,3.) for i,loc,sd,w in TERMS)/1000
-    return clip(shift,-.35*half,.35*half)
+def correction(x, half):
+    shift = sum(w * clip((x[i] - loc) / sd, -3.0, 3.0) for i, loc, sd, w in TERMS) / 1000
+    return clip(shift, -0.35 * half, 0.35 * half)
 
 
-def calculate(data,total,target,stop,source,omit='none'):
-    result = prior.baseline.calculate(data,total,target,stop,source,omit)
-    _,x = guard.features(data['prefix'],stop,target)
-    half = prior.baseline.rank.radius(x,PREFIX[target])
-    shift = 0. if result['fallback'] else correction(x,half)
-    center = result['verification_pct']+shift
-    result.update(summarize(center,center-half,center+half),method='strata',
-                  adjustment_pp=shift,adjustment_training='none' if result['fallback'] else 'both_panels')
+def calculate(data, total, target, stop, source, omit='none'):
+    result = prior.baseline.calculate(data, total, target, stop, source, omit)
+    _, x = guard.features(data['prefix'], stop, target)
+    half = prior.baseline.rank.radius(x, PREFIX[target])
+    shift = 0.0 if result['fallback'] else correction(x, half)
+    center = result['verification_pct'] + shift
+    result.update(
+        summarize(center, center - half, center + half),
+        method='strata',
+        adjustment_pp=shift,
+        adjustment_training='none' if result['fallback'] else 'both_panels',
+    )
     return result
