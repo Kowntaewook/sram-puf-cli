@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from math import fsum, sqrt
 from statistics import NormalDist
 import subprocess
@@ -10,6 +11,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 import residual48_method as rule
+import residual48_refine as follow
 import rank48_study as prev
 from rank48_followup import support
 from rank48_study import (PANELS, PREFIX, OMITS, EXTRA, old, boot, budget, draw, assignments,
@@ -42,9 +44,9 @@ def verify():
         raise ValueError('Cannot share a target-dependent adjustment.')
 
 
-def write(name,rows):
-    rule.OUT.mkdir(exist_ok=True)
-    (rule.OUT/(name+'.csv')).write_bytes(base.study.taltech.csv_bytes(rows))
+def write(name,rows,folder=rule.OUT):
+    folder.mkdir(exist_ok=True,parents=True)
+    (folder/(name+'.csv')).write_bytes(base.study.taltech.csv_bytes(rows))
 
 
 def values(before,after,half,training):
@@ -57,7 +59,7 @@ def values(before,after,half,training):
         yield m,fields
 
 
-def records(panel,window,f,boards,v,med,x,stops,conditional):
+def records(panel,window,f,boards,v,med,x,stops,conditional,refined=False):
     t = next(iter(stops))
     opposite, = [p for p in PANELS if p!=panel]
     first = window==HOLDOUT
@@ -75,7 +77,10 @@ def records(panel,window,f,boards,v,med,x,stops,conditional):
                 for k,mask in old.study.old.strata(ns):
                     if k!='all' and (target,k)!=(.5,48):
                         shared.append(([target],k,np.flatnonzero(mask)))
-    change = rule.correction(x.T,rule.baseline.rank.radius(x.T,PREFIX[t]))
+    radius = rule.baseline.rank.radius(x.T,PREFIX[t])
+    change = rule.correction(x.T,radius)
+    if refined:
+        change = follow.scale(change,radius)
     for source in ([opposite] if first else [opposite,panel]):
         training = source==panel
         omits = ['none'] if first else [o for o in OMITS if not training or o!=window]
@@ -96,24 +101,24 @@ def records(panel,window,f,boards,v,med,x,stops,conditional):
                         yield (panel+'_'+window,target,k,m,o,source),row
 
 
-def scores(panel,w,f,boards,x,v,stops,conditional=False):
+def scores(panel,w,f,boards,x,v,stops,conditional=False,refined=False):
     # The shared center uses the target and actual stop. Only ordinary profiles can share.
     subsets = [{t:ns} for t,ns in stops.items()] if w==HOLDOUT else [
         {t:ns for t,ns in stops.items() if PREFIX[t]==n} for n in sorted({PREFIX[t] for t in stops})]
     for subset in subsets:
         t = next(iter(subset))
         med,features = base.profiles(panel,w,f,boards,x,v,t,subset[t])
-        yield from records(panel,w,f,boards,v,med,features,subset,conditional)
+        yield from records(panel,w,f,boards,v,med,features,subset,conditional,refined)
 
 
 def batch(job):
-    panel,sample,j = job
-    seed = SEEDS[sample]*100+j
+    panel,sample,j,refined = job
+    seed = (follow.SEEDS if refined else SEEDS)[sample]*100+j
     boards,cols = draw(panel,seed,100000)
     rows,costs = [],[]
     for window in (old.WINDOWS if j<6 else (*EXTRA,HOLDOUT)):
         f,x,v,stops = assignments(panel,window,boards,cols)
-        rows.extend(scores(panel,window,f,boards,x,v,stops))
+        rows.extend(scores(panel,window,f,boards,x,v,stops,refined=refined))
         if j<6:
             for t,ns in stops.items():
                 bills = list(base.invoices(panel,window,seed,sample+'-'+str(j),t,ns,cols))
@@ -123,8 +128,8 @@ def batch(job):
     return rows,costs
 
 
-def tail(exe,panel,sample):
-    seed = TAIL[sample]*10+old.PANELS.index(panel)
+def tail(exe,panel,sample,refined):
+    seed = (follow.TAIL if refined else TAIL)[sample]*10+old.PANELS.index(panel)
     result = subprocess.run([exe,str(seed),str(rare.COUNT+32)],input=rare.payload(panel),
                             stdout=subprocess.PIPE,check=True)
     records = np.frombuffer(result.stdout,dtype=rare.RECORD)
@@ -142,7 +147,7 @@ def tail(exe,panel,sample):
         ids = np.flatnonzero(stops[.5]==48)[:rare.COUNT]
         if len(ids)!=rare.COUNT:
             raise ValueError('Insufficient conditional draws.')
-        rows.extend(scores(panel,w,f,boards[ids],x[ids],v,{.5:stops[.5][ids]},True))
+        rows.extend(scores(panel,w,f,boards[ids],x[ids],v,{.5:stops[.5][ids]},True,refined))
         totals.append(dict(panel=panel+'_'+w,sample=sample,proposed=int(part['attempt'][ids[-1]]),
                            retained=len(ids)))
     return rows,totals
@@ -174,15 +179,16 @@ def lower(hits,n,family):
     return 100*(p+z*z/(2*n)-z*sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)
 
 
-def run(workers):
+def run(workers,refined=False):
+    save = partial(write,folder=rule.OUT/'refined' if refined else rule.OUT)
     verify()
     streams = {s:[] for s in SEEDS}
     costs,totals = [],[]
     with TemporaryDirectory() as tmp, ProcessPoolExecutor(max_workers=workers) as pool:
         exe = rare.build(tmp)
-        tails = [(s,pool.submit(tail,exe,p,s)) for p in PANELS for s in SEEDS]
-        jobs = [(p,s,j) for j in range(12) for p in PANELS for s in SEEDS]
-        for (_,s,_),(rows,bills) in zip(jobs,pool.map(batch,jobs),strict=True):
+        tails = [(s,pool.submit(tail,exe,p,s,refined)) for p in PANELS for s in SEEDS]
+        jobs = [(p,s,j,refined) for j in range(12) for p in PANELS for s in SEEDS]
+        for (_,s,_,_),(rows,bills) in zip(jobs,pool.map(batch,jobs),strict=True):
             streams[s].extend(rows)
             costs.extend(bills)
         for s,future in tails:
@@ -191,20 +197,22 @@ def run(workers):
             totals.extend(proposals)
     data = [r for s in streams for r in merge(streams[s],s)]
     data.extend(merge(streams['fresh']+streams['confirm'],'pooled'))
-    write('training',[r for r in data if 'hits' not in r])
+    save('training',[r for r in data if 'hits' not in r])
     data = [r for r in data if 'hits' in r]
     first = [r for r in data if r['panel'][8:]==HOLDOUT]
     data = [r for r in data if r['panel'][8:]!=HOLDOUT]
     if len(first)!=3*8*2 or len(data)!=3*176*(2+2*(len(OMITS)-1)):
         raise ValueError('Unexpected held-out cells.')
-    write('holdout',first)
-    write('complete',[r for r in data if r['omitted']=='none'])
-    write('deletion',[r for r in data if r['omitted']!='none'])
-    write('cost',costs)
-    write('proposals',totals)
+    save('holdout',first)
+    save('complete',[r for r in data if r['omitted']=='none'])
+    save('deletion',[r for r in data if r['omitted']!='none'])
+    save('cost',costs)
+    save('proposals',totals)
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers',type=int,default=2)
-    run(parser.parse_args().workers)
+    parser.add_argument('--refined',action='store_true')
+    args = parser.parse_args()
+    run(args.workers,args.refined)
