@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [XMC bias and coverage with missing training windows](resilient48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Automatic selection between two XMC estimators](switch48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -58,3 +58,4 @@ For the latest comparison, start with [XMC bias and coverage with missing traini
 - [XMC transfer across years and the seven bias increases](fold48.md)
 - [XMC transfer and shared error controls](paired48.md)
 - [XMC bias and coverage with missing training windows](resilient48.md)
+- [Automatic selection between two XMC estimators](switch48.md)
