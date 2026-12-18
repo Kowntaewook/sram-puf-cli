@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [결과표](results/scale48/)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [결과표](results/local48/)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -9,6 +9,10 @@
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
 ## 최신 결과
+
+[XMC 조건별 구간 폭](docs/ko/local48.md)을 적용해 연도 제외 XMC2016 부팅 구간 11의 세 조건에서 평균 절대 편향을 **68.31%**, RMSE를 **5.71%**, 폭을 **9.12%** 줄였습니다. 범위별 176개 조건에서 전체 학습, 연도 제외, 구간 제외의 평균 폭은 각각 **11.60%, 8.58%, 8.37%** 줄었습니다. 추산 비용과 최대 48대 한도를 유지했고 최저 관측 포함률은 **95.33%**였습니다. 평균 포함률은 여전히 98.5%를 넘고 기존 14개 중 다른 여섯 조건의 절대 편향은 늘었습니다. 두 패널을 모두 살펴보고 설계한 결과입니다.
+
+### 직전 연도 제외 실험
 
 [XMC 연도별 편향과 구간 폭 보정](docs/ko/scale48.md)에서 연도 제외 기존 14개의 평균 절대 편향은 **43.79%**, 평균 RMSE는 **5.53%** 낮아졌습니다. 14개 모두 RMSE가 낮아졌고 11개는 두 지표가 함께 개선됐습니다. 기존 측정비와 최대 48대를 유지하면서 전체 학습·연도 제외·구간 제외 순으로 폭을 **20%, 25%, 27%** 줄였습니다. 세 범위 모두 176개 전부 관측 포함률 95% 이상이며 최저치는 **95.31%**입니다. 평균 포함률은 여전히 98%를 넘으며, 두 패널의 탐색 결과를 반영한 검증입니다.
 
@@ -63,6 +67,8 @@
 Arduino UNO 10대의 온도 실험에서는 가장 낮은 두 온도를 확보하고 서로 다른 쌍을 뽑아 포함률을 90.79%에서 95.31%로 높이고 폭을 5.36%p에서 2.07%p로 줄였습니다. 특이 기록을 저온 밖으로 옮기면 69.23%로 떨어졌고, XMC의 종료 대수별 선택 방식도 2015년 자료에서는 조기 종료 4개 중 1개만 통과했습니다. 새 기종에 그대로 적용할 수 있다는 근거는 아직 부족합니다.
 
 ```sh
+python3 src/local48.py --group focus3 --method local_year
+python3 src/local48.py --group total --method local_window
 python3 src/scale48.py --group prior22
 python3 src/scale48.py --group prior14
 python3 src/bridge48.py --group prior22
