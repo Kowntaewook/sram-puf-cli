@@ -57,3 +57,4 @@
 - [두 오차가 함께 증가한 XMC 조건에서의 중심과 구간 폭](NARROW48_PLAN.md)
 - [새로운 부팅 구간에서 XMC 추정 중심 검증](BRIDGE48_PLAN.md)
 - [XMC 연도 제외와 구간 폭 보정](SCALE48_PLAN.md)
+- [XMC 조건별 구간 폭과 연도 제외 편향 증가 세 조건](LOCAL48_PLAN.md)

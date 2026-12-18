@@ -57,3 +57,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC center and width after joint regressions](NARROW48_PLAN.md)
 - [Transporting the XMC interval center to an unseen boot window](BRIDGE48_PLAN.md)
 - [XMC year exclusion and calibration of interval width](SCALE48_PLAN.md)
+- [Adaptive XMC intervals and three year-exclusion regressions](LOCAL48_PLAN.md)
