@@ -1,0 +1,9 @@
+# AuthentiMem coverage by stopping count
+
+[Plans](README.md) · [Korean](../../ko/validation/STRATA48_EXTERNAL.md) · [Original plan](../../../validation/STRATA48_EXTERNAL.md)
+
+Both RTNV windows from the same 345 chips are known development data. Freeze the [external calculations](../../../src/strata48_external.py), [simulator](../../../src/strata48_replay.py) and [rare sampler](../../../src/strata48_rare.py) before new evaluation assignments. Use the original finite-panel reference per window, distinct chips, shared permutation of nine records and identical 24/36/48 decisions. At most 48 chips. Report all stops together for each target and all 24 individual window, target and stop combinations. Require observed coverage ≥95% in every pooled cell. Count invalid intervals as misses. Give one-sided Bonferroni Wilson bounds across 24 stops and separately eight aggregates per method.
+
+Compare the original fixed reserved mean and width to block permutations with no new input and to the inventory estimator using known manufacturer counts and labels for reserved chips. Report the unconditional point estimators and the shifted interval midpoints as distinct estimates. Score mean absolute signed bias, RMSE, width, coverage, misses by side, record and device counts on identical assignments. Compare widths both by giving each stop equal weight and by ordinary stopping frequencies. Report losses and any failures. Do not transfer XMC prices.
+
+Use 100,000 ordinary draws per window per stream (20301211 and 20301221). Use these alone for costs, stopping counts and all-stop accuracy. For targets 0.2 and 0.3 pp at 24 and 36, plus 0.4 pp at 24, use 6,000 independent accepted draws per stream and cell from tilted rejection sampling. The other stop cells use ordinary draws. Check against ordinary assignments where feasible. These checks measure performance on new allocations from a previously studied panel.

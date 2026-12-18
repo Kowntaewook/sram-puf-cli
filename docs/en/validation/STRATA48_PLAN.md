@@ -1,0 +1,9 @@
+# Coverage by actual stop and worst XMC source gaps
+
+[Plans](README.md) · [Korean](../../ko/validation/STRATA48_PLAN.md) · [Original plan](../../../validation/STRATA48_PLAN.md)
+
+Freeze the [XMC correction](../../../src/strata48_method.py) and [paired replay](../../../src/strata48_study.py) before new scoring. Use c49409d as the reference, with its refined adjustment, plus protected as an older comparator. Both panels and earlier loss tables informed design. Replace the 53 coefficients, penalize maximum and mean source gaps and retain the shared fallback. The cap on the new displacement is 35% of the existing half width. Hold the plan, stop, width, base refits and cost model fixed.
+
+Use two streams 20301111 and 20301121 with six batches of 100,000 assignments per panel and window set in each stream. Only 0.5 pp at 48 uses conditional draws, with seeds based on 20301131 and 20301141. Accept 90,000 per primary window and 15,000 per other window per stream. Keep ordinary frequencies for overall estimates and costs. Count invalid intervals as misses. Require at most 48 boards and at least 95% observed coverage per pooled cell. Show one-sided Bonferroni Wilson bounds by family. Keep the 176 complete cells, 1,760 single-window deletions and eight initial-window aggregates. Add 1,872 stop-specific cells for the other windows, including 24, 36 and 48 on the early window without deletions.
+
+Compare equal-cell mean absolute signed bias and RMSE, the two groups of four, their corresponding deletions, prior wins, joint regressions and worst evaluation means. Track both the mean and maximum of the absolute difference between retained training and opposite-panel core means across ten deletions for each source. The residual is common to both years and frozen during source refits. Neither panel is new. The external panel has also been inspected. A separate external protocol will be fixed before new evaluation draws.

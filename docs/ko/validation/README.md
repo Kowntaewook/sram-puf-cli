@@ -68,3 +68,5 @@
 - [XMC 검증 추정식 자동 선택 계획](SWITCH48_PLAN.md)
 - [XMC 추정식 선택 정확도 검증 계획](RANK48_PLAN.md)
 - [XMC 잔차 보정과 독립 SRAM 검증 계획](RESIDUAL48_PLAN.md)
+- [종료 대수별 포함률과 최대 RMSE 격차 계획](STRATA48_PLAN.md)
+- [외부 종료 대수별 검증 계획](STRATA48_EXTERNAL.md)

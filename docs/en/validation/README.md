@@ -68,3 +68,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [Automatic XMC verification center selection](SWITCH48_PLAN.md)
 - [XMC paired ranking validation](RANK48_PLAN.md)
 - [XMC residual correction and independent SRAM validation plan](RESIDUAL48_PLAN.md)
+- [Coverage by stopping count and maximum RMSE gaps plan](STRATA48_PLAN.md)
+- [AuthentiMem coverage by stopping count](STRATA48_EXTERNAL.md)
