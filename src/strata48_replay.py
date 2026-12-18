@@ -97,7 +97,7 @@ def predict(y, z, ids, sizes, t, k):
         yield method + '_stop', c + shift, c + shift, h
 
 
-def evaluate(f, triples, sizes, ids, cols, t, required=None, width='base'):
+def evaluate(f, triples, sizes, ids, cols, t, required=None, width='base', extra=None):
     n = PREFIX[t]
     z = triples[ids, cols]
     ns = prev.stops(z, t)
@@ -109,7 +109,11 @@ def evaluate(f, triples, sizes, ids, cols, t, required=None, width='base'):
             continue
         selected = ids[mask, :n]
         y = f[selected]
-        for m, center, mid, h in predict(y, z[mask, :k], selected, sizes, t, k):
+        scores = z[mask, :k]
+        options = list(predict(y, scores, selected, sizes, t, k))
+        if extra is not None:
+            options.extend(extra(y, scores, len(f), t, k))
+        for m, center, mid, h in options:
             if width != 'base' and m.startswith('inventory'):
                 h = compact(h, k) if width == 'compact' else adaptive(h, t, k)
                 m = m.replace('inventory', width)
@@ -134,15 +138,17 @@ def evaluate(f, triples, sizes, ids, cols, t, required=None, width='base'):
 
 
 def rare_job(args):
-    label, f, x, sizes, i, t, k, j, width = args
-    seeds, _ = MODES[width]
+    label, f, x, sizes, i, t, k, j, width, seeds, extra = args
     seed = seeds[label] * 100 + 10 * i + j
     ids, cols, proposed = conditional(x, t, k, seed, COUNT)
-    return (i, label, t, k, seed, proposed, list(evaluate(f, x, sizes, ids, cols, t, k, width)))
+    return (i, label, t, k, seed, proposed, list(evaluate(f, x, sizes, ids, cols, t, k, width, extra)))
 
 
-def replay(frames, sizes, workers, width='base'):
-    seeds, prefix = MODES[width]
+def replay(frames, sizes, workers, width='base', study=None):
+    seeds, prefix = MODES[width] if study is None else (study.seeds, '')
+    save = write if study is None else study.write
+    extra = None if study is None else study.extra
+    methods = METHODS if study is None else (*METHODS, *study.methods)
     from collections import defaultdict
 
     def bucket():
@@ -150,10 +156,10 @@ def replay(frames, sizes, workers, width='base'):
 
     bank = defaultdict(bucket)
     jobs = [
-        (s, f, x, sizes, i, t, k, j, width)
+        (s, f, x, sizes, i, t, k, j, width, seeds, extra)
         for j, (t, k) in enumerate(RARE)
         for i, (f, x) in enumerate(frames)
-        for s in SEEDS
+        for s in seeds
     ]
     proposals = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -163,7 +169,7 @@ def replay(frames, sizes, workers, width='base'):
                 for j in range(10):
                     ids, cols = prev.draw(len(f), seed * 100 + 50 + j, 10000)
                     for t in PREFIX:
-                        for k, m, values in evaluate(f, x, sizes, ids, cols, t, width=width):
+                        for k, m, values in evaluate(f, x, sizes, ids, cols, t, width=width, extra=extra):
                             bank[i, s, t, k, m, 'ordinary'] += values
         for i, s, t, k, seed, proposed, rows in tails:
             proposals.append(
@@ -175,13 +181,13 @@ def replay(frames, sizes, workers, width='base'):
                 if k != stop or values[0] != COUNT:
                     raise ValueError('Incomplete rare sample.')
                 bank[i, s, t, k, m, 'conditional'] += values
-    write(prefix + 'external_proposals', proposals)
+    save(prefix + 'external_proposals', proposals)
     table = []
     for i, p in enumerate(LABELS):
-        for sample in (*SEEDS, 'pooled'):
-            streams = list(SEEDS) if sample == 'pooled' else [sample]
+        for sample in (*seeds, 'pooled'):
+            streams = list(seeds) if sample == 'pooled' else [sample]
             for t, n in PREFIX.items():
-                for m in METHODS:
+                for m in methods:
                     if width != 'base':
                         m = m.replace('inventory', width)
 
@@ -232,10 +238,10 @@ def replay(frames, sizes, workers, width='base'):
                                 records=9 * n + 3 * (boards - n),
                             )
                         )
-    write(prefix + 'external', table)
+    save(prefix + 'external', table)
 
 
-def run(path, workers, width='base'):
+def run(path, workers, width='base', study=None):
     prev.verify()
     audit, first, later = prev.authentimem(path)
     sizes = {}
@@ -244,7 +250,9 @@ def run(path, workers, width='base'):
     if [r['maker'] for r in audit] != sorted(r['maker'] for r in audit):
         raise ValueError('Check the order of inventory groups.')
     frames = [prev.prepare(x)[:2] for x in (first, later)]
-    replay(frames, np.array(list(sizes.values())), workers, width)
+    replay(frames, np.array(list(sizes.values())), workers, width, study)
+    if study is not None:
+        study.stress(frames)
 
 
 if __name__ == '__main__':
