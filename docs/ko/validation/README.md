@@ -66,3 +66,4 @@
 - [XMC 연도 제외 오차와 폭의 후속 검증](PAIRED48_FOLLOWUP.md)
 - [XMC 학습 구간 누락 검증](RESILIENT48_PLAN.md)
 - [XMC 검증 추정식 자동 선택 계획](SWITCH48_PLAN.md)
+- [XMC 추정식 선택 정확도 검증 계획](RANK48_PLAN.md)

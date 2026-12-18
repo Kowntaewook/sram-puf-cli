@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Results](results/switch48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Results](results/rank48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/rank48.py --group total
+python3 src/rank48.py --view omissions --group total --omit any
 python3 src/switch48.py --group loss56
 python3 src/switch48.py --view omissions --group total --omit any
 python3 src/resilient48.py --group total
@@ -56,6 +58,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[XMC estimator ranking](docs/en/rank48.md) raised the fraction of closer choices from **57.79% to 61.83%**. Both errors fell in 33 of 38 prior losses. Across 176 cells mean absolute bias fell 1.88% and mean RMSE fell 0.81%. The minimum observed coverage across 1,760 window deletions was 95.80%, with unchanged cost, width and 48-board cap. Both errors rose in four complete cells and 83 deletion cells. A separate early boot window failed at 2.86% minimum coverage. A post-hoc fallback to a shared estimator reached 99.58% minimum on new allocations from that same window. Independent verification remains open.
+
+### Previous automatic selection study
 
 [Automatic XMC center selection](docs/en/switch48.md) lowered both errors in **46 of the previous 56 losses** against the regularized correction. Across 176 cells mean absolute bias fell **4.01%** and mean RMSE **0.83%**. All 1,760 missing-window cells reached at least **95.841%** observed coverage with the same widths, costs and 48-board cap. Compared with the older blend, both errors improved in 21 of the 56 and rose in 29. These are new allocations on two existing panels.
 

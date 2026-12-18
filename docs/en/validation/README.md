@@ -66,3 +66,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC follow-up for the transfer trade-off](PAIRED48_FOLLOWUP.md)
 - [XMC validation with one source window missing](RESILIENT48_PLAN.md)
 - [Automatic XMC verification center selection](SWITCH48_PLAN.md)
+- [XMC paired ranking validation](RANK48_PLAN.md)
