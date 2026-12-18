@@ -63,3 +63,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC transfer across years and the seven bias increases](FOLD48_PLAN.md)
 - [XMC follow-up for transfer coverage](FOLD48_FOLLOWUP.md)
 - [XMC paired error and width validation](PAIRED48_PLAN.md)
+- [XMC follow-up for the transfer trade-off](PAIRED48_FOLLOWUP.md)

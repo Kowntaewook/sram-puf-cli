@@ -63,3 +63,4 @@
 - [XMC 연도 간 전이와 편향 증가 일곱 조건](FOLD48_PLAN.md)
 - [XMC 연도 제외 포함률 후속 검증](FOLD48_FOLLOWUP.md)
 - [XMC 오차와 구간 폭 짝비교 검증](PAIRED48_PLAN.md)
+- [XMC 연도 제외 오차와 폭의 후속 검증](PAIRED48_FOLLOWUP.md)
