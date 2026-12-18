@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [XMC estimator selection accuracy and transfer gaps](rank48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [XMC residual correction and independent SRAM validation](residual48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -60,3 +60,4 @@ For the latest comparison, start with [XMC estimator selection accuracy and tran
 - [XMC bias and coverage with missing training windows](resilient48.md)
 - [Automatic selection between two XMC estimators](switch48.md)
 - [XMC estimator selection accuracy and transfer gaps](rank48.md)
+- [XMC residual correction and independent SRAM validation](residual48.md)

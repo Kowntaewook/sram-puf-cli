@@ -67,3 +67,4 @@
 - [XMC 학습 구간 누락 검증](RESILIENT48_PLAN.md)
 - [XMC 검증 추정식 자동 선택 계획](SWITCH48_PLAN.md)
 - [XMC 추정식 선택 정확도 검증 계획](RANK48_PLAN.md)
+- [XMC 잔차 보정과 독립 SRAM 검증 계획](RESIDUAL48_PLAN.md)

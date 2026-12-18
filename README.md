@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Results](results/rank48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Results](results/residual48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/residual48.py --refined --group total
+python3 src/residual48.py --view external --method external_mean
 python3 src/rank48.py --group total
 python3 src/rank48.py --view omissions --group total --omit any
 python3 src/switch48.py --group loss56
@@ -59,7 +61,13 @@ The new interval CLI and research guide are in English. All experiment reports a
 
 ## Latest results
 
-[XMC estimator ranking](docs/en/rank48.md) raised the fraction of closer choices from **57.79% to 61.83%**. Both errors fell in 33 of 38 prior losses. Across 176 cells mean absolute bias fell 1.88% and mean RMSE fell 0.81%. The minimum observed coverage across 1,760 window deletions was 95.80%, with unchanged cost, width and 48-board cap. Both errors rose in four complete cells and 83 deletion cells. A separate early boot window failed at 2.86% minimum coverage. A post-hoc fallback to a shared estimator reached 99.58% minimum on new allocations from that same window. Independent verification remains open.
+In the [XMC follow-up](docs/en/residual48.md), **both errors fell in all four previous losses and all 40 corresponding refits**. Across 176 cells mean absolute bias fell 18.30% and mean RMSE fell 5.08%. Cost, interval width and the 48-board cap were unchanged. Minimum observed coverage was 97.28% across 1,760 deletions. Four cells in XMC2016 window 02 had higher errors on both measures.
+
+**The early-window fallback failed on independent hardware.** On columns 2–10 of 345 [AuthentiMem](https://sourceforge.net/projects/authentimem/files/) chips, minimum coverage was 5.38%. A separate prespecified external estimator reached 98.16% minimum across targets as mean width rose from 0.4283 to 2.7060 pp. At the 0.4 pp target, coverage conditional on stopping at 24 was 75.18%.
+
+### Previous estimator ranking study
+
+[XMC estimator ranking](docs/en/rank48.md) raised the fraction of closer choices from **57.79% to 61.83%**. Both errors fell in 33 of 38 prior losses. Across 176 cells mean absolute bias fell 1.88% and mean RMSE fell 0.81%. The minimum observed coverage across 1,760 window deletions was 95.80%, with unchanged cost, width and 48-board cap. Both errors rose in four complete cells and 83 deletion cells. A separate early boot window failed at 2.86% minimum coverage. A post-hoc fallback to a shared estimator reached 99.58% minimum on new allocations from that same window.
 
 ### Previous automatic selection study
 

@@ -67,3 +67,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC validation with one source window missing](RESILIENT48_PLAN.md)
 - [Automatic XMC verification center selection](SWITCH48_PLAN.md)
 - [XMC paired ranking validation](RANK48_PLAN.md)
+- [XMC residual correction and independent SRAM validation plan](RESIDUAL48_PLAN.md)
