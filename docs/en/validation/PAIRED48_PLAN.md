@@ -1,0 +1,14 @@
+# XMC paired error and width validation
+
+[Validation plans](README.md) · [Korean edition](../../ko/validation/PAIRED48_PLAN.md) · [Original protocol](../../../validation/PAIRED48_PLAN.md)
+
+Use the [first fold48 comparison](../../../results/fold48/diagnosis.csv) at 7549400 to fix both target groups before evaluation. Transfer28 has higher absolute bias and RMSE for fold_excluded versus legacy_excluded. Shared46 has higher absolute bias for fold_year versus guard_year. Retain the earlier seven, 22, 14, 128 development keys, both directions and the other cells. Groups may overlap.
+
+Compare [the new estimators](../../../src/paired48_method.py) to fold_buffered (including the 0.2 pp amendment) and fold_year on identical draws. Keep legacy_excluded and guard_year as earlier benchmarks. No exception for an individual panel, window or failing condition. Settings and basis choices reflect historical results from both years. This is internal validation.
+
+- For transfer fit seven coefficients on only the other year's 64 cells, using MSE weight 0.3 and ridge 0.0001. Use that same training year's 88 calibration cells to set target radii by the maximum 96.5th percentile after removing a bounded profile allowance, rounding upward to 0.005 pp. Report the absolute difference between training and held-out mean errors on the original 128 development keys.
+- For shared training constrain cell absolute biases and RMSEs to at most 98% and 99.8% of fold_year on the development moments. Use target-specific fits, a regularized correction to predicted width and the previous target and stop calibration margins. The limits apply to training cells only.
+
+Freeze the [fit](../../../src/paired48_fit.py), [calibration](../../../src/paired48_audit.py), [parameters](../../../src/paired48.json) and [replay](../../../src/paired48_study.py). For each panel, take six primary and six additional batches of 100,000 assignments from each of 20300211 and 20300221. Replace only the six exact 0.5 pp and 48-board cells with 90,000 accepted draws per cell per stream from 20300231 and 20300241. Retain ordinary draws for overall and early totals and costs. Match the primary estimator, stopping procedure, 160 bit draws per reserved board and the 48-board union limit. Audit the first 1,250 allocations per primary batch for cost.
+
+Require pooled observed coverage ≥95% in each of 176 cells per method, counting invalid intervals as misses. Report per-stream results, one-sided Bonferroni Wilson lower bounds across 176 cells, equal-cell mean absolute bias and RMSE overall and in each focus group, mean width and positive excess over 95%. Check paired changes using the previous sum and difference intervals across 352 quantities and MSE differences across 176. Report regressing cells and crossed center and width controls separately.
