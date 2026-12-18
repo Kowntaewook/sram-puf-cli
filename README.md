@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Results](results/paired48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Results](results/resilient48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/resilient48.py --group total
+python3 src/resilient48.py --view omissions --group total --omit any
 python3 src/paired48.py --view blend_summary --group transfer28
 python3 src/paired48.py --group shared46 --method paired_year
 python3 src/fold48.py --group total --method fold_excluded
@@ -52,6 +54,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[XMC training-window deletion](docs/en/resilient48.md) refitted the candidate and control after dropping one source window at a time. Across 1,760 cells the candidate reduced mean absolute bias by **27.07%**, RMSE by **9.00%** and mean width by **1.28%**. Minimum observed coverage reached **95.651%** with the same costs and 48-board cap. With all windows available, both errors improved in 11/11 previous transfer losses and 4/7 shared losses. Transfer worsened on both errors in 56 other cells. This internal study redraws assignments on two existing panels.
+
+### Previous paired comparison
 
 [XMC transfer and shared error controls](docs/en/paired48.md) improved both errors in **28/28** previous transfer regressions and **39/46** shared regressions. Across 176 conditions the transfer blend reduced mean absolute bias, RMSE and width by **7.19%, 9.10% and 12.07%**. The shared fit reduced them by **4.92%, 0.46% and 1.18%**. Minimum pooled coverage was **95.566% and 95.188%**. Both kept the prior costs and 48-board cap. The blend still had 11 joint losses and was sensitive to missing training windows. These are repeated allocations on the same two panels.
 
