@@ -157,7 +157,11 @@ if __name__=='__main__':
             exe = rare.build(tmp)
             tails = [pool.submit(tail,exe,p,s) for p in rule.PANELS for s in SEEDS]
             jobs = [(p,s,j) for p in rule.PANELS for s in SEEDS for j in range(12)]
-            rows = [row for part in pool.map(batch,jobs) for row in part]
-            rows.extend(row for job in tails for row in job.result())
-        data = [r for s in SEEDS for r in combine([q for q in rows if q['sample']==s],s)]
+            streams = {s:[] for s in SEEDS}
+            for (_,s,j),part in zip(jobs,pool.map(batch,jobs),strict=True):
+                streams[s].extend(dict(row,sample=j) for row in part)
+            for job in tails:
+                for row in job.result():
+                    streams[row['sample']].append(row)
+        data = [r for s in SEEDS for r in combine(streams[s],s)]
         write('blend',data+combine(data))
