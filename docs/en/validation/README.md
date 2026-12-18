@@ -59,3 +59,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC year exclusion and calibration of interval width](SCALE48_PLAN.md)
 - [Adaptive XMC intervals and three year-exclusion regressions](LOCAL48_PLAN.md)
 - [XMC bounded deviations and predicted absolute error](TRIM48_PLAN.md)
+- [XMC bias weighting and interval calibration by target](GUARD48_PLAN.md)

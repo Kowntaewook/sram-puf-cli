@@ -59,3 +59,4 @@
 - [XMC 연도 제외와 구간 폭 보정](SCALE48_PLAN.md)
 - [XMC 조건별 구간 폭과 연도 제외 편향 증가 세 조건](LOCAL48_PLAN.md)
 - [XMC 중앙값 편차 제한과 절대 오차 예측](TRIM48_PLAN.md)
+- [XMC 편향 가중치와 목표별 구간 보정](GUARD48_PLAN.md)
