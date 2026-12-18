@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Results](results/guard48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Results](results/fold48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,9 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/fold48.py --group total --method fold_excluded
+python3 src/fold48.py --view followup --chip XMC2015_block_02 --target-rmse 0.2
+python3 src/fold48.py --group seven --method fold_year
 python3 src/guard48.py --group window02 --method guard_year
 python3 src/guard48.py --group prior22 --method guard_year
 python3 src/trim48.py --group focus6 --method trim_year
@@ -47,6 +50,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[XMC transfer across years](docs/en/fold48.md) reduced mean absolute bias by **66.35%** and RMSE by **40.25%** on the original 128 conditions after refitting with five coefficients on the other year. One of 176 cells missed 95% coverage. A separate replay with a wider radius at 0.2 pp reached **95.253%** minimum coverage but averaged 99.576%. With both years available, the shared rule improved both errors in six of seven earlier regressions and cut mean width by **2.71%**. Costs and the 48-board limit were unchanged. The two panels informed the design.
+
+### Previous bias weighting study
 
 The [XMC bias-weighted estimator](docs/en/guard48.md) reduced mean absolute bias, RMSE and width by **64.43%, 21.38% and 25.90%** versus the preceding shared year rule. Mean observed coverage fell from 98.496% to 97.187% with a pooled minimum of 95.229% across 176 cells. All 22 earlier problem cells improved on both errors versus local_year and 21 did versus trim_year. Costs and the 48-board ceiling were unchanged. Both years informed development. Omitting the evaluated year when refitting the center substantially increased both errors.
 
