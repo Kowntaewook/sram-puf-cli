@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Results](results/local48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Results](results/trim48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/trim48.py --group focus6 --method trim_year
+python3 src/trim48.py --group other8 --method trim_year
 python3 src/local48.py --group focus3 --method local_year
 python3 src/local48.py --group total --method local_window
 python3 src/scale48.py --group prior22
@@ -43,6 +45,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[XMC bounded deviations and predicted absolute error](docs/en/trim48.md) reduced mean absolute bias by **49.35%**, RMSE by **12.91%** and interval width by **11.15%** in the six previous regressions. Across all 176 cells per scope, mean widths fell **11.30%, 13.96% and 10.11%** at the same modeled cost and a maximum of 48 boards. Minimum pooled observed coverage was **95.32%**. Mean coverage was still 98.17–98.56%. Both years informed development and individual regressions remain.
+
+### Previous adaptive interval study
 
 [Adaptive XMC intervals](docs/en/local48.md) reduced mean absolute bias by **68.31%**, RMSE by **5.71%** and width by **9.12%** in the three XMC2016 window 11 year-exclusion cells. Across 176 cells per scope, full-fit, year-exclusion and window-exclusion widths fell by **11.60%, 8.58% and 8.37%** at unchanged modeled cost and a maximum of 48 boards. Minimum observed coverage was **95.33%**. Mean coverage still exceeded 98.5%, and six other cells in the earlier 14 had larger absolute bias. Both panels informed the design.
 

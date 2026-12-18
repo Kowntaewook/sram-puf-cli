@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Adaptive XMC intervals and three year-exclusion regressions](local48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [XMC bounded deviations and predicted absolute error](trim48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -53,3 +53,4 @@ For the latest comparison, start with [Adaptive XMC intervals and three year-exc
 - [XMC estimates for unseen boot windows](bridge48.md)
 - [XMC bias by year and interval calibration](scale48.md)
 - [Adaptive XMC intervals and three year-exclusion regressions](local48.md)
+- [XMC bounded deviations and predicted absolute error](trim48.md)
