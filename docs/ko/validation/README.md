@@ -61,3 +61,4 @@
 - [XMC 중앙값 편차 제한과 절대 오차 예측](TRIM48_PLAN.md)
 - [XMC 편향 가중치와 목표별 구간 보정](GUARD48_PLAN.md)
 - [XMC 연도 간 전이와 편향 증가 일곱 조건](FOLD48_PLAN.md)
+- [XMC 연도 제외 포함률 후속 검증](FOLD48_FOLLOWUP.md)
