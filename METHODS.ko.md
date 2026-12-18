@@ -1,6 +1,6 @@
 # 수식 및 재현 명세
 
-[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md) · [구간 폭과 온도 변화 검증](docs/ko/precision48.md) · [전이 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md)
+[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md) · [구간 폭과 온도 변화 검증](docs/ko/precision48.md) · [전이 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md) · [편향 가중치](docs/ko/guard48.md)
 
 ## 목표와 관측 단위
 
