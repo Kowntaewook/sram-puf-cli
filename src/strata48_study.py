@@ -50,15 +50,17 @@ class Strata:
         return 0.0, prior, rule.correction(x.T, radius)
 
 
-def values(anchor, before, after, half, training, methods=ALL):
+def values(anchor, before, after, half, training, methods=ALL, scales=None):
     for m, e in zip(methods, (anchor, before, after), strict=True):
         fields = [e, e * e]
         if not training:
-            valid = np.isfinite(e) & np.isfinite(half) & (half > 0)
+            # Scale only the reported interval. The original radius still governs model selection.
+            h = half if scales is None or m not in scales else half * scales[m]
+            valid = np.isfinite(e) & np.isfinite(h) & (h > 0)
             # Each reference records paired second moments against the new estimate.
             delta = e - after
             fields.extend(
-                [2 * half, valid & (abs(e) <= half), ~valid, delta * delta, (delta * (e + after)) ** 2]
+                [2 * h, valid & (abs(e) <= h), ~valid, delta * delta, (delta * (e + after)) ** 2]
             )
         yield m, fields
 
@@ -94,7 +96,10 @@ def records(panel, window, f, boards, v, med, x, stops, conditional, study=Strat
             before = np.where(enabled, fallback, shift + prior) if first else shift + prior
             after = np.where(enabled, fallback, shift + change) if first else shift + change
             err = med - f.mean()
-            for m, fields in values(err + anchor, err + before, err + after, half, training, study.methods):
+            for m, fields in values(
+                err + anchor, err + before, err + after, half, training, study.methods,
+                getattr(study, 'width_scales', None),
+            ):
                 for targets, k, mask in shared:
                     if training and ((window in EXTRA) != (k == 'all') or k == 'early'):
                         continue
