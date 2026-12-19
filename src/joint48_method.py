@@ -6,6 +6,7 @@ from strata48_method import PREFIX, clip, guard, summarize
 PANELS, models = prev.PANELS, prev.models
 OUT = prev.OUT.parent / 'joint48'
 METHODS = ('response', 'joint')
+SCALE = 0.4
 TERMS = (
     (0, 0.0, 1.0, 0.08),
     (4, 0.13123133693529312, 0.22321390892472323, 3.6),
@@ -158,15 +159,18 @@ def increment(x, half, change):
     return clip(raw, -0.15 * half, 0.15 * half)
 
 
-def calculate(data, total, target, stop, source, omit='none'):
+def calculate(data, total, target, stop, source, omit='none', *, scaled=False):
     result = prev.calculate(data, total, target, stop, source, omit)
     _, x = guard.features(data['prefix'], stop, target)
     half = prev.prev.prev.prev.prior.baseline.rank.radius(x, PREFIX[target])
     delta = 0.0 if result['fallback'] else increment(x, half, result['increment_pp'])
+    if scaled:
+        delta *= SCALE
     center = result['verification_pct'] + delta
     result.update(
         summarize(center, center - half, center + half),
         method='joint',
+        increment_weight=SCALE if scaled else 1.0,
         adjustment_pp=result['adjustment_pp'] + delta,
         increment_pp=delta,
     )

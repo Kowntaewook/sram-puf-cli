@@ -19,11 +19,24 @@ class Joint:
         return shift, base, base + rule.increment(x.T, radius, base - shift)
 
 
-def write(name, rows):
-    prev.write(name, rows, folder=rule.OUT)
+class Scaled(Joint):
+    seeds: ClassVar[dict[str, int]] = {'fresh': 20304611, 'confirm': 20304621}
+    tail: ClassVar[dict[str, int]] = {'fresh': 20304631, 'confirm': 20304641}
+    folder = rule.OUT / 'scaled'
+
+    @staticmethod
+    def adjustments(x, radius):
+        _, shift, base = Response.adjustments(x, radius)
+        return shift, base, base + rule.SCALE * rule.increment(x.T, radius, base - shift)
+
+
+def write(name, rows, scaled=False):
+    prev.write(name, rows, folder=Scaled.folder if scaled else Joint.folder)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=2)
-    run(parser.parse_args().workers, Joint)
+    parser.add_argument('--scaled', action='store_true')
+    args = parser.parse_args()
+    run(args.workers, Scaled if args.scaled else Joint)
