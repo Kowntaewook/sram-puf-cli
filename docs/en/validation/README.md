@@ -73,3 +73,7 @@ These reading copies accompany the [original validation files](../../../validati
 - [Conditional coverage and variance control on XMC](VARIANCE48_PLAN.md)
 - [Coverage with no manufacturer inputs](VARIANCE48_EXTERNAL.md)
 - [Sensitivity to the share of low scores](VARIANCE48_MIXTURE.md)
+- [XMC checks after eight joint regressions](SHIFT48_PLAN.md)
+- [Composition sensitivity without fixed historical frequencies](SHIFT48_MIXTURE.md)
+- [Follow-up on removal of upper scores](SHIFT48_FOLLOWUP.md)
+- [Ablation of the observed range constraint](SHIFT48_ABLATION.md)

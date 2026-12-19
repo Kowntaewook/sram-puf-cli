@@ -73,3 +73,7 @@
 - [XMC 종료별 포함률과 분산 제어](VARIANCE48_PLAN.md)
 - [제조사 정보 없는 외부 구간 검증](VARIANCE48_EXTERNAL.md)
 - [낮은 점수의 칩 비중에 대한 민감도](VARIANCE48_MIXTURE.md)
+- [XMC 동시 악화 8개 재검증](SHIFT48_PLAN.md)
+- [고정된 과거 비율 없이 칩 구성 변화 검증](SHIFT48_MIXTURE.md)
+- [상단 점수 칩 제거 후 후속 검증](SHIFT48_FOLLOWUP.md)
+- [관측 범위 제한 제거 실험](SHIFT48_ABLATION.md)

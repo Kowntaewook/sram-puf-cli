@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Results](results/variance48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Chip composition](docs/en/shift48.md) · [Results](results/shift48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,10 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/shift48.py --group loss8
+python3 src/shift48.py --view stops --method shift
+python3 src/shift48.py --view aggregate --method tilt_free
+python3 src/shift48.py --view ablation_summary --change thin_low --group stops
 python3 src/variance48.py --group loss11
 python3 src/variance48.py --view stops
 python3 src/variance48.py --view mixture_summary --change original --group stops
@@ -66,6 +70,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Chip composition checks](docs/en/shift48.md) found lower variance and RMSE in all eight previous XMC regressions and lower absolute bias in seven. Across the 176 complete cells mean absolute bias fell 2.01% and RMSE fell 0.80%. Two new cells regressed on both measures.
+
+On the external panel `tilt_free` uses no direct historical frequency inputs. Relative to `partial`, mean absolute bias and RMSE fell 26.80% and 15.97% over 192 stop cells. Seven of eight compositions improved on both averages. Bias rose after removing 20 chips scoring from 6% to below 9%. The cap of 48 chips, costs and interval widths were unchanged. Minimum observed coverage was 97.28% across 2,664 XMC cells and 99.17% externally. These exploratory checks reuse known chips.
+
+### Previous variance study
 
 [Variance and external validation](docs/en/variance48.md) found lower variance, absolute bias and RMSE in all 11 XMC2015 window 11 regressions and all 110 corresponding deletion cases. Across 176 complete cells mean absolute bias fell 5.89% and RMSE fell 1.97%. Both increased in eight cells.
 

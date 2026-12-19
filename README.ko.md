@@ -1,6 +1,6 @@
 # SRAM PUF 측정 설계와 비용 최적화 · CLI
 
-[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md) · [편향 가중치](docs/ko/guard48.md) · [연도 간 전이](docs/ko/fold48.md) · [조건별 오차 제어](docs/ko/paired48.md) · [학습 구간 누락 검증](docs/ko/resilient48.md) · [추정식 자동 선택](docs/ko/switch48.md) · [추정식 선택 정확도](docs/ko/rank48.md) · [잔차 보정과 독립 검증](docs/ko/residual48.md) · [종료 대수별 포함률](docs/ko/strata48.md) · [분산 억제와 제조사 정보 없는 추정](docs/ko/variance48.md) · [결과표](results/variance48/)
+[English](README.md) · [실험 보고서](docs/ko/README.md) · [검증 계획](docs/ko/validation/README.md) · [수식과 재현 명세](METHODS.ko.md) · [XMC 연도 변화와 UNO 기록 위치 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md) · [편향 가중치](docs/ko/guard48.md) · [연도 간 전이](docs/ko/fold48.md) · [조건별 오차 제어](docs/ko/paired48.md) · [학습 구간 누락 검증](docs/ko/resilient48.md) · [추정식 자동 선택](docs/ko/switch48.md) · [추정식 선택 정확도](docs/ko/rank48.md) · [잔차 보정과 독립 검증](docs/ko/residual48.md) · [종료 대수별 포함률](docs/ko/strata48.md) · [분산 억제와 제조사 정보 없는 추정](docs/ko/variance48.md) · [칩 구성 변화 검증](docs/ko/shift48.md) · [결과표](results/shift48/)
 
 전원을 다시 켰을 때 같은 칩의 SRAM에서 얼마나 많은 비트가 바뀔까요? 이 CLI는 공개된 STM32와 XMC4500 기록을 이용해 **평균 비트 불일치율을 얼마나 적은 측정으로 정확하게 추정할 수 있는지** 비교합니다. TalTech 자료에서는 기존 보정 모델이 새 칩에서도 효과가 있는지 검증했습니다. 연구 분야는 임베디드 하드웨어 보안의 SRAM PUF 신뢰성 평가입니다.
 
@@ -9,6 +9,12 @@
 저장소를 복제한 후에는 별도 측정 장비나 계정, 인터넷 연결 없이 Python 표준 라이브러리만으로 실행할 수 있습니다. Python 3.11 이상을 권장합니다.
 
 ## 최신 결과
+
+[칩 구성이 바뀔 때의 검증](docs/ko/shift48.md)에서 직전 XMC 열세 8개 모두 분산과 RMSE가 줄고 7개는 절대 편향도 줄었습니다. 완전 학습 176개의 평균 절대 편향은 2.01%, RMSE는 0.80% 줄었고 새로 두 오차가 함께 늘어난 조건은 2개였습니다.
+
+외부 패널에서 과거 비율을 직접 입력하지 않는 `tilt_free`는 `partial` 대비 192개 종료 조건의 평균 절대 편향과 RMSE를 각각 26.80%, 15.97% 줄였습니다. 8개 구성 중 7개에서 두 평균이 모두 줄었습니다. 6% 이상 9% 미만 칩 20개를 뺐을 때는 절대 편향이 늘었습니다. 최대 48대, 비용, 구간 폭을 유지했고 최저 관측 포함률은 XMC 2,664개 조건에서 97.28%, 외부에서 99.17%였습니다. 같은 칩을 재사용한 탐색적 결과입니다.
+
+### 직전 분산 억제 검증
 
 [분산 억제와 외부 검증](docs/ko/variance48.md)에서 XMC2015 구간 11의 열세 11개와 누락 조합 110개 모두 분산·절대 편향·RMSE가 감소했습니다. 완전 학습 176개에서 평균 절대 편향은 5.89%, RMSE는 1.97% 줄었습니다. 8개에서는 두 오차가 증가했습니다.
 
@@ -111,6 +117,10 @@
 Arduino UNO 10대의 온도 실험에서는 가장 낮은 두 온도를 확보하고 서로 다른 쌍을 뽑아 포함률을 90.79%에서 95.31%로 높이고 폭을 5.36%p에서 2.07%p로 줄였습니다. 특이 기록을 저온 밖으로 옮기면 69.23%로 떨어졌고, XMC의 종료 대수별 선택 방식도 2015년 자료에서는 조기 종료 4개 중 1개만 통과했습니다. 새 기종에 그대로 적용할 수 있다는 근거는 아직 부족합니다.
 
 ```sh
+python3 src/shift48.py --group loss8
+python3 src/shift48.py --view stops --method shift
+python3 src/shift48.py --view aggregate --method tilt_free
+python3 src/shift48.py --view ablation_summary --change thin_low --group stops
 python3 src/variance48.py --group loss11
 python3 src/variance48.py --view stops
 python3 src/variance48.py --view mixture_summary --change original --group stops

@@ -1,0 +1,5 @@
+sample,method,seed,trials,hits,unrestricted_hits,misses_due_to_max,lost_after_removal
+fresh,mix,2030243110,3000,2862,3000,138,0
+fresh,tilt,2030243110,3000,2862,3000,138,0
+confirm,mix,2030244110,3000,2843,3000,157,0
+confirm,tilt,2030244110,3000,2843,3000,157,0
