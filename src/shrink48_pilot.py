@@ -79,7 +79,8 @@ def refit(j, data, old_fit=None):
             truth = a[:, 2] - a[:, 0]
             err = evaluate([a], old)[0]
             for method, value in (
-                ("taper", a[:, 0]),
+                # As in select48, never retains the margin interval around the taper point.
+                ("never", a[:, 0]),
                 ("margin", a[:, 1]),
                 ("select_refit", err),
                 ("anchor", base),
