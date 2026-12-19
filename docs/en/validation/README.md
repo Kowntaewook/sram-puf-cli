@@ -85,3 +85,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [Confirm a reduced XMC increment on new assignments](JOINT48_SCALED.md)
 - [XMC width and three external loss groups](TAPER48_PLAN.md)
 - [External error correction and interval calibration](TAPER48_EXTERNAL.md)
+- [Stops and 55 historical losses](MARGIN48_PLAN.md)
+- [External estimates and asymmetric interval calibration](MARGIN48_EXTERNAL.md)

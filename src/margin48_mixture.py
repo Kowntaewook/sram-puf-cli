@@ -23,6 +23,7 @@ def replay(job):
     truth = f.mean()
     bank = defaultdict(lambda: np.zeros(10))
     errors = defaultdict(list)
+    all_errors = defaultdict(list)
     proposals = []
     groups = labels()
 
@@ -61,6 +62,7 @@ def replay(job):
                 )
             if ((t, k) in RARE) != (required is not None):
                 continue
+            all_errors[t, k].append(np.column_stack([points[m][0] - truth for m in ("taper", "margin")]))
             for group, ref in (("loss47", "joint"), ("loss8", "partial")):
                 if (name, panel, t, k) in groups[group]:
                     errors[group, t, k, ref].append(
@@ -76,16 +78,16 @@ def replay(job):
         for s, seed, ids, cols, proposed in draw(name, i, x, j):
             score(s, t, ids, cols, k)
             proposals.append(
-                dict(
-                    change=name,
-                    panel=panel,
-                    sample=s,
-                    target=t,
-                    stop=k,
-                    seed=seed,
-                    proposals=proposed,
-                    accepted=len(ids),
-                )
+                {
+                    "change": name,
+                    "panel": panel,
+                    "sample": s,
+                    "target": t,
+                    "stop": k,
+                    "seed": seed,
+                    "proposals": proposed,
+                    "accepted": len(ids),
+                }
             )
     pairs = []
     for (g, t, k, ref), arrays in errors.items():
@@ -129,36 +131,48 @@ def replay(job):
                         else sum(max(n, j) * v for j, v in zip((24, 36, 48), counts)) / size
                     )
                     table.append(
-                        dict(
-                            change=name,
-                            total=len(f),
-                            panel=panel,
-                            sample=sample,
-                            target=t,
-                            stop=k,
-                            method=m,
-                            kind=kind,
-                            trials=int(trials),
-                            hits=int(hits),
-                            invalid=int(invalid),
-                            coverage_pct=100 * hits / trials,
-                            simultaneous_low_pct=lower(hits, trials, 8 if k == "all" else 24),
-                            bias_pp=bias / trials,
-                            rmse_pp=np.sqrt(squares / trials),
-                            width_pp=total_width / trials,
-                            sd_pp=sd / trials,
-                            above=int(above),
-                            below=int(below),
-                            centered_hits=int(symmetric),
-                            stopped24=counts[0],
-                            stopped36=counts[1],
-                            stopped48=counts[2],
-                            peak=max(n, k) if k != "all" else 48,
-                            boards=boards,
-                            records=9 * n + 3 * (boards - n),
-                        )
+                        {
+                            "change": name,
+                            "total": len(f),
+                            "panel": panel,
+                            "sample": sample,
+                            "target": t,
+                            "stop": k,
+                            "method": m,
+                            "kind": kind,
+                            "trials": int(trials),
+                            "hits": int(hits),
+                            "invalid": int(invalid),
+                            "coverage_pct": 100 * hits / trials,
+                            "simultaneous_low_pct": lower(hits, trials, 8 if k == "all" else 24),
+                            "bias_pp": bias / trials,
+                            "rmse_pp": np.sqrt(squares / trials),
+                            "width_pp": total_width / trials,
+                            "sd_pp": sd / trials,
+                            "above": int(above),
+                            "below": int(below),
+                            "centered_hits": int(symmetric),
+                            "stopped24": counts[0],
+                            "stopped36": counts[1],
+                            "stopped48": counts[2],
+                            "peak": max(n, k) if k != "all" else 48,
+                            "boards": boards,
+                            "records": 9 * n + 3 * (boards - n),
+                        }
                     )
-    return table, proposals, pairs
+    broad = [
+        dict(
+            change=name,
+            panel=panel,
+            target=t,
+            stop=k,
+            reference="taper",
+            method="margin",
+            **paired(np.vstack(data), len(CHANGES) * 24),
+        )
+        for (t, k), data in all_errors.items()
+    ]
+    return table, proposals, pairs, broad
 
 
 def run(first, later, workers, draw=rare_draws):
@@ -167,9 +181,9 @@ def run(first, later, workers, draw=rare_draws):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         tables = list(pool.map(replay, jobs))
     for key, parts, n in zip(
-        ("external", "external_proposals", "pairs"),
+        ("external", "external_proposals", "pairs", "all_pairs"),
         zip(*tables, strict=True),
-        (len(jobs) * 3 * 16 * len(METHODS), len(jobs) * 10, 110),
+        (len(jobs) * 3 * 16 * len(METHODS), len(jobs) * 10, 110, len(jobs) * 12),
         strict=True,
     ):
         rows = [row for block in parts for row in block]

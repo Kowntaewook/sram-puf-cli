@@ -80,8 +80,16 @@ The original checks verified SHA-256 for six archive parts, hexadecimal board id
 
 ## Width after early stopping
 
-The [latest paired replay](docs/en/taper48.md) holds the assigned chips and the 24, 36 and 48 chip stopping tests fixed. The reserved prefix has 24, 24, 30 or 36 chips at targets of 0.5, 0.4, 0.3 or 0.2 percentage points respectively. With prefix length $n$ and stop $k$, the union has $\max(n,k)$ chips and costs $9n+3\max(0,k-n)$ reads in the external study. XMC uses the previous invoice model.
+The [taper comparison](docs/en/taper48.md) holds the assigned chips and the 24, 36 and 48 chip stopping tests fixed. The reserved prefix has 24, 24, 30 or 36 chips at targets of 0.5, 0.4, 0.3 or 0.2 percentage points respectively. With prefix length $n$ and stop $k$, the union has $\max(n,k)$ chips and costs $9n+3\max(0,k-n)$ reads in the external study. XMC uses the previous invoice model.
 
 For XMC the center is the previous 40% correction. The reported half-width is multiplied by 0.94 after computing the point. For AuthentiMem the center is joint plus 80% of a 70/30 blend of two regularized adjustments. Both use the same 90 observable terms per target and stop. The first penalizes variance growth at two stops. The [frozen table](results/taper48/parameters.csv) includes a separate half-width per target and stop. Each is the maximum of 16 empirical 97.5th percentiles of absolute error from separate draws, rounded up to 0.01 percentage points. Both the fit and the calibration reuse the same eight chip compositions.
 
 The [paired check](src/taper48_pairs.py) uses the product of the mean sum and mean difference of signed errors to determine the sign of the difference in squared biases. The mean of the per-draw product estimates the MSE difference. An improvement in both requires both signs to be positive after accounting for Monte Carlo error. The comparison concerns this finite panel.
+
+## Separate interval midpoint after stopping
+
+[Margin comparison](docs/en/margin48.md) keeps the observation contract above. XMC scales both taper radii by 0.975. The [external estimator](src/margin48_external.py) adds a regularized linear adjustment in 40 observable terms to taper and clips the estimate to [0, 100]. The terms describe score bands, the difference between earlier estimators, within-sample spread and the gap between triple and prefix scores. The coefficients depend only on the target and the observed stop.
+
+The [fit](src/margin48_pilot.py) penalizes bias, MSE, variance growth relative to joint at four stops and losses on earlier comparison sets. These penalties are soft. The two sensitive 48-chip cells blend the first and alternate fits in proportions 35% and 65%. All cells take 80% of the step before four fixed pilot intercept offsets. The [table](results/margin48/parameters.csv) already includes these factors.
+
+With signed error $e$ and offset $s$ on the grid from −0.060 to 0.060 by 0.005 percentage points, minimize the largest development-frame empirical 97.5th percentile of $|e+s|$ plus $0.05|s|$. Round that largest percentile up to a multiple of 0.005 to obtain radius $h$. The interval is $[p+s-h,p+s+h]$. Bias and RMSE always use $p$. Report the one-sided Wilson lower limit with tail area $0.05/3120$ per pooled exact cell. This is a Monte Carlo check conditional on the recorded panels.

@@ -58,7 +58,7 @@ def fit(q, p, reg, mult, protect, loss, flag, alternate):
     cross = q[:, :d, -1]
     start = q[:, 0, -1]
     initial = q[:, -1, -1]
-    partial, tilt, stable, joint, base = [
+    partial, tilt, _stable, joint, base = [
         np.column_stack((abs(q[:, 0, i]), np.sqrt(q[:, i, i]))) for i in range(-5, 0)
     ]
     cell = np.arange(len(q)) % 12
