@@ -1,0 +1,7 @@
+# Frozen shared adjustments
+
+Use pool48_external.adjustment on top of the shrink anchor. Four groups share coefficients. At 48 or at 0.5 pp and 36 the net middle slope changes from -0.35 to -0.21, with less reliance on a single fraction. For 0.2 pp at 36 the shift is downward near typical observed mixtures. Other groups distinguish rare 24 stops at tight targets from the remaining cells. The live rule uses observed prefix scores and reached continuation only.
+
+Using the original eight compositions, we explored richer regression terms, pooled coefficients and penalties with pilot error and exclusion diagnostics. All fixed terms are development choices. For the three disagreement slopes solve (5G + 0.5 diag(G) + 150H) w = -c per target and stop. G is the mean second moment of the disagreements, H the mean outer product of their within-frame means and c the mean cross moment with the adjusted error. Give each pilot batch, window and composition equal weight. Recompute all three moments under exclusion. Keep this rule unchanged for both new evaluation streams.
+
+Compare pool with shrink as primary and report select, taper and the fixed adjustment alone as controls. Use the 600 exact cells as the primary external mean and the 168 double exclusions as the sensitivity analysis. Paired diagnostics adjust for 2,400 full comparisons and separately for 720 refit comparisons. Keep all outcomes, including deteriorations and any misses. Refits test only the fitted last stage. Fixed coefficients, underlying estimators and the panels have prior exposure.
