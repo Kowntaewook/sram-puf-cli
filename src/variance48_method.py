@@ -1,8 +1,9 @@
 """Variance-penalized incremental XMC correction over the frozen strata estimate."""
 
 import strata48_method as prev
-from strata48_method import PREFIX, clip, guard, summarize, models as models, PANELS as PANELS
+from strata48_method import PREFIX, clip, guard, summarize
 
+PANELS, models = prev.PANELS, prev.models
 OUT = prev.OUT.parent / 'variance48'
 METHODS = ('strata', 'variance')
 TERMS = (

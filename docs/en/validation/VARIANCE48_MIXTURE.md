@@ -1,0 +1,7 @@
+# Sensitivity to the share of low scores
+
+[Plans](README.md) · [Korean](../../ko/validation/VARIANCE48_MIXTURE.md) · [Original plan](../../../validation/VARIANCE48_MIXTURE.md)
+
+The first mixture stress exposed severe undercoverage after thinning scores below 1 pp. Keep that result. Freeze [partial](../../../src/variance48_external.py) and the [follow-up replay](../../../src/variance48_mixture.py) before drawing new assignments. Drop the separate control below 1 pp, retain the anonymous historical frequencies below 3 and at least 9, reduce the midpoint shift to one quarter and add 0.27 pp to the half width. These are exploratory choices informed by the earlier replays and pilot simulations.
+
+Use the same two windows in the original frame and in the two perturbed frames from [the first comparison](VARIANCE48_EXTERNAL.md). Recompute the target on each retained frame. Use 50,000 ordinary assignments per window and stream plus 3,000 conditional draws per rare cell and stream. Use base seeds 20301711 and 20301721 plus 0, 20 and 40 for original, thin_low and thin_high respectively. Preserve the paired comparators, natural costs and 48-chip limit. Evaluate the same 24 exact stops in each scenario and report observed coverage against 95%, with one-sided lower limits adjusted by scenario and method. Use the original panel for width and error comparisons. Report any loss of precision or bias under the changes. Both perturbed frames are internal stress tests.

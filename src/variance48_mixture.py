@@ -1,14 +1,15 @@
 """Check all 24 stop cells again under two changes of score composition."""
 
 import argparse
+from collections import defaultdict
 from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
-from collections import defaultdict
 
 import numpy as np
+
 import strata48_replay as replay
-from variance48_replay import extra, Anonymous, write
+from variance48_replay import Anonymous, extra, write
 
 
 def frames_after(frames, labels, change):
@@ -40,7 +41,7 @@ def run(path, workers):
             tables[key].extend(dict(change=name, total=sizes[r['panel']], **r) for r in rows)
 
         plan = SimpleNamespace(
-            seeds=dict(fresh=20301711 + 20 * j, confirm=20301721 + 20 * j),
+            seeds={'fresh': 20301711 + 20 * j, 'confirm': 20301721 + 20 * j},
             methods=(*Anonymous.methods, 'partial', 'partial_stop'),
             extra=partial(extra, followup=True),
             write=save,

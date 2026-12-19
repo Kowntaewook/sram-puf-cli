@@ -2,10 +2,11 @@
 
 import numpy as np
 from scipy.optimize import minimize
+
 import strata48_method as previous
 import strata48_report as report
-from strata48_fit import keys, gapmask, mask, pilot, models, PANELS, by_cell
 from residual48_fit import PREFIX, rank
+from strata48_fit import PANELS, by_cell, gapmask, keys, mask, models, pilot
 from variance48_method import TERMS
 
 
@@ -119,7 +120,7 @@ def train(ref, base, mean, cross, quad, pen=50.0, reg=0.002, strength=40.0, vpen
             cost = np.maximum(s[fix] + [1.45, 1.65], 0)
             loss += 2.0 * (cost**2).mean()
             z[fix] += 4.0 * cost / cost.size
-            # Guard each earlier four-cell group before averaging over source deletions.
+            # Guard each earlier cell in full training and in the average over ten omissions.
             for ix in (marks[4], marks[5]):
                 guard = np.maximum(s[ix] + [0.29, 0.2], 0.0)
                 loss += 8 * (guard**2).mean()
@@ -146,7 +147,7 @@ def train(ref, base, mean, cross, quad, pen=50.0, reg=0.002, strength=40.0, vpen
         )
         return loss + reg * (u @ u), grad + 2 * reg * u
 
-    res = minimize(objective, np.zeros(mean.shape[1]), jac=True, method='L-BFGS-B', options=dict(maxiter=400))
+    res = minimize(objective, np.zeros(mean.shape[1]), jac=True, method='L-BFGS-B', options={'maxiter': 400})
     return res.x.round(2)
 
 

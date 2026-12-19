@@ -1,13 +1,15 @@
 """Replay the paired XMC experiment with the original sampling and invoicing code."""
 
 import argparse
+from typing import ClassVar
+
 import variance48_method as rule
-from strata48_study import Strata, run, prev
+from strata48_study import Strata, prev, run
 
 
 class Variance:
-    seeds = dict(fresh=20301511, confirm=20301521)
-    tail = dict(fresh=20301531, confirm=20301541)
+    seeds: ClassVar[dict[str, int]] = {'fresh': 20301511, 'confirm': 20301521}
+    tail: ClassVar[dict[str, int]] = {'fresh': 20301531, 'confirm': 20301541}
     methods = ('refined', *rule.METHODS)
     folder = rule.OUT
 

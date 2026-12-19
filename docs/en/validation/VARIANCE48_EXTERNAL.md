@@ -1,0 +1,9 @@
+# Coverage with no manufacturer inputs
+
+[Plans](README.md) · [Korean](../../ko/validation/VARIANCE48_EXTERNAL.md) · [Original plan](../../../validation/VARIANCE48_EXTERNAL.md)
+
+Freeze the [two estimators](../../../src/variance48_external.py) and [paired replay](../../../src/variance48_replay.py) before new assignments. Both windows and development draws informed the formulas. The main cohort analysis uses bands with three historical anonymous frequencies (80/345 below 1 pp, 91/345 from 1 to below 3 pp and 9/345 at or above 9 pp). These match in both windows. Shape uses the current sample with fitted constants and no historical counts. Neither receives maker labels, group sizes, frame IDs or the frame mean. Only the adaptive comparator requires inventory. Compare both point predictions and interval midpoints against blocks and adaptive, with the previous external mean as an additional control.
+
+Follow [the same panel design](STRATA48_EXTERNAL.md), now with 20301611 and 20301621. Report all eight ordinary aggregates and all 24 exact stops separately. Obtain 100,000 ordinary assignments per window and stream and 6,000 accepted draws per rare cell per stream. Count invalid intervals as misses. Require at most 48 chips and at least 95% empirical coverage per pooled stop cell. Report adjusted lower bounds per method, mean absolute cell bias, RMSE and width by both weighting schemes. Price no new hardware. Treat bands as a calibrated cohort estimate and assess its dependence on the frozen frequencies.
+
+Separately delete a random half rounded down of scores below 1 or at least 9 in each window. Recompute the finite-frame truth. Compare blocks, shape and bands with 20,000 ordinary assignments per perturbed frame and target. Report misses without retuning. These checks assess mixture sensitivity only. They cannot establish coverage in new hardware.

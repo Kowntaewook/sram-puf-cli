@@ -1,10 +1,12 @@
 """Replay label-free estimators on the original assignments and perturbed frames."""
 
 import argparse
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
+from typing import ClassVar
 
 import numpy as np
+
 import strata48_replay as prior
 import variance48_external as rule
 from variance48_study import write
@@ -62,27 +64,27 @@ def stress(frames):
                         by_method[m] += v
                 for m, (count, hits, invalid, bias, sq, width, *_) in by_method.items():
                     rows.append(
-                        dict(
-                            panel=prior.LABELS[i],
-                            change=name,
-                            total=size,
-                            target=t,
-                            method=m,
-                            trials=int(count),
-                            hits=int(hits),
-                            invalid=int(invalid),
-                            coverage_pct=100 * hits / count,
-                            bias_pp=bias / count,
-                            rmse_pp=np.sqrt(sq / count),
-                            width_pp=width / count,
-                            boards=used / count,
-                        )
+                        {
+                            "panel": prior.LABELS[i],
+                            "change": name,
+                            "total": size,
+                            "target": t,
+                            "method": m,
+                            "trials": int(count),
+                            "hits": int(hits),
+                            "invalid": int(invalid),
+                            "coverage_pct": 100 * hits / count,
+                            "bias_pp": bias / count,
+                            "rmse_pp": np.sqrt(sq / count),
+                            "width_pp": width / count,
+                            "boards": used / count,
+                        }
                     )
     write('stress', rows)
 
 
 class Anonymous:
-    seeds = dict(fresh=20301611, confirm=20301621)
+    seeds: ClassVar[dict[str, int]] = {"fresh": 20301611, "confirm": 20301621}
     methods = tuple(m + s for m in ('shape', 'bands') for s in ('', '_stop'))
     extra = staticmethod(extra)
     stress = staticmethod(stress)

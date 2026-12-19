@@ -70,3 +70,6 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC residual correction and independent SRAM validation plan](RESIDUAL48_PLAN.md)
 - [Coverage by stopping count and maximum RMSE gaps plan](STRATA48_PLAN.md)
 - [AuthentiMem coverage by stopping count](STRATA48_EXTERNAL.md)
+- [Conditional coverage and variance control on XMC](VARIANCE48_PLAN.md)
+- [Coverage with no manufacturer inputs](VARIANCE48_EXTERNAL.md)
+- [Sensitivity to the share of low scores](VARIANCE48_MIXTURE.md)

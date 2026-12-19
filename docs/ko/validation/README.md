@@ -70,3 +70,6 @@
 - [XMC 잔차 보정과 독립 SRAM 검증 계획](RESIDUAL48_PLAN.md)
 - [종료 대수별 포함률과 최대 RMSE 격차 계획](STRATA48_PLAN.md)
 - [외부 종료 대수별 검증 계획](STRATA48_EXTERNAL.md)
+- [XMC 종료별 포함률과 분산 제어](VARIANCE48_PLAN.md)
+- [제조사 정보 없는 외부 구간 검증](VARIANCE48_EXTERNAL.md)
+- [낮은 점수의 칩 비중에 대한 민감도](VARIANCE48_MIXTURE.md)

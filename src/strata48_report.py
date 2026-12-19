@@ -68,7 +68,7 @@ def gap_history():
             )
 
 
-def diagnosis(rows, family):
+def diagnosis(rows, family, methods=METHODS):
     size = SIZES[family]
     bank = by_cell(rows, 'pooled')
     if len(bank) != size:
@@ -76,7 +76,7 @@ def diagnosis(rows, family):
     z = NormalDist().inv_cdf(1 - 0.05 / (2 * size))
     zb = NormalDist().inv_cdf(1 - 0.05 / (4 * size))
     for (o, p, t, k), block in bank.items():
-        a, b = (block[m] for m in METHODS)
+        a, b = (block[m] for m in methods)
         n = b['trials']
         lo, hi = bias_bounds(a, dict(b, diff_second=a['diff_second']), zb)
         dm = a['rmse_pp'] ** 2 - b['rmse_pp'] ** 2
@@ -148,10 +148,10 @@ def summary(rows, family):
                 )
 
 
-def sensitivity(data):
+def sensitivity(data, training=None, methods=ALL):
     """Use only keys included in the source refit. Always score the opposite 64 core keys."""
     core = groups()['core128']
-    train = by_cell(read('training'), 'pooled')
+    train = by_cell(read('training') if training is None else training, 'pooled')
     test = by_cell(data, 'pooled')
     for source in PANELS:
         for o, params in models()[source].items():
@@ -159,7 +159,7 @@ def sensitivity(data):
             dst = {k for k in core if k[0][:7] != source}
             if {k[1:] for k in train if k[0] == o and k[1][:7] == source} != src or len(dst) != 64:
                 raise ValueError('Incorrect training split.')
-            for m in ALL:
+            for m in methods:
 
                 def errors(bank, keys, o=o, m=m, source=source):
                     rows = [bank[(o, *k)][m] for k in sorted(keys, key=str)]
@@ -184,9 +184,9 @@ def sensitivity(data):
                 )
 
 
-def budgets():
+def budgets(cost=None):
     groups = defaultdict(list)
-    for r in read('cost'):
+    for r in read('cost') if cost is None else cost:
         groups[r['panel'][:7], r['method']].append(r)
     for (p, m), block in groups.items():
         n = sum(r['trials'] for r in block)
@@ -203,9 +203,9 @@ def budgets():
         )
 
 
-def gaps(data):
+def gaps(data, methods=ALL):
     for p in PANELS:
-        for m in ALL:
+        for m in methods:
             part = [r for r in data if r['training'] == p and r['omitted'] != 'none' and r['method'] == m]
             if len(part) != 10:
                 raise ValueError('Incomplete source fits.')
@@ -221,12 +221,14 @@ def gaps(data):
             )
 
 
-def external_summary(data):
-    (group_method,) = {r['method'] for r in data if r['method'] in ('inventory', 'compact', 'adaptive')}
+def external_summary(data, methods=None):
+    if methods is None:
+        (group_method,) = {r['method'] for r in data if r['method'] in ('inventory', 'compact', 'adaptive')}
+        methods = ('external_mean', 'blocks', group_method, 'blocks_stop', group_method + '_stop')
     for s in ('fresh', 'confirm', 'pooled'):
         for panel in ['both', *sorted({r['panel'] for r in data})]:
             for group in ('ordinary', 'stops', 24, 36, 48):
-                for m in ('external_mean', 'blocks', group_method, 'blocks_stop', group_method + '_stop'):
+                for m in methods:
                     rows = [
                         r
                         for r in data
