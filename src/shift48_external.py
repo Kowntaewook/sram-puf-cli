@@ -7,7 +7,7 @@ import center48
 import variance48_external as baseline
 from strata48_method import PREFIX, summarize
 
-CHOICES = ('partial', 'mix', 'tilt')
+CHOICES = ('partial', 'mix', 'tilt', 'mix_free', 'tilt_free')
 CHANGES = ('original', 'thin_low', 'thin_high', 'random20', 'low20', 'middle20', 'upper20')
 FOLLOW = (*CHANGES, 'mixed20')
 TILT = (
@@ -114,7 +114,7 @@ def calculate(data, total, target, stop, method):
     if method == 'partial':
         return baseline.calculate(data, total, target, stop, method)
     if method not in CHOICES:
-        raise ValueError('Choose partial, mix or tilt before sampling.')
+        raise ValueError('Select the external method before sampling.')
     out = center48.calculate(data, total, target, stop)
     y = [fmean(r['pairs_pct']) for r in data['prefix']]
     obs = y + data['continuation_pct']
@@ -125,10 +125,11 @@ def calculate(data, total, target, stop, method):
         fmean(obs), low, fmean(v >= 9 for v in y), fmean(v < 3 for v in obs), after, target, stop
     )
     coefficients = COEFFICIENTS
-    if method == 'tilt':
+    if method in ('tilt', 'tilt_free'):
         terms = extended(terms, fmean(6 <= v < 9 for v in obs), target, stop)
         coefficients = TILT
-    point = min(max(obs), max(min(obs), estimate(terms, coefficients)))
+    raw = estimate(terms, coefficients)
+    point = min(100.0, max(0.0, raw)) if method.endswith('_free') else min(max(obs), max(min(obs), raw))
     h = radius(total, target, stop)
     out.update(
         summarize(point, point - h, point + h),

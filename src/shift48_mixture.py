@@ -65,7 +65,16 @@ def followup(y, z, total, t, k):
     yield 'tilt', point, point, np.full(len(y), rule.radius(total, t, k))
 
 
-def run(path, workers, follow=False):
+def ablation(y, z, total, t, k):
+    yield from followup(y, z, total, t, k)
+    obs, base = observed(y, z, t, k)
+    extended = rule.extended(base, ((obs >= 6) & (obs < 9)).mean(1), t, k)
+    for m, terms, coef in (('mix_free', base, rule.COEFFICIENTS), ('tilt_free', extended, rule.TILT)):
+        point = np.clip(rule.estimate(terms, coef), 0.0, 100.0)
+        yield m, point, point, np.full(len(y), rule.radius(total, t, k))
+
+
+def run(path, workers, follow=False, free=False):
     replay.prev.verify()
     audit, first, later = replay.prev.authentimem(path)
     makers = [r['maker'] for r in audit]
@@ -74,7 +83,9 @@ def run(path, workers, follow=False):
     labels = np.repeat(np.unique(makers, return_inverse=True)[1], [r['devices'] for r in audit])
     frames = [replay.prev.prepare(a)[:2] for a in (first, later)]
     tables = defaultdict(list)
-    base_seed = 20302311 if follow else 20301911
+    base_seed = 20302611 if free else 20302311 if follow else 20301911
+    follow = follow or free
+    output = 'ablation' if free else 'followup' if follow else 'mixture'
     for j, name in enumerate(rule.FOLLOW if follow else rule.CHANGES):
         data, inventory = zip(*matched(frames, labels, name), strict=True)
 
@@ -84,20 +95,24 @@ def run(path, workers, follow=False):
 
         plan = SimpleNamespace(
             seeds={'fresh': base_seed + 20 * j, 'confirm': base_seed + 10 + 20 * j},
-            methods=('partial', 'partial_stop', 'mix') + (('tilt',) if follow else ()),
-            extra=followup if follow else extra,
+            methods=('partial', 'partial_stop', 'mix')
+            + (('tilt',) if follow else ())
+            + (('mix_free', 'tilt_free') if free else ()),
+            extra=ablation if free else followup if follow else extra,
             write=save,
         )
         replay.replay(data, inventory, workers, 'adaptive', plan, batches=5, count=3000)
         print('Scored', name, flush=True)
     for key, rows in tables.items():
-        write(key.replace('external', 'followup' if follow else 'mixture'), rows)
+        write(key.replace('external', output), rows)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=2)
-    parser.add_argument('--follow', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--follow', action='store_true')
+    mode.add_argument('--ablation', action='store_true')
     args = parser.parse_args()
-    run(args.data, args.workers, args.follow)
+    run(args.data, args.workers, args.follow, args.ablation)
