@@ -1,0 +1,11 @@
+# External checks against stable, tilt_free and partial
+
+[Plans](README.md) · [Korean](../../ko/validation/JOINT48_EXTERNAL.md) · [Original plan](../../../validation/JOINT48_EXTERNAL.md)
+
+From efddc2a freeze the 25 exact cells where stable lost both metrics to tilt_free, the 15 among loss19 where stable lost both to partial, and all 17 losses to partial. Track the 75 prior stable gains, loss19, prior111, thin_low and upper20. Diagnose signed bias and changes in squared bias and variance, including both assessment streams. Separate the two reference methods from the primary comparison against stable.
+
+Freeze [joint](../../../src/joint48_external.py), [fitting](../../../src/joint48_pilot.py) and [evaluation](../../../src/joint48_mixture.py) before scoring. Reuse the [previous pilot](RESPONSE48_STABLE.md) on the eight known compositions only. Fit an additional term to the stable estimate using observed shares, dispersion and stopping-plan interactions. Penalize variance growth at target 0.5 and joint losses against the three references on shared pilot draws. Features and penalties were explored on the historical pilots. No panel size, identifiers, manufacturer, reference scores or historical frequencies are supplied to the live point estimator.
+
+Include a simple comparison that uses tilt_free at 0.5, response at target 0.2 with 36 chips and stable elsewhere. Use ordinary frequencies for overall errors and costs. Keep the [external sampling plan](RESPONSE48_EXTERNAL.md), with seeds 20304111 and 20304121 plus 20 times the zero-based composition index. Each stream and window uses 50,000 ordinary draws and 3,000 conditional samples per rare stop.
+
+Report the known 192 cells, previous held 72 and previous new 48 separately. All have prior outcomes. Add two unseen 325-chip compositions removing 5, 10, 5 or 8, 4, 8 chips below 1%, in [1%,3%) and in [6%,9%), respectively. Select in the first window and drop identical IDs in both using seeds 20304511 and 20304512. Require at least 95% observed coverage per pooled exact stop cell (360 total), unchanged paired costs and widths and at most 48 chips. Count invalid intervals as failures. Report adjusted one-sided Wilson limits per 24-cell composition. All compositions reuse existing chips.

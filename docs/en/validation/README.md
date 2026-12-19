@@ -80,3 +80,6 @@ These reading copies accompany the [original validation files](../../../validati
 - [XMC response to excessive correction at the final stop](RESPONSE48_PLAN.md)
 - [Paired external estimates after 19 joint regressions](RESPONSE48_EXTERNAL.md)
 - [Protect earlier composition gains](RESPONSE48_STABLE.md)
+- [Reducing XMC variance after three joint regressions](JOINT48_PLAN.md)
+- [External checks against stable, tilt_free and partial](JOINT48_EXTERNAL.md)
+- [Confirm a reduced XMC increment on new assignments](JOINT48_SCALED.md)

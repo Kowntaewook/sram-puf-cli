@@ -80,3 +80,6 @@
 - [XMC의 마지막 보정 크기를 반영하는 검증](RESPONSE48_PLAN.md)
 - [외부 동시 악화 19개에 대한 비교](RESPONSE48_EXTERNAL.md)
 - [기존 칩 구성에서 얻은 개선을 유지하기 위한 검증](RESPONSE48_STABLE.md)
+- [XMC에서 두 오차가 함께 커진 세 조건의 분산 억제](JOINT48_PLAN.md)
+- [외부에서 stable, tilt_free, partial과 비교](JOINT48_EXTERNAL.md)
+- [XMC 보정 강도를 줄인 뒤 새 배정에서 확인](JOINT48_SCALED.md)
