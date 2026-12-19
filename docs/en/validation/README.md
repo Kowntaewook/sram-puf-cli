@@ -94,3 +94,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [Estimating dependence on middle20](POOL48_PLAN.md)
 - [Shared score adjustments and fitted slopes](POOL48_POLICY.md)
 - [Follow-up for late stops](POOL48_GUARD.md)
+- [Natural stopping and the 146 historical losses](NATURAL48_PLAN.md)
+- [Frozen early and late corrections](NATURAL48_POLICY.md)

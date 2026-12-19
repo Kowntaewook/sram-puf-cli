@@ -94,3 +94,5 @@
 - [중간 점수 칩 구성 의존도 검증 계획](POOL48_PLAN.md)
 - [점수대별 공통 보정식과 학습 계수](POOL48_POLICY.md)
 - [48대 종료 오차를 줄이기 위한 후속 계획](POOL48_GUARD.md)
+- [자연 종료와 기존 열세 146개 검증 계획](NATURAL48_PLAN.md)
+- [조기 종료 및 48대 종료 보정식 고정](NATURAL48_POLICY.md)
