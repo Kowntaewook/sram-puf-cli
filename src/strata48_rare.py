@@ -20,13 +20,22 @@ def designs():
     return lookup[budget.BITS[order[:, np.asarray(boot.BLOCK)]].sum(2)]
 
 
+@lru_cache(maxsize=1)
+def permutation_groups():
+    blocks = designs()
+    kinds, inv = np.unique(np.sort(blocks, axis=1), axis=0, return_inverse=True)
+    groups = np.argsort(inv.reshape(-1), kind='stable').reshape(len(kinds), -1)
+    if not np.all(inv.reshape(-1)[groups] == np.arange(len(kinds))[:, None]):
+        raise ValueError('Nonuniform design multiplicity.')
+    return kinds, groups
+
+
 def setup(triples, t, k):
     # Each of the twelve columns repeats k/12 times. Z is the one-slot partition sum.
     # Minimize the envelope across a fixed range of tilts via its log derivative.
     step = 0.25
     grid = np.arange(-8 * step, triples.max() + 9 * step, step)
     sq = (grid[:, None, None] - triples.T) ** 2
-    blocks = designs()
     limit = k * (k - 1) * t * t
     lo, hi = 0.0, 2.0
     for _ in range(24):
@@ -42,10 +51,7 @@ def setup(triples, t, k):
         else:
             hi = lam
     # Use the exact permutation weights for the actual proposals.
-    kinds, inv = np.unique(np.sort(blocks, axis=1), axis=0, return_inverse=True)
-    groups = np.argsort(inv.reshape(-1), kind='stable').reshape(len(kinds), -1)
-    if not np.all(inv.reshape(-1)[groups] == np.arange(len(kinds))[:, None]):
-        raise ValueError('Nonuniform design multiplicity.')
+    kinds, groups = permutation_groups()
     logw = (k // 12) * np.log(z)[:, kinds].sum(2)
     cdf = np.exp(logw - logw.max()).ravel().cumsum()
     cdf /= cdf[-1]
@@ -54,7 +60,7 @@ def setup(triples, t, k):
     return lam, step, grid, limit, cdf, groups, per
 
 
-def conditional(triples, t, k, seed, count, plan=None):
+def conditional(triples, t, k, seed, count, plan=None, *, inverse=None):
     """Distinct chips, uniform shared permutation, first eligible stop k."""
     if len(triples) < 48 or count <= 0 or k not in (24, 36) or t not in (0.2, 0.3, 0.4, 0.5):
         raise ValueError('Expected an early stop.')
@@ -73,13 +79,16 @@ def conditional(triples, t, k, seed, count, plan=None):
         ix = np.tile(blocks[jj], (1, k // 12))
         # Invert each slot's CDF by bisection, without a large array of all chip weights.
         u = rng.random(ix.shape)
-        left = np.zeros_like(ix)
-        right = np.full_like(ix, total - 1)
-        for _ in range((total - 1).bit_length()):
-            mid = (left + right) // 2
-            mask = u < per[a[:, None], ix, mid]
-            right = np.where(mask, mid, right)
-            left = np.where(mask, left, mid + 1)
+        if inverse is not None:
+            left = inverse(a, ix, per, u)
+        else:
+            left = np.zeros_like(ix)
+            right = np.full_like(ix, total - 1)
+            for _ in range((total - 1).bit_length()):
+                mid = (left + right) // 2
+                mask = u < per[a[:, None], ix, mid]
+                right = np.where(mask, mid, right)
+                left = np.where(mask, left, mid + 1)
         valid = (np.diff(np.sort(left, axis=1), axis=1) > 0).all(1)
         j = np.flatnonzero(valid)
         vals = triples[left[j], ix[j]]
