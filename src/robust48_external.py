@@ -56,9 +56,10 @@ def correction(t, k, x, weights):
 
 
 @cache
-def parameters():
+def parameters(followup=False):
+    folder = OUT / "followup" if followup else OUT
     table = {}
-    with (OUT / "parameters.csv").open(newline="") as src:
+    with (folder / "parameters.csv").open(newline="") as src:
         for r in csv.DictReader(src):
             key = r["scheme"], r["omitted"]
             w = tuple(float(r[f"w{i}"]) for i in range(2 * SIZE + len(RARE)))
@@ -68,7 +69,13 @@ def parameters():
     return table
 
 
-def calculate(data, total, target, stop):
+def damp(natural, zero, t, k, followup):
+    if followup and (t, k) in RARE and t >= 0.3:
+        return natural
+    return 0.75 * natural + 0.25 * zero
+
+
+def calculate(data, total, target, stop, *, followup=True):
     args = data, total, target, stop
     result = previous.calculate(*args)
     obs = [fmean(r["pairs_pct"]) for r in data["prefix"]] + data["continuation_pct"]
@@ -89,8 +96,8 @@ def calculate(data, total, target, stop):
             target, stop, clip(anchor), guard, below[2] - below[0], below[7] - below[3], 1 - below[7]
         )
     )
-    damped = 0.75 * natural + 0.25 * zero
-    point = clip(damped + correction(target, stop, x, parameters()["full", "none"]))
+    damped = damp(natural, zero, target, stop, followup)
+    point = clip(damped + correction(target, stop, x, parameters(followup)["full", "none"]))
     mid = point + result["interval_shift_pp"]
     h = previous.previous.prior.parameters()[target, stop][1]
     result.update(
@@ -101,7 +108,7 @@ def calculate(data, total, target, stop):
         change_from_natural_pp=point - natural,
         change_from_guard_pp=point - result["guard_pct"],
         change_from_margin_pp=result["change_from_margin_pp"] + point - natural,
-        calibration="penalized_score_adjustment",
+        calibration="augmented" if followup else "penalized_score_adjustment",
         conditional_center_pct=mid,
     )
     return result

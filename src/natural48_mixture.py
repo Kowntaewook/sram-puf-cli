@@ -66,7 +66,7 @@ def evaluate(job, design, predict, *, track_refits=False):
             if track_refits:
                 for scheme in folds:
                     for m in fold_methods:
-                        base = m if m in compared else candidate
+                        base = m if m in methods_full else candidate
                         delta = points[m + "_" + scheme][0] - points[base][0]
                         stats = np.array([len(delta), delta.sum(), delta @ delta])
                         if required is None:

@@ -108,16 +108,16 @@ def build_groups(records, j, losses):
     }
 
 
-def fit(job):
+def fit(job, *, preferences=PREFERENCES, strength=0.12, ridge=0.000003, focus="loss48"):
     j, groups = job
     penalty = sum(groups[k][0].mean(0)[1:-1, 1:-1] for k in (24, 36, 48)) / 3
-    penalty = 0.12 * penalty + 0.000003 * np.eye(N)
+    penalty = strength * penalty + ridge * np.eye(N)
 
     def constraints(x):
         v = np.r_[1.0, x[:-1], 0.0]
         values = []
         gradients = []
-        for key, (db, dr) in PREFERENCES.items():
+        for key, (db, dr) in preferences.items():
             m, d = groups[key]
             b = d @ v
             mv = m @ v
@@ -151,7 +151,7 @@ def fit(job):
         scheme=scheme,
         omitted=omitted,
         ordinary=len(groups["ordinary"][0]),
-        historical=len(groups["loss48"][0]),
+        historical=len(groups[focus][0]),
         **{f"w{i}": round(v, 7) for i, v in enumerate(res.x[:-1])},
     )
 

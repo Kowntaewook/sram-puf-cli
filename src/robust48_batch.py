@@ -5,7 +5,7 @@ import numpy as np
 from margin48_external import parameters as intervals
 from natural48_batch import predictions as previous
 from robust48_design import COMPARED, METHODS
-from robust48_external import CUTS, KNOTS, correction, parameters, terms
+from robust48_external import CUTS, KNOTS, correction, damp, parameters, terms
 
 ZERO = (np.zeros(22), np.zeros(3), np.zeros(3))
 
@@ -20,7 +20,7 @@ def observations(y, z):
     )
 
 
-def predictions(y, z, total, t, k, fold=None, *, omitted=None):
+def predictions(y, z, total, t, k, fold=None, *, omitted=None, followup=False):
     bank = previous(y, z, total, t, k, {"zero": ZERO, **(fold or {})})
     obs = observations(y, z)
     off = intervals()[t, k][0]
@@ -33,13 +33,18 @@ def predictions(y, z, total, t, k, fold=None, *, omitted=None):
     for s in ("", *(fold or {})):
         suffix = "_" + s if s else ""
         natural = bank["natural" + suffix][0]
-        damped = 0.75 * natural + 0.25 * bank["natural_zero"][0]
+        damped = damp(natural, bank["natural_zero"][0], t, k, followup)
         x = terms(natural, *obs)
-        delta = correction(t, k, x, parameters()["full", "none"])
+        if followup:
+            key = (s, omitted) if s else ("full", "none")
+            first = damp(natural, bank["natural_zero"][0], t, k, False)
+            add("first" + suffix, first + correction(t, k, x, parameters(False)[key]))
+            methods.append("first" + suffix)
+        delta = correction(t, k, x, parameters(followup)["full", "none"])
         add("robust" + suffix, damped + delta)
         if s:
             methods.extend(m + suffix for m in COMPARED)
-            add("nested" + suffix, damped + correction(t, k, x, parameters()[s, omitted]))
+            add("nested" + suffix, damped + correction(t, k, x, parameters(followup)[s, omitted]))
             methods.append("nested" + suffix)
         else:
             add("damped", damped)
