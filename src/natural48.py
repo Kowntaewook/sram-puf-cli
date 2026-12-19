@@ -57,12 +57,13 @@ def filters(a):
         "transition": a.transition,
         "reference": a.reference,
         "cohort": a.cohort,
+        "phase": getattr(a, "phase", None),
     }
 
 
-def report(a):
+def report(a, *, reader=read, extra_columns=()):
     view = a.view or "aggregate"
-    rows = read(view)
+    rows = reader(view)
     match = filters(a)
     if (
         "sample" in rows[0]
@@ -83,6 +84,7 @@ def report(a):
     if a.format != "table" or view in ("batches", "budget", "cost", "external_proposals", "proposals"):
         return selected
     columns = (
+        *extra_columns,
         "sample",
         "family",
         "cohort",
@@ -153,11 +155,11 @@ def report(a):
     return [{k: row[k] for k in columns if k in row} for row in selected]
 
 
-def run(a):
+def run(a, *, reader=read, extra_columns=(), calculator=external.calculate):
     if a.input is None and not a.schedule:
         if any(v is not None for v in (a.scope, a.seed, a.total, a.addresses)):
             raise ValueError("Use --schedule or --input for live options.")
-        return report(a)
+        return report(a, reader=reader, extra_columns=extra_columns)
     if any(
         v is not None for k, v in filters(a).items() if k not in ("training", "omitted", "stop", "target")
     ):
@@ -177,7 +179,7 @@ def run(a):
     if a.scope == "external":
         if a.source or a.omit:
             raise ValueError("External mode does not use an XMC training year or omission.")
-        result = external.calculate(*args)
+        result = calculator(*args)
         result["scope_note"] = (
             "Exploratory rule informed by 25 compositions. The interval uses the calibrated midpoint offset."
         )
@@ -191,10 +193,19 @@ def run(a):
     return [result]
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def parser(
+    description,
+    *,
+    views=VIEWS,
+    cohorts=COHORTS,
+    changes=CHANGES,
+    baseline="shrink",
+    groups=None,
+    schemes=("refit", "double"),
+):
+    p = argparse.ArgumentParser(description=description)
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--view", choices=VIEWS)
+    mode.add_argument("--view", choices=views)
     mode.add_argument("--input", help="Recorded assignments in JSON, or - for stdin.")
     mode.add_argument("--schedule", action="store_true", help="Generate a 48-slot measurement schedule.")
     p.add_argument("--scope", choices=("xmc", "external"))
@@ -204,18 +215,19 @@ def main():
     p.add_argument("--sample", choices=SAMPLES)
     p.add_argument("--chip")
     p.add_argument("--method")
-    p.add_argument("--cohort", choices=tuple(COHORTS))
-    p.add_argument("--change", choices=("all", *CHANGES))
+    p.add_argument("--cohort", choices=tuple(cohorts))
+    p.add_argument("--change", choices=("all", *changes))
     p.add_argument(
         "--group",
-        help="Examples include ordinary, stops, 48, loss146, other454, late45 and without_one_ordinary.",
+        help=groups
+        or "Examples include ordinary, stops, 48, loss146, other454, late45 and without_one_ordinary.",
     )
     p.add_argument(
         "--reference",
-        choices=("guard", "shrink", "guard_refit", "shrink_refit", "guard_double", "shrink_double"),
+        choices=tuple(m + suffix for suffix in ("", "_refit", "_double") for m in ("guard", baseline)),
     )
     p.add_argument("--transition", choices=("neither", "new", "resolved", "retained"))
-    p.add_argument("--scheme", choices=("refit", "double"))
+    p.add_argument("--scheme", choices=schemes)
     p.add_argument("--outcome", choices=("gain", "loss", "mixed", "same"))
     p.add_argument("--target-rmse", type=float, choices=tuple(PREFIX))
     p.add_argument("--stop", choices=("24", "36", "48", "early", "all", "combined"))
@@ -223,11 +235,19 @@ def main():
     p.add_argument("--seed", type=int)
     p.add_argument("--addresses", type=int)
     p.add_argument("--format", choices=("table", "csv", "json"), default="table")
+    return p
+
+
+def execute(p, **options):
     a = p.parse_args()
     try:
-        display.show(run(a), a.format, None)
+        display.show(run(a, **options), a.format, None)
     except (ValueError, OSError, OverflowError) as exc:
         p.error(str(exc))
+
+
+def main():
+    execute(parser(__doc__))
 
 
 if __name__ == "__main__":
