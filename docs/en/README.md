@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Composition holdouts and signed corrections](shrink48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [How much depends on middle20?](pool48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -70,3 +70,4 @@ For the latest comparison, start with [Composition holdouts and signed correctio
 - [Bias, variance and asymmetric intervals after stopping](margin48.md)
 - [Automatic choice of the final correction](select48.md)
 - [Composition holdouts and signed corrections](shrink48.md)
+- [How much depends on middle20?](pool48.md)

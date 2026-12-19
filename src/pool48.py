@@ -22,6 +22,7 @@ VIEWS = (
     "cost",
     "proposals",
     "history",
+    "diagnosis",
     "repeat",
     "double_stops",
     "pairs",
@@ -52,6 +53,7 @@ def filters(a):
         "family": a.family,
         "scheme": a.scheme,
         "tight": a.tight,
+        "outcome": a.outcome,
         "reference": a.reference,
         "cohort": a.cohort,
     }
@@ -91,6 +93,7 @@ def report(a):
         "cohort",
         "group",
         "tight",
+        "outcome",
         "scheme",
         "change",
         "panel",
@@ -225,6 +228,7 @@ def main():
         ),
     )
     p.add_argument("--scheme", choices=("refit", "double"))
+    p.add_argument("--outcome", choices=("gain", "loss", "mixed"))
     p.add_argument("--tight", choices=("focus9", "other33", "none"))
     p.add_argument("--target-rmse", type=float, choices=tuple(PREFIX))
     p.add_argument("--stop", choices=("24", "36", "48", "early", "all", "combined"))

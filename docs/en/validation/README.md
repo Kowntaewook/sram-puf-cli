@@ -91,3 +91,6 @@ These reading copies accompany the [original validation files](../../../validati
 - [Frozen correction decisions from observed scores](SELECT48_POLICY.md)
 - [Plan for composition holdouts and 36-chip losses](SHRINK48_PLAN.md)
 - [Signed residual policy and comparison groups](SHRINK48_POLICY.md)
+- [Estimating dependence on middle20](POOL48_PLAN.md)
+- [Shared score adjustments and fitted slopes](POOL48_POLICY.md)
+- [Follow-up for late stops](POOL48_GUARD.md)

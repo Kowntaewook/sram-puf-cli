@@ -91,3 +91,6 @@
 - [점수 기반 보정 선택 규칙 고정](SELECT48_POLICY.md)
 - [칩 구성 제외와 36대 열세 검증 계획](SHRINK48_PLAN.md)
 - [보정 방향 조절과 비교 기준 고정](SHRINK48_POLICY.md)
+- [중간 점수 칩 구성 의존도 검증 계획](POOL48_PLAN.md)
+- [점수대별 공통 보정식과 학습 계수](POOL48_POLICY.md)
+- [48대 종료 오차를 줄이기 위한 후속 계획](POOL48_GUARD.md)

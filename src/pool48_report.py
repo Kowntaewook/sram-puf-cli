@@ -213,6 +213,31 @@ def sensitivity(rows, single=REFITS, double=DOUBLE):
                 }
 
 
+def diagnosis(pairs):
+    """Join to labels fixed by the previous experiment, irrespective of current outcomes."""
+    g = groups()
+    for r in pairs:
+        cell = key(r)
+        group = next((tag for tag in ("loss158", "other394") if cell in g[tag]), "new48")
+        tight = next((tag for tag in ("focus9", "other33") if cell in g[tag]), "none")
+        bias = abs(r["bias_pp"]) - abs(r["previous_bias"])
+        rmse = r["rmse_pp"] - r["previous_rmse"]
+        outcome = "gain" if max(bias, rmse) < 0 else "loss" if min(bias, rmse) > 0 else "mixed"
+        yield dict(
+            **{k: r[k] for k in ("change", "panel", "target", "stop", "method", "reference")},
+            group=group,
+            tight=tight,
+            outcome=outcome,
+            abs_bias_delta_pp=bias,
+            rmse_delta_pp=rmse,
+            bias_square_change=r["square_change"],
+            variance_change=-r["mse"] - r["square_change"],
+            mse_change=-r["mse"],
+            supported_gain=r["supported_gain"],
+            supported_loss=r["supported_loss"],
+        )
+
+
 def build(only=None):
     from pool48_study import write
 
@@ -233,6 +258,7 @@ def build(only=None):
         methods = EXTERNAL + (("guard",) if follow else ())
         single = REFITS + (("guard_refit",) if follow else ())
         double = DOUBLE + (("guard_double",) if follow else ())
+        write(prefix + "diagnosis", diagnosis(read(prefix + "pairs")))
         write(prefix + "aggregate", aggregate(rows, methods=methods))
         write(prefix + "compositions", aggregate(rows, True, methods))
         write(prefix + "external_stops", stops(rows, "external", methods, 8 * len(CHANGES)))
