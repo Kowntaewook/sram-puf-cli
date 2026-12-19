@@ -1,8 +1,12 @@
 """Compare calibration stability with matched exclusions or estimate a panel at the observed stop."""
 
+from functools import partial
+
 import natural48 as previous
-from robust48_design import CHANGES, COHORTS
+import robust48_design as initial
+import robust48_follow as follow
 from robust48_external import calculate
+from robust48_follow import CHANGES, COHORTS
 from robust48_report import read
 
 VIEWS = tuple(v for v in previous.VIEWS if v != "attribution") + (
@@ -10,9 +14,12 @@ VIEWS = tuple(v for v in previous.VIEWS if v != "attribution") + (
     "stability",
     "movements",
     "parameters",
+    "recheck",
 )
 COLUMNS = (
     "phase",
+    "seed",
+    "hits",
     "robust_bias_pp",
     "robust_rmse_pp",
     "vs_natural_wins",
@@ -27,6 +34,7 @@ COLUMNS = (
     "late_loss",
     "ordinary",
     "historical",
+    "upper_stress",
 )
 
 
@@ -41,7 +49,14 @@ def main():
         schemes=("full", "refit", "double"),
     )
     parser.add_argument("--phase", choices=("history", "replay"))
-    previous.execute(parser, reader=read, calculator=calculate, extra_columns=COLUMNS)
+    parser.add_argument("--initial", action="store_true", help="Use the initial calibration and tables.")
+    first = parser.parse_args().initial
+    previous.execute(
+        parser,
+        reader=partial(read, study=initial if first else follow),
+        calculator=partial(calculate, followup=not first),
+        extra_columns=COLUMNS,
+    )
 
 
 if __name__ == "__main__":

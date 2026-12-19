@@ -84,7 +84,6 @@ def report(a, *, reader=read, extra_columns=()):
     if a.format != "table" or view in ("batches", "budget", "cost", "external_proposals", "proposals"):
         return selected
     columns = (
-        *extra_columns,
         "sample",
         "family",
         "cohort",
@@ -151,6 +150,7 @@ def report(a, *, reader=read, extra_columns=()):
         "bias_square_change",
         "supported_gain",
         "supported_loss",
+        *extra_columns,
     )
     return [{k: row[k] for k in columns if k in row} for row in selected]
 

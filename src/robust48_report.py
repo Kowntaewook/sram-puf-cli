@@ -4,6 +4,8 @@ from functools import cache
 from statistics import fmean
 
 import natural48_report as prior
+import robust48_design as initial
+import robust48_follow as follow
 from natural48_report import (
     SAMPLES,
     SIZES,
@@ -15,25 +17,16 @@ from natural48_report import (
     load_csv,
 )
 from robust48_design import (
-    CHANGES,
-    COHORTS,
     COMPARED,
     DOUBLE_NAMES,
     ESTABLISHED,
     EXTRA,
-    FOLD_METHODS,
-    METHODS,
-    OUT,
     SEEDS,
-    write,
 )
 
-REFIT = tuple(m + "_refit" for m in FOLD_METHODS)
-DOUBLE = tuple(m + "_double" for m in FOLD_METHODS)
 
-
-def read(name):
-    return prior.read(name) if name in prior.SHARED else load_csv(name, OUT)
+def read(name, study=follow):
+    return prior.read(name) if name in prior.SHARED else load_csv(name, study.OUT)
 
 
 @cache
@@ -73,12 +66,12 @@ def history():
         )
 
 
-def aggregate(rows, individual=False):
+def aggregate(rows, study, individual=False):
     for sample in SAMPLES:
         bank = external_cells(rows, sample)
-        if len(bank) != len(CHANGES) * 32 or any(set(b) != set(METHODS) for b in bank.values()):
+        if len(bank) != len(study.CHANGES) * 32 or any(set(b) != set(study.METHODS) for b in bank.values()):
             raise ValueError("Incomplete paired replay.")
-        sets = {n: (n,) for n in CHANGES} if individual else COHORTS
+        sets = {n: (n,) for n in study.CHANGES} if individual else study.COHORTS
         for cohort, names in sets.items():
             cells = {k: b for k, b in bank.items() if k[0] in names}
             parts = dict(blocks(cells))
@@ -91,7 +84,7 @@ def aggregate(rows, individual=False):
                     for k in ("all", 24, 36, 48):
                         parts[f"{k}_{t}"] = [b for cell, b in cells.items() if cell[2:] == (t, k)]
             for group, block in parts.items():
-                for row in comparisons(block, METHODS):
+                for row in comparisons(block, study.METHODS):
                     yield dict(
                         sample=sample,
                         cohort="individual" if individual else cohort,
@@ -101,14 +94,16 @@ def aggregate(rows, individual=False):
                     )
 
 
-def matched(full, folds, phase):
+def matched(full, folds, phase, study):
     bank = external_cells(full + folds)
     for scheme, suffix in (("full", ""), ("refit", "_refit"), ("double", "_double")):
         for subset, names in (("matched", DOUBLE_NAMES), ("middle20", ("middle20",))):
             if scheme == "double" and subset == "middle20":
                 continue
             cells = {k: v for k, v in bank.items() if k[0] in names}
-            candidates = COMPARED if phase == "history" or not suffix else FOLD_METHODS
+            candidates = (
+                study.FOLD_METHODS if suffix else tuple(m for m in study.FOLD_METHODS if m != "nested")
+            )
             if phase == "history":
                 candidates = COMPARED[:2]
             methods = tuple(m + suffix for m in candidates)
@@ -117,9 +112,9 @@ def matched(full, folds, phase):
                     yield dict(phase=phase, scheme=scheme, cohort=subset, group=group, **r)
 
 
-def stability(rows):
+def stability(rows, study):
     for scheme in ("refit", "double"):
-        for method in FOLD_METHODS:
+        for method in study.FOLD_METHODS:
             subset = {
                 key(r): r
                 for r in rows
@@ -142,7 +137,9 @@ def stability(rows):
 def diagnosis(rows):
     for r in rows:
         cell = key(r)
-        if cell[0] in EXTRA:
+        if cell[0] in follow.ADDED:
+            g = "additional"
+        elif cell[0] in EXTRA:
             g = "challenge"
         elif cell[0] not in ESTABLISHED:
             g = "balanced"
@@ -182,33 +179,44 @@ def transitions(rows):
             }
 
 
-def build():
+def build(study):
+    def read(name):
+        return prior.read(name) if name in prior.SHARED else load_csv(name, study.OUT)
+
+    write = study.write
+    single = tuple(m + "_refit" for m in study.FOLD_METHODS)
+    double = tuple(m + "_double" for m in study.FOLD_METHODS)
     full = read("external")
     folds = read("excluded")
     write("history", history())
-    write("aggregate", aggregate(full))
-    write("compositions", aggregate(full, True))
-    write("fold_summary", prior.exclusion(folds, REFIT, DOUBLE))
+    write("aggregate", aggregate(full, study))
+    write("compositions", aggregate(full, study, True))
+    write("fold_summary", prior.exclusion(folds, single, double))
     write(
         "matched",
         [
-            *matched(prior.read("external"), prior.read("excluded"), "history"),
-            *matched(full, folds, "replay"),
+            *matched(prior.read("external"), prior.read("excluded"), "history", study),
+            *matched(full, folds, "replay", study),
         ],
     )
-    write("stability", stability(read("movements")))
+    write("stability", stability(read("movements"), study))
     write("transitions", transitions(full))
     write("diagnosis", diagnosis(read("pairs")))
-    write("uncertainty", prior.uncertainty(read("batches"), cohorts=COHORTS, compared=COMPARED, seeds=SEEDS))
+    write(
+        "uncertainty",
+        prior.uncertainty(read("batches"), cohorts=study.COHORTS, compared=COMPARED, seeds=study.SEEDS),
+    )
     panels = [r for family in SIZES for r in read(family)]
     for name, rows, scope, methods, n in [
         ("stops", panels, "xmc", ("pool",), 888),
-        ("external_stops", full, "external", METHODS, len(CHANGES) * 8),
-        ("refit_stops", folds, "refits", REFIT, 64),
-        ("double_stops", folds, "double", DOUBLE, 56),
+        ("external_stops", full, "external", study.METHODS, len(study.CHANGES) * 8),
+        ("refit_stops", folds, "refits", single, 64),
+        ("double_stops", folds, "double", double, 56),
     ]:
-        write(name, prior.stops(rows, scope, methods, n, compositions=len(CHANGES)))
+        write(name, prior.stops(rows, scope, methods, n, compositions=len(study.CHANGES)))
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    build(initial if "--initial" in sys.argv else follow)

@@ -121,3 +121,13 @@ The [follow-up](src/pool48_external.py) combines the resulting pool prediction a
 For a natural cell, let $a,g$ be signed shrink and guard biases. Let $d$ be the frequency of stopping at 48 times the difference between their signed conditional biases (guard minus shrink). The [decomposition](src/natural48_report.py) allocates $sd$ to that stop and $|g|-|a|-sd$ to the earlier stops, using $s=(|g|-|a|)/(g-a)$ or the sign of $a$ when equal. This is an additive accounting convention when the bias changes sign. The counterfactual changing only the late estimate is also recorded as $|a+d|-|a|$.
 
 For descriptive Monte Carlo standard errors, delete each of ten matched assignment batches across all windows, targets and compositions. With $D_i$ the paired mean change after deletion, the jackknife variance is $9\sum_i(D_i-\bar D)^2/10$. Small signed biases can make the absolute-value statistic sensitive to crossings. The calculation measures assignment variability conditional on these recorded panels.
+
+## Matched refits after removing chip compositions
+
+[Calibration study](docs/en/robust48.md) · [Solver](src/robust48_pilot.py) · [Training masks](src/robust48_augmented.py)
+
+Let $p$ denote natural and $p_0$ the same calculation with the two final sets of three slopes zeroed. For common stops the estimate is $0.75p+0.25p_0+x^T w$, clipped to [0,100]. Use one 22-component vector for all stops at 48 and a second for the other common cells. Only the reached and reserved scores enter $x$. The five rare cases use the [listed offsets](validation/ROBUST48_AUGMENTED.md). The interval offset and radius remain unchanged.
+
+For each development group and metric, form the change from natural minus a fixed preference in pp. Minimize the largest of these values plus $0.6 E[(x^T w)^2]+0.000003\|w\|^2$. The expectation averages within each stop size and then across the three sizes. In fitting, replace absolute bias $|b|$ by $\sqrt{b^2+10^{-8}}$. Evaluation uses $|b|$. The simulated training objective includes common stops weighted by their ordinary frequency. All stops contribute at their actual frequency in the ordinary evaluation.
+
+The 56 matched cells have exactly the same compositions, windows and targets across fits. Within each cell, if $d$ is the paired change in prediction from the full fit, report $|E[d]|$ and $\sqrt{E[d^2]}$ separately. Average those values across the 56 cells. The first summarizes movement of means. The second includes movement of individual predictions. Exclusion fits retain the upstream models and the fixed design choices.

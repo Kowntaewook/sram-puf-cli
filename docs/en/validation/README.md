@@ -96,3 +96,7 @@ These reading copies accompany the [original validation files](../../../validati
 - [Follow-up for late stops](POOL48_GUARD.md)
 - [Natural stopping and the 146 historical losses](NATURAL48_PLAN.md)
 - [Frozen early and late corrections](NATURAL48_POLICY.md)
+- [Historical losses and matched exclusions](ROBUST48_PLAN.md)
+- [First calibration with a penalty on large corrections](ROBUST48_POLICY.md)
+- [Follow-up after the first refit](ROBUST48_FOLLOWUP.md)
+- [Calibration with simulated removals](ROBUST48_AUGMENTED.md)

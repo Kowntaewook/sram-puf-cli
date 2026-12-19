@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Natural stopping and bias at 48 chips](natural48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Refitting the correction after removing chip groups](robust48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -72,3 +72,4 @@ For the latest comparison, start with [Natural stopping and bias at 48 chips](na
 - [Composition holdouts and signed corrections](shrink48.md)
 - [How much depends on middle20?](pool48.md)
 - [Natural stopping and bias at 48 chips](natural48.md)
+- [Refitting the correction after removing chip groups](robust48.md)

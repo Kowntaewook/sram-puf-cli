@@ -96,3 +96,7 @@
 - [48대 종료 오차를 줄이기 위한 후속 계획](POOL48_GUARD.md)
 - [자연 종료와 기존 열세 146개 검증 계획](NATURAL48_PLAN.md)
 - [조기 종료 및 48대 종료 보정식 고정](NATURAL48_POLICY.md)
+- [자연 종료 열세 및 동일 구성 비교 계획](ROBUST48_PLAN.md)
+- [보정량에 벌점을 둔 첫 보정식](ROBUST48_POLICY.md)
+- [첫 재학습 결과에 따른 후속 계획](ROBUST48_FOLLOWUP.md)
+- [새로 구성한 학습 표본으로 보정식 고정](ROBUST48_AUGMENTED.md)
