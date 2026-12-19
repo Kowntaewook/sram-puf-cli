@@ -77,3 +77,6 @@
 - [고정된 과거 비율 없이 칩 구성 변화 검증](SHIFT48_MIXTURE.md)
 - [상단 점수 칩 제거 후 후속 검증](SHIFT48_FOLLOWUP.md)
 - [관측 범위 제한 제거 실험](SHIFT48_ABLATION.md)
+- [XMC의 마지막 보정 크기를 반영하는 검증](RESPONSE48_PLAN.md)
+- [외부 동시 악화 19개에 대한 비교](RESPONSE48_EXTERNAL.md)
+- [기존 칩 구성에서 얻은 개선을 유지하기 위한 검증](RESPONSE48_STABLE.md)

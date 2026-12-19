@@ -77,3 +77,6 @@ These reading copies accompany the [original validation files](../../../validati
 - [Composition sensitivity without fixed historical frequencies](SHIFT48_MIXTURE.md)
 - [Follow-up on removal of upper scores](SHIFT48_FOLLOWUP.md)
 - [Ablation of the observed range constraint](SHIFT48_ABLATION.md)
+- [XMC response to excessive correction at the final stop](RESPONSE48_PLAN.md)
+- [Paired external estimates after 19 joint regressions](RESPONSE48_EXTERNAL.md)
+- [Protect earlier composition gains](RESPONSE48_STABLE.md)
