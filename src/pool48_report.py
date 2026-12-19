@@ -134,11 +134,11 @@ def stops(rows, scope, methods, n):
                 )
 
 
-def aggregate(rows, by_change=False):
+def aggregate(rows, by_change=False, methods=EXTERNAL):
     fixed = groups()
     for sample in SAMPLES:
         bank = external_cells(rows, sample)
-        if {k[0] for k in bank} != set(CHANGES) or any(not set(EXTERNAL) <= set(b) for b in bank.values()):
+        if {k[0] for k in bank} != set(CHANGES) or any(set(methods) != set(b) for b in bank.values()):
             raise ValueError("Incomplete external replay.")
         cohorts = COHORTS if by_change else {**COHORTS, **AGGREGATES}
         for cohort, names in cohorts.items():
@@ -159,7 +159,7 @@ def aggregate(rows, by_change=False):
                         if keys <= cells.keys() and cohort == "established":
                             blocks[g] = [b for k, b in cells.items() if k in keys]
                 for group, block in blocks.items():
-                    for r in comparisons(block, EXTERNAL):
+                    for r in comparisons(block, methods):
                         yield dict(
                             sample=sample,
                             cohort=cohort,
@@ -169,10 +169,10 @@ def aggregate(rows, by_change=False):
                         )
 
 
-def exclusion(rows):
+def exclusion(rows, single=REFITS, double=DOUBLE):
     for sample in SAMPLES:
         cells = external_cells(rows, sample)
-        for scheme, methods, size in (("refit", REFITS, 192), ("double", DOUBLE, 168)):
+        for scheme, methods, size in (("refit", single, 192), ("double", double, 168)):
             bank = {k: b for k, b in cells.items() if k[-1] in STOPS and methods[0] in b}
             if len(bank) != size or any(not set(methods) <= set(b) for b in bank.values()):
                 raise ValueError("Missing exclusion data.")
@@ -184,14 +184,14 @@ def exclusion(rows):
                     yield dict(sample=sample, scheme=scheme, group=group, change=name, **common)
 
 
-def sensitivity(rows):
+def sensitivity(rows, single=REFITS, double=DOUBLE):
     # Same evaluation cells and assignments. The only change is removing middle20 from training.
     for sample in SAMPLES:
         bank = {k: b for k, b in external_cells(rows, sample).items() if k[-1] in STOPS and DOUBLE[0] in b}
         for group, name, block in previous.splits(bank):
             if name == "middle20" or group == "without_one":
                 continue
-            for method, ref, new in zip(XMC, REFITS, DOUBLE, strict=True):
+            for method, ref, new in zip([m.split("_")[0] for m in single], single, double, strict=True):
 
                 def delta(field, b, ref=ref, new=new):
                     return abs(b[new][field]) - abs(b[ref][field])
@@ -222,19 +222,27 @@ def build(only=None):
         write("stops", stops([r for rows in data.values() for r in rows], "xmc", XMC, 888))
         write("budget", budgets(read("cost")))
     if only in (None, "external"):
-        rows = read("external")
-        refits = read("excluded")
         write("history", historical())
-        write("aggregate", aggregate(rows))
-        write("compositions", aggregate(rows, True))
-        write("external_stops", stops(rows, "external", EXTERNAL, 8 * len(CHANGES)))
-        write("refit_stops", stops(refits, "refits", REFITS, 64))
-        write("double_stops", stops(refits, "double", DOUBLE, 56))
-        write("fold_summary", exclusion(refits))
-        write("sensitivity", sensitivity(refits))
+    for phase in ("external", "guard"):
+        if only not in (None, phase):
+            continue
+        follow = phase == "guard"
+        prefix = "guard_" if follow else ""
+        rows = read(prefix + "external")
+        refits = read(prefix + "excluded")
+        methods = EXTERNAL + (("guard",) if follow else ())
+        single = REFITS + (("guard_refit",) if follow else ())
+        double = DOUBLE + (("guard_double",) if follow else ())
+        write(prefix + "aggregate", aggregate(rows, methods=methods))
+        write(prefix + "compositions", aggregate(rows, True, methods))
+        write(prefix + "external_stops", stops(rows, "external", methods, 8 * len(CHANGES)))
+        write(prefix + "refit_stops", stops(refits, "refits", single, 64))
+        write(prefix + "double_stops", stops(refits, "double", double, 56))
+        write(prefix + "fold_summary", exclusion(refits, single, double))
+        write(prefix + "sensitivity", sensitivity(refits, single, double))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", choices=("xmc", "external"))
+    parser.add_argument("--only", choices=("xmc", "external", "guard"))
     build(parser.parse_args().only)
