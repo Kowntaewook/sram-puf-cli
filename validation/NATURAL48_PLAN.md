@@ -1,0 +1,9 @@
+# Natural stopping and the 48-chip endpoint
+
+Use guard and shrink from 6f713b8 as matched benchmarks. Fix the 146 losses over 600 historical exact cells to guard versus shrink, their 454 complements and the 200 late cells. Audit signed errors, mean movements, bias squared and variance. Evaluate the new method at the 25 prior compositions and separately on two unscored challenges removing 4/4/4 and 9/10/9 chips in the three previous bands. Use identical masks in the two nine-record windows.
+
+Primary endpoints are mean absolute bias and mean RMSE on the 200 natural cells (composition, window, target), giving each cell equal weight. Combine ordinary draws before computing either metric. Compare to both controls on the same assignments. Report exact-stop results separately, the fixed 146, additional mixtures, compositions outside the eight pilots, and results excluding middle20. Keep adverse results. Include paired Monte Carlo uncertainty.
+
+Keep the XMC estimator, cost rule, reserved prefix, stop and 48-chip union cap. Preserve the margin midpoint offset and interval width externally. Require observed coverage of at least 95% for each pooled exact cell. Report individual streams and one-sided Wilson lower bounds with Bonferroni adjustment across 2,664 unchanged XMC cells plus 648 external cells. Reuse the verified XMC replay for identical predictions and check the adjusted bounds again.
+
+Use the two new streams defined in natural48_design.py with 50,000 ordinary draws per composition and window per stream. Sample five rare stops conditionally, 3,000 per stream, solely for exact-stop evaluation. These assignments can be generated before scoring. Freeze the method before scoring. Earlier comparisons can inform development. No composition name, true population mean, record window, board identifier, future score or manufacturer may enter live calculations. These are new allocations of existing chips.
