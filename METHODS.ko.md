@@ -1,6 +1,6 @@
 # 수식 및 재현 명세
 
-[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md) · [구간 폭과 온도 변화 검증](docs/ko/precision48.md) · [전이 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md) · [편향 가중치](docs/ko/guard48.md) · [연도 간 전이](docs/ko/fold48.md) · [조건별 오차 제어](docs/ko/paired48.md) · [학습 구간 누락 검증](docs/ko/resilient48.md) · [추정식 자동 선택](docs/ko/switch48.md) · [추정식 선택 정확도](docs/ko/rank48.md) · [잔차 보정과 독립 검증](docs/ko/residual48.md) · [종료 대수별 포함률](docs/ko/strata48.md) · [분산 억제와 제조사 정보 없는 추정](docs/ko/variance48.md) · [칩 구성 변화 검증](docs/ko/shift48.md) · [희소 종료와 칩 구성 보정](docs/ko/response48.md) · [보정 강도와 두 오차](docs/ko/joint48.md)
+[English](METHODS.md) · [한국어 안내](README.ko.md) · [48대 이내 보정표 없는 구간 검증 보고서](docs/ko/portable48.md) · [구간 폭과 온도 변화 검증](docs/ko/precision48.md) · [전이 검증](docs/ko/transfer48.md) · [연속 부팅과 온도 표기 없는 UNO 검증](docs/ko/balance48.md) · [연속 부팅의 편향 보정](docs/ko/center48.md) · [종료 대수별 보정](docs/ko/tail48.md) · [편향과 RMSE](docs/ko/moment48.md) · [홀드아웃 검증](docs/ko/stable48.md) · [구간 폭 축소](docs/ko/narrow48.md) · [새 부팅 구간](docs/ko/bridge48.md) · [연도별 편향과 구간 폭](docs/ko/scale48.md) · [조건별 구간 폭](docs/ko/local48.md) · [오차 예측](docs/ko/trim48.md) · [편향 가중치](docs/ko/guard48.md) · [연도 간 전이](docs/ko/fold48.md) · [조건별 오차 제어](docs/ko/paired48.md) · [학습 구간 누락 검증](docs/ko/resilient48.md) · [추정식 자동 선택](docs/ko/switch48.md) · [추정식 선택 정확도](docs/ko/rank48.md) · [잔차 보정과 독립 검증](docs/ko/residual48.md) · [종료 대수별 포함률](docs/ko/strata48.md) · [분산 억제와 제조사 정보 없는 추정](docs/ko/variance48.md) · [칩 구성 변화 검증](docs/ko/shift48.md) · [희소 종료와 칩 구성 보정](docs/ko/response48.md) · [보정 강도와 두 오차](docs/ko/joint48.md) · [구간 폭 축소와 외부 추정 오차](docs/ko/taper48.md)
 
 ## 목표와 관측 단위
 
@@ -79,3 +79,11 @@ Vb, Vt, Ve는 각각 A, C, E를 제곱한 후 전체 원소에 걸쳐 평균한 
 한 고리의 무작위 간선 선택 확률은 1/4이다. 정점을 공유하는 두 간선과 공유하지 않는 두 간선의 동시 포함 확률은 각각 2/56, 4/56이다. 잔차 벡터 z의 정점별 합은 0이다. 따라서 순서 있는 인접 간선의 곱을 모두 합하면 −2Σz², 떨어진 간선의 곱을 합하면 Σz²이다. 두 교차항이 상쇄되어 고리 평균 분산은 mean(z²)/9이고, 8개 고리를 평균하면 mean(z²)/72이다. 남는 비복원 보드 배정 공분산을 반영하면 위 식이 된다. src/diagnostics.py에서 29개 패널 모두에 대해 고리 20,160개 열거 결과와 차이가 1e−12 (%p)² 이내임을 검증했다.
 
 C*가 전체 회차 쌍 공통 분산에서 차지한 비율은 STM32 28.09%, XMC 2015년 1.36%, 2016년 2.39%였다. 이는 사후 진단량이다. 수집 전부터 알 수 있는 예측치가 아니다.
+
+## 조기 종료 후의 구간 폭
+
+[최근 비교](docs/ko/taper48.md)에서는 칩 배정과 24·36·48대 종료 검사를 고정합니다. 목표 오차가 0.5·0.4·0.3·0.2%p이면 각각 24·24·30·36대를 예약합니다. 예약 대수 $n$과 종료 대수 $k$에 대해 실제 사용 대수는 $\max(n,k)$이며 외부 판독 횟수는 $9n+3\max(0,k-n)$입니다. XMC는 기존 비용 모형을 유지합니다.
+
+XMC는 직전 40% 보정으로 점추정을 마친 후 출력 반폭만 0.94배로 줄입니다. AuthentiMem은 두 보정량을 70 대 30으로 섞은 값의 80%를 joint에 더합니다. 목표와 종료 대수마다 관측 가능한 90개 항을 사용하며 첫 번째 보정식에는 두 종료 조건에서 분산이 커지면 벌점을 줍니다. [고정 표](results/taper48/parameters.csv)의 반폭은 별도 배정으로 얻은 16개 패널별 절대 오차의 97.5백분위수 중 최댓값을 0.01%p 단위로 올린 값입니다. 학습과 폭 결정은 같은 8개 칩 구성을 사용했습니다.
+
+[짝지은 검증](src/taper48_pairs.py)에서는 부호가 있는 두 오차의 합과 차이를 각각 평균한 후 곱해 편향 제곱 차이의 부호를 구합니다. 각 배정에서 합과 차이를 곱한 뒤 평균하면 MSE 차이입니다. 모의실험의 불확실성을 고려한 뒤에도 두 부호가 모두 양수여야 동시 개선이 뒷받침됩니다. 해석 범위는 현재 칩 집합입니다.

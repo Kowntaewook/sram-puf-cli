@@ -83,3 +83,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [Reducing XMC variance after three joint regressions](JOINT48_PLAN.md)
 - [External checks against stable, tilt_free and partial](JOINT48_EXTERNAL.md)
 - [Confirm a reduced XMC increment on new assignments](JOINT48_SCALED.md)
+- [XMC width and three external loss groups](TAPER48_PLAN.md)
+- [External error correction and interval calibration](TAPER48_EXTERNAL.md)

@@ -83,3 +83,5 @@
 - [XMC에서 두 오차가 함께 커진 세 조건의 분산 억제](JOINT48_PLAN.md)
 - [외부에서 stable, tilt_free, partial과 비교](JOINT48_EXTERNAL.md)
 - [XMC 보정 강도를 줄인 뒤 새 배정에서 확인](JOINT48_SCALED.md)
+- [XMC 구간 폭과 외부 열세 세 집단](TAPER48_PLAN.md)
+- [외부 오차 보정과 구간 폭 결정](TAPER48_EXTERNAL.md)

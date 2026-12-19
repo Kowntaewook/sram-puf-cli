@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Bias and RMSE after reducing the correction](joint48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Narrower intervals and external estimation errors](taper48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -66,3 +66,4 @@ For the latest comparison, start with [Bias and RMSE after reducing the correcti
 - [Bias and RMSE under changes in chip composition](shift48.md)
 - [Correcting bias at rare stops and under changes in chip composition](response48.md)
 - [Bias and RMSE after reducing the correction](joint48.md)
+- [Narrower intervals and external estimation errors](taper48.md)
