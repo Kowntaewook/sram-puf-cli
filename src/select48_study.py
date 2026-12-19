@@ -1,16 +1,21 @@
 """Fresh XMC replays. Selection is restricted to the external panel."""
 
 import argparse
+from typing import ClassVar
 
 from margin48_study import FACTOR, SCALE, Margin, prev, run
 from select48_design import OUT
 
 
 class Select(Margin):
-    seeds = {"fresh": 20604011, "confirm": 20604021}
-    tail = {"fresh": 20604031, "confirm": 20604041}
+    seeds: ClassVar[dict[str, int]] = {"fresh": 20604011, "confirm": 20604021}
+    tail: ClassVar[dict[str, int]] = {"fresh": 20604031, "confirm": 20604041}
     methods = ("taper", "margin", "select")
-    width_scales = {"taper": FACTOR, "margin": FACTOR * SCALE, "select": FACTOR * SCALE}
+    width_scales: ClassVar[dict[str, float]] = {
+        "taper": FACTOR,
+        "margin": FACTOR * SCALE,
+        "select": FACTOR * SCALE,
+    }
     folder = OUT
 
 
