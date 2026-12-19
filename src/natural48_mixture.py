@@ -8,31 +8,44 @@ from pathlib import Path
 
 import numpy as np
 
+import natural48_design as original
 from natural48_batch import predictions
-from natural48_design import CHANGES, COMPARED, METHODS, SEEDS, schemes, write
-from natural48_design import seed as get_seed
 from natural48_draw import matched, rare_draws
 from pool48_batch import refits
 from strata48_replay import LABELS, PREFIX, RARE, lower, prev
 from taper48_pairs import paired
 
-FULL_PAIRS = len(CHANGES) * 32 * 2
-FOLD_CELLS = sum(len(schemes(name)) * 32 for name in CHANGES)
+
+def family_sizes(design):
+    return 64 * len(design.CHANGES), sum(len(design.schemes(name)) * 32 for name in design.CHANGES)
 
 
 def replay(job):
+    return evaluate(job, original, predictions)
+
+
+def evaluate(job, design, predict, *, track_refits=False):
+    """Use the same assignments, cap, costs and conditional sampling for each study."""
     name, i, (f, x), draw = job
+    compared, methods_full = design.COMPARED, design.METHODS
+    full_pairs, fold_cells = family_sizes(design)
+    candidate = compared[-1]
+    fold_methods = getattr(design, "FOLD_METHODS", compared)
+    fold_pairs = 2 * fold_cells * (len(fold_methods) - 2)
     panel = LABELS[i]
     truth = f.mean()
     bank = defaultdict(lambda: np.zeros(10))
-    folds = schemes(name)
-    methods = METHODS + tuple(m + "_" + s for s in folds for m in COMPARED)
-    comparisons = [(r, "natural") for r in COMPARED[:2]]
+    folds = design.schemes(name)
+    methods = methods_full + tuple(m + "_" + s for s in folds for m in fold_methods)
+    comparisons = [(r, candidate) for r in compared[:2]]
     for scheme in folds:
-        comparisons.extend((r + "_" + scheme, "natural_" + scheme) for r in COMPARED[:2])
+        comparisons.extend(
+            (r + "_" + scheme, m + "_" + scheme) for m in fold_methods[2:] for r in compared[:2]
+        )
     all_errors = defaultdict(list)
     proposals = []
     batches = []
+    movements = defaultdict(lambda: np.zeros(3))
 
     def score(s, t, ids, cols, required=None, batch=None):
         n = PREFIX[t]
@@ -49,7 +62,17 @@ def replay(job):
                 continue
             y = f[ids[mask, :n]]
             fold = {s: refits()[s, name, t, k] for s in folds}
-            points = predictions(y, z[mask, :k], len(f), t, k, fold)
+            points = predict(y, z[mask, :k], len(f), t, k, fold)
+            if track_refits:
+                for scheme in folds:
+                    for m in fold_methods:
+                        base = m if m in compared else candidate
+                        delta = points[m + "_" + scheme][0] - points[base][0]
+                        stats = np.array([len(delta), delta.sum(), delta @ delta])
+                        if required is None:
+                            movements[t, "all", scheme, m] += stats
+                        if ((t, k) in RARE) == (required is not None):
+                            movements[t, k, scheme, m] += stats
             sd = y.std(1, ddof=1).sum()
             for method, (point, mid, h) in points.items():
                 err = point - truth
@@ -71,7 +94,7 @@ def replay(job):
             errors = np.column_stack([points[m][0] - truth for m in methods])
             if required is None:
                 all_errors[t, "all"].append(errors)
-                for m in COMPARED:
+                for m in compared:
                     e = errors[:, methods.index(m)]
                     batches.append(
                         {
@@ -90,9 +113,9 @@ def replay(job):
             if ((t, k) in RARE) == (required is not None):
                 all_errors[t, k].append(errors)
 
-    for s in SEEDS:
+    for s in design.SEEDS:
         for b in range(5):
-            ids, cols = prev.draw(len(f), get_seed(name, s) + 50 + b, 10000)
+            ids, cols = prev.draw(len(f), design.seed(name, s) + 50 + b, 10000)
             for t in PREFIX:
                 score(s, t, ids, cols, batch=b)
     for j, (t, k) in enumerate(RARE):
@@ -114,7 +137,7 @@ def replay(job):
     for (t, k), arrays in all_errors.items():
         data = np.vstack(arrays)
         for r, m in comparisons:
-            count = FULL_PAIRS if m == "natural" else 2 * FOLD_CELLS
+            count = full_pairs if m == candidate else fold_pairs
             for_paired.append(
                 dict(
                     change=name,
@@ -127,8 +150,8 @@ def replay(job):
                 )
             )
     table = []
-    for sample in (*SEEDS, "pooled"):
-        streams = list(SEEDS) if sample == "pooled" else [sample]
+    for sample in (*design.SEEDS, "pooled"):
+        streams = list(design.SEEDS) if sample == "pooled" else [sample]
         for t, n in PREFIX.items():
             for m in methods:
 
@@ -181,38 +204,65 @@ def replay(job):
                             "records": 9 * n + 3 * (boards - n),
                         }
                     )
-    return (
-        [r for r in table if r["method"] in METHODS],
+    outputs = (
+        [r for r in table if r["method"] in methods_full],
         proposals,
         for_paired,
-        [r for r in table if r["method"] not in METHODS],
+        [r for r in table if r["method"] not in methods_full],
         batches,
     )
+
+    if track_refits:
+        shifts = [
+            {
+                "change": name,
+                "panel": panel,
+                "target": t,
+                "stop": k,
+                "scheme": s,
+                "method": m,
+                "trials": int(n),
+                "shift_pp": a / n,
+                "rms_shift_pp": np.sqrt(b / n),
+            }
+            for (t, k, s, m), (n, a, b) in movements.items()
+        ]
+        return (*outputs, shifts)
+    return outputs
 
 
 def run(first, later, workers, draw=None, fast=True):
     if draw is None:
         draw = partial(rare_draws, fast=fast)
+    run_study(first, later, workers, draw, original, matched, replay)
+
+
+def run_study(first, later, workers, draw, design, match, worker, *, track_refits=False):
+    full_pairs, fold_cells = family_sizes(design)
     frames = [prev.prepare(a)[:2] for a in (first, later)]
-    jobs = [(name, i, frame, draw) for name in CHANGES for i, frame in enumerate(matched(frames, name))]
+    jobs = [(name, i, frame, draw) for name in design.CHANGES for i, frame in enumerate(match(frames, name))]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        tables = list(pool.map(replay, jobs))
+        tables = list(pool.map(worker, jobs))
+    extra_keys = ("movements",) if track_refits else ()
+    n_fold = len(getattr(design, "FOLD_METHODS", design.COMPARED))
+    extra_sizes = (fold_cells * n_fold,) if track_refits else ()
     for key, parts, n in zip(
-        ("external", "external_proposals", "pairs", "excluded", "batches"),
+        ("external", "external_proposals", "pairs", "excluded", "batches", *extra_keys),
         zip(*tables, strict=True),
         (
-            len(jobs) * 3 * 16 * len(METHODS),
+            len(jobs) * 3 * 16 * len(design.METHODS),
             len(jobs) * 10,
-            FULL_PAIRS + 2 * FOLD_CELLS,
-            FOLD_CELLS * 3 * len(COMPARED),
+            full_pairs + 2 * fold_cells * (n_fold - 2),
+            fold_cells * 3 * n_fold,
             None,
+            *extra_sizes,
         ),
         strict=True,
     ):
         rows = [row for block in parts for row in block]
         if n is not None and len(rows) != n:
             raise ValueError(f"Incomplete {key}")
-        write(key, rows)
+        design.write(key, rows)
 
 
 if __name__ == "__main__":

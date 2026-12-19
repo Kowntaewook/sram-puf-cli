@@ -158,12 +158,12 @@ def aggregate(rows, individual=False):
                     )
 
 
-def exclusion(rows):
+def exclusion(rows, refits=REFITS, double=DOUBLE):
     for sample in SAMPLES:
         cells = external_cells(rows, sample)
         for scheme, methods, names in (
-            ("refit", REFITS, KNOWN),
-            ("double", DOUBLE, tuple(c for c in KNOWN if c != "middle20")),
+            ("refit", refits, KNOWN),
+            ("double", double, tuple(c for c in KNOWN if c != "middle20")),
         ):
             for change in ("all", *names):
                 bank = {k: b for k, b in cells.items() if k[0] in names and change in ("all", k[0])}
@@ -233,10 +233,12 @@ def diagnosis(rows):
         )
 
 
-def stops(rows, scope, methods, n):
+def stops(rows, scope, methods, n, *, compositions=None):
     from residual48_study import lower
 
-    family = 3 * n if scope in ("refits", "double") else 2664 + 24 * len(CHANGES)
+    if compositions is None:
+        compositions = len(CHANGES)
+    family = 3 * n if scope in ("refits", "double") else 2664 + 24 * compositions
     for sample in SAMPLES:
         for method in methods:
             cells = [
@@ -258,10 +260,10 @@ def stops(rows, scope, methods, n):
                 )
 
 
-def uncertainty(rows):
+def uncertainty(rows, *, cohorts=COHORTS, compared=COMPARED, seeds=SEEDS):
     # Drop a matched block across all targets and windows. MCSE refers to simulation noise.
     by_block = defaultdict(list)
-    labels = {(s, i) for s in SEEDS for i in range(5)}
+    labels = {(s, i) for s in seeds for i in range(5)}
     for r in rows:
         by_block[r["change"], r["panel"], r["target"], r["method"], r["sample"], r["batch"]].append(r)
     keys = {(c, p, t) for c, p, t, *_ in by_block}
@@ -274,15 +276,15 @@ def uncertainty(rows):
         return abs(sum(r["error_sum"] for r in values) / n), sqrt(sum(r["squares"] for r in values) / n)
 
     for cohort in ("established", "challenge", "combined"):
-        cells = sorted(k for k in keys if k[0] in COHORTS[cohort])
-        for ref in COMPARED[:2]:
+        cells = sorted(k for k in keys if k[0] in cohorts[cohort])
+        for ref in compared[:2]:
             pairs = []
             for omitted in [None, *sorted(labels)]:
                 diffs = [
                     [
                         a - b
                         for a, b in zip(
-                            estimate(k, "natural", omitted), estimate(k, ref, omitted), strict=True
+                            estimate(k, compared[-1], omitted), estimate(k, ref, omitted), strict=True
                         )
                     ]
                     for k in cells
@@ -293,7 +295,7 @@ def uncertainty(rows):
                 se = sqrt((len(rest) - 1) / len(rest) * sum((x - mean) ** 2 for x in rest))
                 yield {
                     "cohort": cohort,
-                    "method": "natural",
+                    "method": compared[-1],
                     "reference": ref,
                     "metric": metric,
                     "cells": len(cells),
