@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Chip composition](docs/en/shift48.md) · [Bias at rare stops](docs/en/response48.md) · [Correction strength](docs/en/joint48.md) · [Narrower intervals and external estimation errors](docs/en/taper48.md) · [Bias, variance and asymmetric intervals after stopping](docs/en/margin48.md) · [Automatic choice of the final correction](docs/en/select48.md) · [Results](results/select48/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Chip composition](docs/en/shift48.md) · [Bias at rare stops](docs/en/response48.md) · [Correction strength](docs/en/joint48.md) · [Narrower intervals and external estimation errors](docs/en/taper48.md) · [Bias, variance and asymmetric intervals after stopping](docs/en/margin48.md) · [Automatic choice of the final correction](docs/en/select48.md) · [Composition holdouts and signed corrections](docs/en/shrink48.md) · [Results](results/shrink48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,11 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/shrink48.py --view aggregate --group focus9
+python3 src/shrink48.py --view fold_summary --change all
+python3 src/shrink48.py --view sensitivity --change all
+python3 src/shrink48.py --view external_stops --method shrink
+python3 src/shrink48.py --view stops --method shrink
 python3 src/select48.py --view aggregate --group loss35
 python3 src/select48.py --view aggregate --cohort previous
 python3 src/select48.py --view breakdown --group loss35 --reference taper --stop 36
@@ -92,6 +97,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Composition holdouts and signed corrections](docs/en/shrink48.md)
+
+**All nine earlier losses at 0.2 pp and 36 chips improved on both metrics.** Against select, mean absolute bias fell 10.91% and mean RMSE fell 4.85% in those cells. The 192 leave-one-composition-out comparisons improved by 2.35% and 0.95%. All 3,216 exact cells reached 95% observed coverage without changing the cost or width. The maximum remained 48 chips.
+
+The new CLI is experimental. Both errors rose in 158 of 552 external cells. Removing the middle20 fold from the summary reversed the average bias gain in the exclusion study. The same chips were reassigned. See the [paired results](results/shrink48/pairs.csv) and [repeat](results/shrink48/repeat.csv).
+
+### Previous automatic selection study
 
 [Automatic choice of the final correction](docs/en/select48.md)
 

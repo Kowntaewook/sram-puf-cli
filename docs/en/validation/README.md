@@ -89,3 +89,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [External estimates and asymmetric interval calibration](MARGIN48_EXTERNAL.md)
 - [Comparing correction policies and 35 losses](SELECT48_PLAN.md)
 - [Frozen correction decisions from observed scores](SELECT48_POLICY.md)
+- [Plan for composition holdouts and 36-chip losses](SHRINK48_PLAN.md)
+- [Signed residual policy and comparison groups](SHRINK48_POLICY.md)

@@ -89,3 +89,5 @@
 - [외부 점추정과 비대칭 구간의 고정 계획](MARGIN48_EXTERNAL.md)
 - [보정 적용 여부와 35개 열세 검증](SELECT48_PLAN.md)
 - [점수 기반 보정 선택 규칙 고정](SELECT48_POLICY.md)
+- [칩 구성 제외와 36대 열세 검증 계획](SHRINK48_PLAN.md)
+- [보정 방향 조절과 비교 기준 고정](SHRINK48_POLICY.md)
