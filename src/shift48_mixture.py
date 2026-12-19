@@ -21,14 +21,19 @@ def matched(frames, labels, change):
     # Always remove the same chip IDs in the two windows.
     f = frames[0][0]
     eligible = {
+        'mixed20': (f < 1) | ((f >= 6) & (f < 9)),
         'random20': np.ones(len(f), bool),
         'low20': f < 1,
         'middle20': (f >= 1) & (f < 3),
         'upper20': (f >= 6) & (f < 9),
     }[change]
-    rng = np.random.default_rng(20302191 + rule.CHANGES.index(change))
+    rng = np.random.default_rng(20302191 + rule.FOLLOW.index(change))
     keep = np.ones(len(f), bool)
-    keep[rng.choice(np.flatnonzero(eligible), 20, replace=False)] = False
+    if change == 'mixed20':
+        for band in (f < 1, (f >= 6) & (f < 9)):
+            keep[rng.choice(np.flatnonzero(band), 10, replace=False)] = False
+    else:
+        keep[rng.choice(np.flatnonzero(eligible), 20, replace=False)] = False
     for scores, x in frames:
         yield (scores[keep], x[keep]), np.bincount(labels[keep])
 
@@ -52,7 +57,15 @@ def extra(y, z, total, t, k):
     yield 'mix', point, point, np.full(len(y), rule.radius(total, t, k))
 
 
-def run(path, workers):
+def followup(y, z, total, t, k):
+    yield from extra(y, z, total, t, k)
+    obs, terms = observed(y, z, t, k)
+    terms = rule.extended(terms, ((obs >= 6) & (obs < 9)).mean(1), t, k)
+    point = np.clip(rule.estimate(terms, rule.TILT), obs.min(1), obs.max(1))
+    yield 'tilt', point, point, np.full(len(y), rule.radius(total, t, k))
+
+
+def run(path, workers, follow=False):
     replay.prev.verify()
     audit, first, later = replay.prev.authentimem(path)
     makers = [r['maker'] for r in audit]
@@ -61,7 +74,8 @@ def run(path, workers):
     labels = np.repeat(np.unique(makers, return_inverse=True)[1], [r['devices'] for r in audit])
     frames = [replay.prev.prepare(a)[:2] for a in (first, later)]
     tables = defaultdict(list)
-    for j, name in enumerate(rule.CHANGES):
+    base_seed = 20302311 if follow else 20301911
+    for j, name in enumerate(rule.FOLLOW if follow else rule.CHANGES):
         data, inventory = zip(*matched(frames, labels, name), strict=True)
 
         def save(key, rows, name=name, data=data):
@@ -69,20 +83,21 @@ def run(path, workers):
             tables[key].extend(dict(change=name, total=sizes[r['panel']], **r) for r in rows)
 
         plan = SimpleNamespace(
-            seeds={'fresh': 20301911 + 20 * j, 'confirm': 20301921 + 20 * j},
-            methods=('partial', 'partial_stop', 'mix'),
-            extra=extra,
+            seeds={'fresh': base_seed + 20 * j, 'confirm': base_seed + 10 + 20 * j},
+            methods=('partial', 'partial_stop', 'mix') + (('tilt',) if follow else ()),
+            extra=followup if follow else extra,
             write=save,
         )
         replay.replay(data, inventory, workers, 'adaptive', plan, batches=5, count=3000)
         print('Scored', name, flush=True)
     for key, rows in tables.items():
-        write(key.replace('external', 'mixture'), rows)
+        write(key.replace('external', 'followup' if follow else 'mixture'), rows)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--follow', action='store_true')
     args = parser.parse_args()
-    run(args.data, args.workers)
+    run(args.data, args.workers, args.follow)
