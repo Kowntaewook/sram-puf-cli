@@ -6,7 +6,136 @@ import center48
 import shift48_external as previous
 from strata48_method import PREFIX, summarize
 
-CHOICES = ('partial', 'tilt_free', 'response')
+CHOICES = ('partial', 'tilt_free', 'response', 'stable')
+NEW = ('low10_middle10', 'middle15_upper5')
+RESIDUAL = (
+    0.9475863,
+    -0.1311358,
+    -0.3923497,
+    -0.4952185,
+    -0.0166542,
+    -0.9346738,
+    0.8204876,
+    0.1751484,
+    -0.1456015,
+    0.0626885,
+    -0.1139537,
+    -0.7142608,
+    0.1038177,
+    -0.1798382,
+    -0.0619965,
+    -1.3076176,
+    0.2602742,
+    0.5015223,
+    -0.1395395,
+    -0.8938685,
+    -0.3181821,
+    0.4631809,
+    -0.0782696,
+    0.2691722,
+    0.1214548,
+    0.235831,
+    0.0351308,
+    0.581057,
+    -0.0616046,
+    0.8293159,
+    -0.0549142,
+    -1.29026,
+    1.0308754,
+    -0.1651914,
+    -0.734693,
+    0.1774676,
+    0.7884064,
+    0.4302051,
+    0.1838787,
+    -0.3004089,
+    -0.0080871,
+    -0.0917401,
+    -0.0300696,
+    -0.1024826,
+    0.0095387,
+    0.4925398,
+    0.139635,
+    -0.2998186,
+    -0.7637351,
+    0.1268196,
+    -0.4145586,
+    0.1018932,
+    0.171264,
+    0.1422141,
+    -0.1424725,
+    0.1699456,
+    0.0230182,
+    -0.2360213,
+    0.0374621,
+    0.3796303,
+    0.1319981,
+    -0.070941,
+    -0.3926303,
+    0.4719763,
+    0.5721025,
+    -0.1959964,
+    0.2778941,
+    -0.4256728,
+    -0.3366454,
+    0.0630284,
+    0.0630284,
+    -0.0060152,
+    0.1391549,
+    0.1302336,
+    0.6543137,
+    -0.4458644,
+    -0.4121432,
+    -0.3044014,
+    0.0805772,
+    0.0097298,
+    0.0223724,
+    0.0055987,
+    0.0532665,
+    0.2486354,
+    0.8005499,
+    0.4847624,
+    -0.8101555,
+    -0.035969,
+    -0.2823752,
+    -0.2491712,
+    0.1600414,
+    0.0836233,
+    -0.3934893,
+    -0.3597499,
+    0.009327,
+    0.5943449,
+    -0.6150364,
+    0.5430446,
+    0.611578,
+    -0.0455025,
+    -0.0949184,
+    -0.0107058,
+    -0.0046903,
+    -0.4596724,
+    -0.3275124,
+    0.1343085,
+    -0.0772758,
+    -0.5962585,
+    -0.115704,
+    0.1144842,
+    0.2424516,
+    -0.1033474,
+    -0.2050014,
+    0.1307816,
+    0.1816767,
+    -0.1031463,
+    -0.3696616,
+    0.4167889,
+    -0.243221,
+    -0.1232571,
+    0.0089936,
+    0.0617706,
+    -0.0266638,
+    -0.0373016,
+    -0.0405215,
+    1.1004895,
+)
 HELD = ('low15_upper5', 'low5_upper15', 'middle10_upper10')
 CHANGES = (*previous.FOLLOW, *HELD)
 WEIGHTS = (
@@ -205,7 +334,7 @@ def basis(mean, low, mid, upper, high, tail, after, spread, t, k):
 def calculate(data, total, target, stop, method):
     if method not in CHOICES:
         raise ValueError('Choose a registered method before sampling.')
-    if method != 'response':
+    if method in ('partial', 'tilt_free'):
         return previous.calculate(data, total, target, stop, method)
     result = center48.calculate(data, total, target, stop)
     y = [fmean(r['pairs_pct']) for r in data['prefix']]
@@ -224,7 +353,16 @@ def calculate(data, total, target, stop, method):
         target,
         stop,
     )
-    center = min(100.0, max(0.0, sum(a * b for a, b in zip(x, WEIGHTS, strict=True))))
+    weights = RESIDUAL if method == 'stable' else WEIGHTS
+    point = sum(a * b for a, b in zip(x, weights, strict=True))
+    if method == 'stable':
+        terms = previous.features(
+            fmean(obs), low, fmean(v >= 9 for v in y), fmean(v < 3 for v in obs), after, target, stop
+        )
+        point += previous.estimate(
+            previous.extended(terms, fmean(6 <= v < 9 for v in obs), target, stop), previous.TILT
+        )
+    center = min(100.0, max(0.0, point))
     h = previous.radius(total, target, stop)
     result.update(
         summarize(center, center - h, center + h),

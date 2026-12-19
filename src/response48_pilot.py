@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import minimize
 
 import shift48_report as prior
-from response48_external import WEIGHTS, basis
+from response48_external import RESIDUAL, WEIGHTS, basis
 from shift48_external import FOLLOW, PREFIX, TILT, estimate, extended
 from shift48_mixture import matched as frames_after
 from shift48_mixture import observed
@@ -174,21 +174,91 @@ def sample(job):
     return [(moment(y, z, t, k, m), p) for (_, t, k), y, z, m, p in pilot(job)]
 
 
-def fit(first, later, workers):
+def stabilize(q, p, reg=0.02, price=10.0, protect=220000.0, aim=0.016):
+    a, b = archive()
+    loss = (abs(b) > abs(a)).all(1)
+    win = (abs(b) < abs(a)).all(1)
+    d = q.shape[1] - 2
+    gram = q[:, :d, :d]
+    cross = q[:, :d, -2] - q[:, :d, -1]
+    start = q[:, 0, -2] - q[:, 0, -1]
+    initial = q[:, -2, -2] + q[:, -1, -1] - 2 * q[:, -2, -1]
+    rm = np.sqrt(initial)
+    mean = gram[:, 0, :]
+    frame = np.repeat(np.arange(len(FOLLOW)), 24)
+    stop = np.tile([24, 36, 48], len(q) // 3)
+    wt = 0.6 + 1.5 * p
+    norm = (gram * wt[:, None, None]).sum(0) + mean.T @ mean + reg * np.eye(d)
+    trans = np.linalg.inv(np.linalg.cholesky(norm))
+
+    def group(mask):
+        return mask / mask.sum()
+
+    composition = np.array([group(frame == i) for i in range(len(FOLLOW))])
+    groups = np.vstack((composition, group(win), *(group(stop == k) for k in (24, 36, 48))))
+    margins = np.array([0.001, 0.002, 0.001, 0.001, 0.001, 0.001, 0.016, 0.001, 0.0014, 0.001, 0.001, 0.001])
+    thresholds = groups @ np.column_stack((abs(start), rm)) - np.column_stack(
+        (margins, np.minimum(margins, 0.002))
+    )
+
+    def fn(z):
+        u = trans.T @ z
+        step = gram @ u
+        B = start + mean @ u
+        M = initial + ((step + 2 * cross) * u).sum(1)
+        R = np.sqrt(np.maximum(M, 1e-9))
+        A = np.sqrt(B * B + 1e-6)
+        cost = wt @ M + 0.4 * (B @ B) + reg * (u @ u)
+        gm = wt.copy()
+        gb = 0.8 * B
+        # Keep the ordinary mean bias and RMSE small.
+        obs = (p * B).reshape(-1, 3).sum(1)
+        ordinary = np.sqrt((p * M).reshape(-1, 3).sum(1))
+        base = np.sqrt((p * initial).reshape(-1, 3).sum(1))
+        cost += 4 * (obs @ obs)
+        gb += 8 * p * np.repeat(obs, 3)
+        over = max(0.0, ordinary.mean() - base.mean() + 0.002)
+        cost += protect * over**2
+        gm += protect * over * p * np.repeat(1 / ordinary, 3) / len(ordinary)
+        current = np.column_stack((A, R))
+        dif = current - np.column_stack((abs(start), rm))
+        pos = np.maximum(dif, 0)
+        cost += price * (pos**2).sum()
+        grad = 2 * price * pos
+        gap = np.maximum(groups @ current - thresholds, 0)
+        cost += protect * (gap**2).sum()
+        grad += 2 * protect * (groups.T @ gap)
+        pos = np.maximum(dif + aim, 0) * loss[:, None]
+        cost += 1200 * (pos**2).sum()
+        grad += 2400 * pos
+        for delta, scale in ((dif, 1500), (current - abs(a), 400)):
+            worst = np.maximum(np.min(delta, axis=1) + 0.003, 0)
+            cost += scale * (worst @ worst)
+            grad[np.arange(len(q)), delta.argmin(1)] += 2 * scale * worst
+        gb += grad[:, 0] * B / A
+        gm += grad[:, 1] * 0.5 / R
+        return cost, trans @ (2 * (gm @ (step + cross)) + gb @ mean + 2 * reg * u)
+
+    result = minimize(fn, np.zeros(d), jac=True, method='L-BFGS-B', options={'maxiter': 1200, 'ftol': 1e-11})
+    return (trans.T @ result.x).round(7)
+
+
+def fit(first, later, workers, *, stable=False):
     jobs = [(i, *f) for i, f in enumerate(framesets(first, later))]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         samples = list(pool.map(sample, jobs))
     q, p = zip(*(row for part in samples for row in part), strict=True)
-    return train(np.array(q), np.array(p))
+    return (stabilize if stable else train)(np.array(q), np.array(p))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--data', type=Path, required=True)
+    parser.add_argument('--stable', action='store_true')
     args = parser.parse_args()
     prev.verify()
     _, first, later = prev.authentimem(args.data)
-    coeff = fit(first, later, args.workers)
-    np.testing.assert_allclose(coeff, WEIGHTS, rtol=0.0, atol=1.0e-7)
+    coeff = fit(first, later, args.workers, stable=args.stable)
+    np.testing.assert_allclose(coeff, RESIDUAL if args.stable else WEIGHTS, rtol=0.0, atol=1.0e-7)
     print("Reproduced external terms", len(coeff))
