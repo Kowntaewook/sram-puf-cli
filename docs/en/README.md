@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Bias, variance and asymmetric intervals after stopping](margin48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Automatic choice of the final correction](select48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -68,3 +68,4 @@ For the latest comparison, start with [Bias, variance and asymmetric intervals a
 - [Bias and RMSE after reducing the correction](joint48.md)
 - [Narrower intervals and external estimation errors](taper48.md)
 - [Bias, variance and asymmetric intervals after stopping](margin48.md)
+- [Automatic choice of the final correction](select48.md)

@@ -87,3 +87,5 @@
 - [외부 오차 보정과 구간 폭 결정](TAPER48_EXTERNAL.md)
 - [종료 대수와 기존 열세 55개 검증](MARGIN48_PLAN.md)
 - [외부 점추정과 비대칭 구간의 고정 계획](MARGIN48_EXTERNAL.md)
+- [보정 적용 여부와 35개 열세 검증](SELECT48_PLAN.md)
+- [점수 기반 보정 선택 규칙 고정](SELECT48_POLICY.md)

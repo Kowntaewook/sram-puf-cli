@@ -87,3 +87,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [External error correction and interval calibration](TAPER48_EXTERNAL.md)
 - [Stops and 55 historical losses](MARGIN48_PLAN.md)
 - [External estimates and asymmetric interval calibration](MARGIN48_EXTERNAL.md)
+- [Comparing correction policies and 35 losses](SELECT48_PLAN.md)
+- [Frozen correction decisions from observed scores](SELECT48_POLICY.md)
