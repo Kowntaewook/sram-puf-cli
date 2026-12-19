@@ -7,7 +7,7 @@ import numpy as np
 
 from margin48_batch import inputs
 from pool48_design import CELLS, COHORTS, OUT
-from pool48_external import adjustment, parameters
+from pool48_external import adjustment, guarded, parameters
 from select48_external import decision, prior
 from shrink48_external import anchor, residual
 from shrink48_external import parameters as previous
@@ -39,7 +39,7 @@ def refits():
     return result
 
 
-def predictions(y, z, total, t, k, fold=None):
+def predictions(y, z, total, t, k, fold=None, guard=False):
     x, b = inputs(y, z, total, t, k)
     taper, joint, stable = (b[m][0] for m in ("taper", "joint", "stable"))
     off, r, _, u = prior.parameters()[t, k]
@@ -71,4 +71,8 @@ def predictions(y, z, total, t, k, fold=None):
         add("shrink_" + scheme, base + residual(shrink, *args))
         add("pool_" + scheme, fixed + residual(new, *args))
         methods.extend(m + "_" + scheme for m in CONTROLS)
+    if guard:
+        for suffix in ("", *("_" + s for s in (fold or {}))):
+            add("guard" + suffix, guarded(t, k, taper, b["shrink" + suffix][0], b["pool" + suffix][0]))
+            methods.append("guard" + suffix)
     return {m: b[m] for m in methods}

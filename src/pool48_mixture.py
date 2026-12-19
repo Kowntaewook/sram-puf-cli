@@ -19,16 +19,23 @@ from taper48_pairs import paired
 FOLD_CELLS = sum(len(schemes(name)) * 24 for name in CHANGES)
 
 
+def protocol(guard):
+    if guard:
+        return "guard", METHODS + ("guard",), CONTROLS + ("guard",), ("taper", "select", "shrink", "pool")
+    return "pool", METHODS, CONTROLS, REFERENCES
+
+
 def replay(job):
-    name, i, (f, x), draw = job
+    name, i, (f, x), draw, guard = job
+    candidate, full, controls, references = protocol(guard)
     panel = LABELS[i]
     truth = f.mean()
     bank = defaultdict(lambda: np.zeros(10))
     folds = schemes(name)
-    methods = METHODS + tuple(m + "_" + s for s in folds for m in CONTROLS)
-    comparisons = [(r, "pool") for r in REFERENCES]
+    methods = full + tuple(m + "_" + s for s in folds for m in controls)
+    comparisons = [(r, candidate) for r in references]
     for scheme in folds:
-        comparisons.extend((r + "_" + scheme, "pool_" + scheme) for r in ("select", "shrink"))
+        comparisons.extend((r + "_" + scheme, candidate + "_" + scheme) for r in ("select", "shrink"))
     all_errors = defaultdict(list)
     proposals = []
 
@@ -47,7 +54,7 @@ def replay(job):
                 continue
             y = f[ids[mask, :n]]
             fold = {s: refits()[s, name, t, k] for s in folds}
-            points = predictions(y, z[mask, :k], len(f), t, k, fold)
+            points = predictions(y, z[mask, :k], len(f), t, k, fold, guard)
             sd = y.std(1, ddof=1).sum()
             for method, (point, mid, h) in points.items():
                 err = point - truth
@@ -72,7 +79,7 @@ def replay(job):
 
     for s in SEEDS:
         for b in range(5):
-            ids, cols = prev.draw(len(f), get_seed(name, s) + 50 + b, 10000)
+            ids, cols = prev.draw(len(f), get_seed(name, s, guard) + 50 + b, 10000)
             for t in PREFIX:
                 score(s, t, ids, cols)
     for j, (t, k) in enumerate(RARE):
@@ -94,7 +101,7 @@ def replay(job):
     for (t, k), arrays in all_errors.items():
         data = np.vstack(arrays)
         for r, m in comparisons:
-            count = len(CHANGES) * 24 * len(REFERENCES) if m == "pool" else 2 * FOLD_CELLS
+            count = len(CHANGES) * 24 * len(references) if m == candidate else 2 * FOLD_CELLS
             for_paired.append(
                 dict(
                     change=name,
@@ -162,33 +169,38 @@ def replay(job):
                         }
                     )
     return (
-        [r for r in table if r["method"] in METHODS],
+        [r for r in table if r["method"] in full],
         proposals,
         for_paired,
-        [r for r in table if r["method"] not in METHODS],
+        [r for r in table if r["method"] not in full],
     )
 
 
-def run(first, later, workers, draw=rare_draws):
+def run(first, later, workers, draw=None, guard=False, fast=True):
+    _, full, controls, references = protocol(guard)
+    if draw is None:
+        draw = partial(rare_draws, fast=fast, guard=guard)
     frames = [prev.prepare(a)[:2] for a in (first, later)]
-    jobs = [(name, i, frame, draw) for name in CHANGES for i, frame in enumerate(matched(frames, name))]
+    jobs = [
+        (name, i, frame, draw, guard) for name in CHANGES for i, frame in enumerate(matched(frames, name))
+    ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         tables = list(pool.map(replay, jobs))
     for key, parts, n in zip(
         ("external", "external_proposals", "pairs", "excluded"),
         zip(*tables, strict=True),
         (
-            len(jobs) * 3 * 16 * len(METHODS),
+            len(jobs) * 3 * 16 * len(full),
             len(jobs) * 10,
-            len(jobs) * 12 * len(REFERENCES) + 2 * FOLD_CELLS,
-            FOLD_CELLS * 4 * len(CONTROLS),
+            len(jobs) * 12 * len(references) + 2 * FOLD_CELLS,
+            FOLD_CELLS * 4 * len(controls),
         ),
         strict=True,
     ):
         rows = [row for block in parts for row in block]
         if len(rows) != n:
             raise ValueError(f"Incomplete {key}")
-        write(key, rows)
+        write(("guard_" if guard else "") + key, rows)
 
 
 if __name__ == "__main__":
@@ -196,7 +208,8 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--portable", action="store_true")
+    parser.add_argument("--guard", action="store_true")
     args = parser.parse_args()
     prev.verify()
     _, first, later = prev.authentimem(args.data)
-    run(first, later, args.workers, partial(rare_draws, fast=not args.portable))
+    run(first, later, args.workers, guard=args.guard, fast=not args.portable)

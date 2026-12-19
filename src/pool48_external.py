@@ -40,7 +40,20 @@ def parameters():
     return result
 
 
-def calculate(data, total, target, stop):
+def guarded(t, k, taper, shrink, pool):
+    """Second frozen rule. All inputs are clipped estimates from the same measurements."""
+    centered = taper - 3.7
+    if k == 48 or (t, k) == (0.5, 36):
+        return shrink + 0.8 * (pool - shrink) + 0.002 - 0.013 * centered
+    if (t, k) == (0.2, 36):
+        return pool + 0.002
+    if k == 24 and t == 0.2:
+        return shrink + 0.25 * (pool - shrink) + 0.005 * centered
+    weight = 0.7 if (t, k) == (0.3, 24) else 1.0
+    return shrink + weight * (pool - shrink) + 0.012 * centered
+
+
+def calculate(data, total, target, stop, guard=False):
     args = data, total, target, stop
     result = prior.calculate(*args)
     margin = result["verification_pct"]
@@ -64,11 +77,17 @@ def calculate(data, total, target, stop):
         fmean(obs) - 3.7,
     )
     point = min(100.0, max(0.0, base + delta + residual(parameters()[target, stop], *candidates)))
+    if guard:
+        from shrink48_external import parameters as previous
+
+        old = min(100.0, max(0.0, base + residual(previous()[target, stop], *candidates)))
+        result.update(shrink_pct=old, pool_pct=point)
+        point = min(100.0, max(0.0, guarded(target, stop, taper, old, point)))
     offset, h, _, _ = prior.parameters()[target, stop]
     mid = point + offset
     result.update(
         summarize(point, mid - h, mid + h),
-        method="pool",
+        method="guard" if guard else "pool",
         shared_change_pp=delta,
         conditional_center_pct=mid,
         anchor_pct=base,

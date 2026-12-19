@@ -10,5 +10,9 @@ SEEDS = {"fresh": 20805011, "confirm": 20805021}
 CELLS = prior.CELLS
 
 
-def seed(name, sample):
-    return (SEEDS[sample] + CHANGES.index(name) * 20) * 100
+GUARD_SEEDS = {"fresh": 20905011, "confirm": 20905021}
+
+
+def seed(name, sample, guard=False):
+    seeds = GUARD_SEEDS if guard else SEEDS
+    return (seeds[sample] + CHANGES.index(name) * 20) * 100

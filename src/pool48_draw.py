@@ -24,12 +24,12 @@ def matched(frames, name):
         yield scores[keep], x[keep]
 
 
-def rare_draws(name, i, x, j, fast=True):
+def rare_draws(name, i, x, j, fast=True, guard=False):
     from margin48_inverse import invert
 
     t, k = RARE[j]
     plan = setup(x, t, k)
     for sample in SEEDS:
-        key = seed(name, sample) + 10 * i + j
+        key = seed(name, sample, guard) + 10 * i + j
         ids, cols, proposals = conditional(x, t, k, key, 3000, plan, inverse=invert if fast else None)
         yield sample, key, ids, cols, proposals
