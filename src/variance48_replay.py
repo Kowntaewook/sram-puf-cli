@@ -10,7 +10,7 @@ import variance48_external as rule
 from variance48_study import write
 
 
-def extra(y, z, total, t, k):
+def extra(y, z, total, t, k, followup=False):
     """Only the reached triples, original reservation means and plan are visible."""
     n = rule.PREFIX[t]
     obs = np.column_stack((y, z[:, n:]))
@@ -32,6 +32,8 @@ def extra(y, z, total, t, k):
         t,
         k,
     ):
+        if name == "partial" and not followup:
+            continue
         h = np.full(len(y), half)
         yield name, point, point + offset, h
         yield name + '_stop', point + offset, point + offset, h
@@ -81,7 +83,7 @@ def stress(frames):
 
 class Anonymous:
     seeds = dict(fresh=20301611, confirm=20301621)
-    methods = tuple(m + s for m in rule.CHOICES for s in ('', '_stop'))
+    methods = tuple(m + s for m in ('shape', 'bands') for s in ('', '_stop'))
     extra = staticmethod(extra)
     stress = staticmethod(stress)
     write = staticmethod(write)

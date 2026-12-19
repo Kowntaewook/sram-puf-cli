@@ -9,7 +9,7 @@ from strata48_method import PREFIX, summarize
 
 # Frozen anonymous score frequencies from the first historical window.
 FREQUENCIES = (80 / 345, 91 / 345, 9 / 345)
-CHOICES = ('shape', 'bands')
+CHOICES = ('shape', 'bands', 'partial')
 
 
 def estimates(mean, delta, sd, skew, low, middle, high, quiet, total, t, k):
@@ -25,12 +25,16 @@ def estimates(mean, delta, sd, skew, low, middle, high, quiet, total, t, k):
     a, b, c = FREQUENCIES
     bands = mean + 0.15 * delta + 2.4 * (low - a) + 3.45 * (low + middle - a - b) - 5.5 * (high - c)
     shift = min(0.36, 0.30 * deficit) * min(1, k / n) - 0.10 * final
-    yield 'bands', bands, shift, 2.70 * unit + 0.055 * min(1, deficit)
+    half = 2.70 * unit + 0.055 * min(1, deficit)
+    yield 'bands', bands, shift, half
+    # Exploratory follow-up. Remove the control for the lowest band after the mixture stress.
+    partial = mean + 0.15 * delta + 3.45 * (low + middle - a - b) - 5.5 * (high - c)
+    yield 'partial', partial, 0.25 * shift, half + 0.27
 
 
 def calculate(data, total, target, stop, method):
     if method not in CHOICES:
-        raise ValueError('Select shape or bands before sampling.')
+        raise ValueError('Select shape, bands or partial before sampling.')
     out = center48.calculate(data, total, target, stop)
     rows = data['prefix']
     y = [fmean(r['pairs_pct']) for r in rows]
@@ -68,7 +72,7 @@ def calculate(data, total, target, stop, method):
         conditional_center_pct=mid,
         interval_shift_pp=offset,
         permutation_change_pp=delta,
-        calibration='historical_score_frequencies' if method == 'bands' else 'sample_moments',
+        calibration='historical_score_frequencies' if method != 'shape' else 'sample_moments',
         requires_manufacturer=False,
     )
     return out

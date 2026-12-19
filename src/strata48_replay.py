@@ -138,13 +138,13 @@ def evaluate(f, triples, sizes, ids, cols, t, required=None, width='base', extra
 
 
 def rare_job(args):
-    label, f, x, sizes, i, t, k, j, width, seeds, extra = args
+    label, f, x, sizes, i, t, k, j, width, seeds, extra, count = args
     seed = seeds[label] * 100 + 10 * i + j
-    ids, cols, proposed = conditional(x, t, k, seed, COUNT)
+    ids, cols, proposed = conditional(x, t, k, seed, count)
     return (i, label, t, k, seed, proposed, list(evaluate(f, x, sizes, ids, cols, t, k, width, extra)))
 
 
-def replay(frames, sizes, workers, width='base', study=None):
+def replay(frames, sizes, workers, width='base', study=None, *, batches=10, count=COUNT):
     seeds, prefix = MODES[width] if study is None else (study.seeds, '')
     save = write if study is None else study.write
     extra = None if study is None else study.extra
@@ -156,7 +156,7 @@ def replay(frames, sizes, workers, width='base', study=None):
 
     bank = defaultdict(bucket)
     jobs = [
-        (s, f, x, sizes, i, t, k, j, width, seeds, extra)
+        (s, f, x, sizes[i] if isinstance(sizes, tuple) else sizes, i, t, k, j, width, seeds, extra, count)
         for j, (t, k) in enumerate(RARE)
         for i, (f, x) in enumerate(frames)
         for s in seeds
@@ -165,20 +165,21 @@ def replay(frames, sizes, workers, width='base', study=None):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         tails = pool.map(rare_job, jobs)
         for i, (f, x) in enumerate(frames):
+            totals = sizes[i] if isinstance(sizes, tuple) else sizes
             for s, seed in seeds.items():
-                for j in range(10):
+                for j in range(batches):
                     ids, cols = prev.draw(len(f), seed * 100 + 50 + j, 10000)
                     for t in PREFIX:
-                        for k, m, values in evaluate(f, x, sizes, ids, cols, t, width=width, extra=extra):
+                        for k, m, values in evaluate(f, x, totals, ids, cols, t, width=width, extra=extra):
                             bank[i, s, t, k, m, 'ordinary'] += values
         for i, s, t, k, seed, proposed, rows in tails:
             proposals.append(
                 dict(
-                    panel=LABELS[i], sample=s, target=t, stop=k, seed=seed, proposals=proposed, accepted=COUNT
+                    panel=LABELS[i], sample=s, target=t, stop=k, seed=seed, proposals=proposed, accepted=count
                 )
             )
             for stop, m, values in rows:
-                if k != stop or values[0] != COUNT:
+                if k != stop or values[0] != count:
                     raise ValueError('Incomplete rare sample.')
                 bank[i, s, t, k, m, 'conditional'] += values
     save(prefix + 'external_proposals', proposals)
@@ -196,7 +197,7 @@ def replay(frames, sizes, workers, width='base', study=None):
 
                     regular = [get(k, 'ordinary') for k in (24, 36, 48)]
                     size = sum(v[0] for v in regular)
-                    if size != len(streams) * 100000:
+                    if size != len(streams) * batches * 10000:
                         raise ValueError('Incomplete ordinary sample.')
                     counts = [int(v[0]) for v in regular]
                     for k in ('all', 24, 36, 48):
