@@ -1,4 +1,5 @@
 """Prespecified compositions and assignment streams. No scoring code."""
+
 import robust48_follow as prior
 
 ADDED = {
@@ -52,3 +53,8 @@ def rare_draws(name, i, x, j, fast=True):
         key = seed(name, sample) + 10 * i + j
         ids, cols, proposals = conditional(x, t, k, key, 3000, plan, inverse=invert if fast else None)
         yield sample, key, ids, cols, proposals
+
+
+COMPARED = ("guard", "robust", "range")
+FOLD_METHODS = (*COMPARED, "natural")
+METHODS = (*FOLD_METHODS, "uncapped", "point_only", "width_only", "recentered")
