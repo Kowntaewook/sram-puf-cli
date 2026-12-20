@@ -1,6 +1,6 @@
 # SRAM PUF reliability under a measurement budget
 
-[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Chip composition](docs/en/shift48.md) · [Bias at rare stops](docs/en/response48.md) · [Correction strength](docs/en/joint48.md) · [Narrower intervals and external estimation errors](docs/en/taper48.md) · [Bias, variance and asymmetric intervals after stopping](docs/en/margin48.md) · [Automatic choice of the final correction](docs/en/select48.md) · [Composition holdouts and signed corrections](docs/en/shrink48.md) · [How much depends on middle20?](docs/en/pool48.md) · [Natural stopping and bias at 48 chips](docs/en/natural48.md) · [Refitting the correction after removing chip groups](docs/en/robust48.md) · [Results](results/robust48/followup/)
+[한국어](README.ko.md) · [Methods](METHODS.md) · [Experiment reports](docs/en/README.md) · [Validation plans](docs/en/validation/README.md) · [Transfer study](docs/en/transfer48.md) · [Consecutive starts and unlabeled UNO records](docs/en/balance48.md) · [Consecutive-start bias](docs/en/center48.md) · [Adjustment by stop](docs/en/tail48.md) · [Bias and RMSE](docs/en/moment48.md) · [Holdout checks](docs/en/stable48.md) · [Narrower intervals](docs/en/narrow48.md) · [Unseen windows](docs/en/bridge48.md) · [Year bias and width](docs/en/scale48.md) · [Adaptive intervals](docs/en/local48.md) · [Error prediction](docs/en/trim48.md) · [Bias weighting](docs/en/guard48.md) · [Cross-year transfer](docs/en/fold48.md) · [Paired errors](docs/en/paired48.md) · [Missing training windows](docs/en/resilient48.md) · [Automatic center selection](docs/en/switch48.md) · [Selection accuracy](docs/en/rank48.md) · [Independent SRAM validation](docs/en/residual48.md) · [Coverage by stop](docs/en/strata48.md) · [Variance and manufacturer-free estimates](docs/en/variance48.md) · [Chip composition](docs/en/shift48.md) · [Bias at rare stops](docs/en/response48.md) · [Correction strength](docs/en/joint48.md) · [Narrower intervals and external estimation errors](docs/en/taper48.md) · [Bias, variance and asymmetric intervals after stopping](docs/en/margin48.md) · [Automatic choice of the final correction](docs/en/select48.md) · [Composition holdouts and signed corrections](docs/en/shrink48.md) · [How much depends on middle20?](docs/en/pool48.md) · [Natural stopping and bias at 48 chips](docs/en/natural48.md) · [Refitting the correction after removing chip groups](docs/en/robust48.md) · [Bounded corrections and interval width](docs/en/range48.md) · [Results](results/range48/)
 
 How many boards and power cycles do we need to estimate how often SRAM bits change between starts? This command-line research project replays public measurements, compares sampling plans, and checks whether confidence intervals still cover the reference value after early stopping.
 
@@ -12,6 +12,11 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/range48.py --balanced
+python3 src/range48.py --balanced --group loss56
+python3 src/range48.py --balanced --view matched --phase replay --scheme double --group ordinary
+python3 src/range48.py --balanced --view external_stops --method balanced
+python3 src/range48.py
 python3 src/robust48.py
 python3 src/robust48.py --group loss48
 python3 src/robust48.py --group 24
@@ -112,6 +117,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Bounded corrections and interval width](docs/en/range48.md) · [Paired comparisons](results/range48/balance/aggregate.csv)
+
+Across 200 natural stopping conditions, the follow-up `balanced` reduced mean absolute bias by 0.18% and mean RMSE by 0.29% relative to `robust`. Mean width fell from 1.1210 to 1.0747 pp at the same cost. Mean coverage moved from 98.69% to 98.40%. All 888 external stop cells and the unchanged 2,664 XMC cells reached 95% in pooled replay.
+
+Both errors still rose in 29 conditions. With two compositions omitted, mean absolute bias remained 0.73% above `guard`. These results reuse recorded boards. Use `--balanced` for the follow-up and omit it for the first evaluation.
+
+### Previous comparison
 
 [Refitting the correction after removing chip groups](docs/en/robust48.md)
 

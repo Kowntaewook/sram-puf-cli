@@ -100,3 +100,6 @@ These reading copies accompany the [original validation files](../../../validati
 - [First calibration with a penalty on large corrections](ROBUST48_POLICY.md)
 - [Follow-up after the first refit](ROBUST48_FOLLOWUP.md)
 - [Calibration with simulated removals](ROBUST48_AUGMENTED.md)
+- [Natural stops and matched exclusions](RANGE48_PLAN.md)
+- [Bound the change and keep the interval midpoint](RANGE48_POLICY.md)
+- [Reduce the adjustment at late stops](RANGE48_BALANCE.md)

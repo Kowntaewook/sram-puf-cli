@@ -4,6 +4,7 @@ from functools import cache
 
 import natural48_report as shared
 import range48_design as design
+import range48_follow as follow
 import robust48_report as prior
 from natural48_report import (
     SAMPLES,
@@ -15,12 +16,15 @@ from natural48_report import (
     key,
     load_csv,
 )
-from range48_design import COMPARED, FOLD_METHODS, METHODS, write
 from robust48_design import DOUBLE_NAMES, ESTABLISHED
 
 
-def read(name):
-    return prior.read(name) if name in shared.SHARED else load_csv(name, design.OUT)
+def read(name, study=design):
+    if name in shared.SHARED:
+        return prior.read(name)
+    if name in ("history", "gap", "parameters"):
+        study = design
+    return load_csv(name, study.OUT)
 
 
 @cache
@@ -65,12 +69,12 @@ def history():
         )
 
 
-def matched(full, folds, phase):
+def matched(full, folds, phase, study=design):
     cells = {k: b for k, b in external_cells(full + folds).items() if k[0] in DOUBLE_NAMES}
     for scheme in ("full", "refit", "double"):
         suffix = "" if scheme == "full" else "_" + scheme
         method = "nested" if suffix and phase == "history" else "robust"
-        names = ("guard", method) if phase == "history" else FOLD_METHODS
+        names = ("guard", method) if phase == "history" else study.FOLD_METHODS
         methods = [s + suffix for s in names]
         for group, block in blocks(cells):
             for r in comparisons(block, methods):
@@ -104,10 +108,10 @@ def gap():
             }
 
 
-def aggregate(rows, individual=False):
+def aggregate(rows, individual=False, study=design):
     for sample in SAMPLES:
         bank = external_cells(rows, sample)
-        if len(bank) != len(design.CHANGES) * 32 or any(set(b) != set(METHODS) for b in bank.values()):
+        if len(bank) != len(design.CHANGES) * 32 or any(set(b) != set(study.METHODS) for b in bank.values()):
             raise ValueError("Incomplete external replay")
         sets = {n: (n,) for n in design.CHANGES} if individual else design.COHORTS
         for name, choices in sets.items():
@@ -120,7 +124,7 @@ def aggregate(rows, individual=False):
                     for k in ("all", 24, 36, 48):
                         parts[f"{k}_{t}"] = [b for c, b in cells.items() if c[2:] == (t, k)]
             for group, block in parts.items():
-                for row in comparisons(block, METHODS):
+                for row in comparisons(block, study.METHODS):
                     yield dict(
                         sample=sample,
                         cohort="individual" if individual else name,
@@ -130,12 +134,12 @@ def aggregate(rows, individual=False):
                     )
 
 
-def transitions(full):
+def transitions(full, candidate="range"):
     bank = external_cells(full)
     for group, keys in groups().items():
         for c in sorted(keys):
             b = bank[c]
-            old, new = [counts([b], m, "natural")[1] for m in ("robust", "range")]
+            old, new = [counts([b], m, "natural")[1] for m in ("robust", candidate)]
             yield dict(
                 change=c[0],
                 panel=c[1],
@@ -144,7 +148,7 @@ def transitions(full):
                 transition=(("neither", "new"), ("resolved", "retained"))[old][new],
                 **{
                     m + "_" + f: b[m][f]
-                    for m in ("natural", "robust", "range")
+                    for m in ("natural", "robust", candidate)
                     for f in ("bias_pp", "rmse_pp")
                 },
             )
@@ -160,34 +164,39 @@ def diagnosis(rows):
         yield r
 
 
-def build():
-    single = tuple(m + "_refit" for m in FOLD_METHODS)
-    double = tuple(m + "_double" for m in FOLD_METHODS)
-    full = read("external")
-    folds = read("excluded")
-    write("history", history())
-    write("gap", gap())
-    write("aggregate", aggregate(full))
-    write("compositions", aggregate(full, True))
+def build(study=design):
+    from functools import partial
+
+    get = partial(read, study=study)
+    write = study.write
+    single = tuple(m + "_refit" for m in study.FOLD_METHODS)
+    double = tuple(m + "_double" for m in study.FOLD_METHODS)
+    full = get("external")
+    folds = get("excluded")
+    if study is design:
+        write("history", history())
+        write("gap", gap())
+    write("aggregate", aggregate(full, study=study))
+    write("compositions", aggregate(full, True, study))
     write("fold_summary", shared.exclusion(folds, single, double))
     write(
         "matched",
         [
             *matched(prior.read("external"), prior.read("excluded"), "history"),
-            *matched(full, folds, "replay"),
+            *matched(full, folds, "replay", study),
         ],
     )
-    write("stability", prior.stability(read("movements"), design))
-    write("transitions", transitions(full))
-    write("diagnosis", diagnosis(read("pairs")))
+    write("stability", prior.stability(get("movements"), study))
+    write("transitions", transitions(full, study.COMPARED[-1]))
+    write("diagnosis", diagnosis(get("pairs")))
     write(
         "uncertainty",
-        shared.uncertainty(read("batches"), cohorts=design.COHORTS, compared=COMPARED, seeds=design.SEEDS),
+        shared.uncertainty(get("batches"), cohorts=study.COHORTS, compared=study.COMPARED, seeds=study.SEEDS),
     )
     panels = [r for family in SIZES for r in read(family)]
     for name, rows, scope, methods, n in [
         ("stops", panels, "xmc", ("pool",), 888),
-        ("external_stops", full, "external", METHODS, len(design.CHANGES) * 8),
+        ("external_stops", full, "external", study.METHODS, len(design.CHANGES) * 8),
         ("refit_stops", folds, "refits", single, 64),
         ("double_stops", folds, "double", double, 56),
     ]:
@@ -195,4 +204,6 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    build(follow if "--balanced" in sys.argv else design)

@@ -1,8 +1,12 @@
 """Compare bounded corrections, widths and stability on common allocations."""
 
+from functools import partial
+
 import natural48 as previous
+import range48_design as design
+import range48_follow as follow
 from range48_design import CHANGES, COHORTS
-from range48_external import calculate
+from range48_external import balanced, calculate
 from range48_report import read
 
 VIEWS = tuple(v for v in previous.VIEWS if v != "attribution") + ("matched", "gap", "stability", "movements")
@@ -12,6 +16,8 @@ COLUMNS = (
     "robust_rmse_pp",
     "range_bias_pp",
     "range_rmse_pp",
+    "balanced_bias_pp",
+    "balanced_rmse_pp",
     "vs_robust_wins",
     "vs_robust_losses",
     "vs_robust_same",
@@ -38,7 +44,16 @@ def main():
         schemes=("full", "refit", "double"),
     )
     parser.add_argument("--phase", choices=("history", "replay"))
-    previous.execute(parser, reader=read, calculator=calculate, extra_columns=COLUMNS)
+    parser.add_argument(
+        "--balanced", action="store_true", help="Use the follow-up with attenuated corrections."
+    )
+    use_follow = parser.parse_args().balanced
+    previous.execute(
+        parser,
+        reader=partial(read, study=follow if use_follow else design),
+        calculator=balanced if use_follow else calculate,
+        extra_columns=COLUMNS,
+    )
 
 
 if __name__ == "__main__":

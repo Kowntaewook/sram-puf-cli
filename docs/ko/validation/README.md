@@ -100,3 +100,6 @@
 - [보정량에 벌점을 둔 첫 보정식](ROBUST48_POLICY.md)
 - [첫 재학습 결과에 따른 후속 계획](ROBUST48_FOLLOWUP.md)
 - [새로 구성한 학습 표본으로 보정식 고정](ROBUST48_AUGMENTED.md)
+- [자연 종료와 동일 조건 제외 검증](RANGE48_PLAN.md)
+- [보정량 제한과 구간 중점 유지](RANGE48_POLICY.md)
+- [종료 대수별 오차를 고려한 보정 강도 조절](RANGE48_BALANCE.md)

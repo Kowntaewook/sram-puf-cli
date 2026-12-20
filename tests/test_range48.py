@@ -14,6 +14,7 @@ import center48
 import joint48_method
 import range48_design as design
 import range48_external as rule
+import range48_follow as follow
 import range48_report as report
 from residual48_study import lower
 from robust48_design import DOUBLE_NAMES, ESTABLISHED, KNOWN
@@ -78,6 +79,17 @@ class RangeStudy(unittest.TestCase):
                 self.assertEqual(row["records"], 9 * n + 3 * max(0, k - n))
                 self.assertAlmostEqual(mid[0], bank["robust"][1][0])
                 self.assertAlmostEqual(h[0], bank["robust"][2][0] - rule.TRIM.get((t, k), 0))
+                alt = rule.balanced(data, 345, t, k)
+                adjusted, center, half = follow.predictions(y.mean(1)[None, :], z[None, :], 345, t, k)[
+                    "balanced"
+                ]
+                fraction = 1 / 3 if (t, k) == (0.5, 48) else 0.5
+                self.assertAlmostEqual(alt["verification_pct"], adjusted[0], places=11)
+                self.assertAlmostEqual(alt["change_from_robust_pp"], fraction * row["change_from_robust_pp"])
+                self.assertAlmostEqual(alt["interval_shift_pp"], center[0] - adjusted[0])
+                self.assertAlmostEqual(half[0], h[0])
+                for field in ("width_pp", "upper_pct", "lower_pct", "records", "union_boards"):
+                    self.assertEqual(alt[field], row[field])
                 if (t, k) not in rule.COMMON:
                     self.assertEqual(row["change_from_robust_pp"], 0.0)
 
@@ -231,3 +243,60 @@ class RangeStudy(unittest.TestCase):
         self.assertEqual(row["method"], "range")
         self.assertFalse(row["requires_manufacturer"])
         self.assertLessEqual(row["union_boards"], 48)
+
+    def test_balanced_replay(self):
+        before = report.external_cells(report.read("external"))
+        after = report.external_cells(report.read("external", follow))
+        self.assertEqual(set(before), set(after))
+        for key, group in after.items():
+            t, k = key[-2:]
+            b, old = group["balanced"], group["robust"]
+            for field in ("peak", "boards", "records", "trials", "stopped24", "stopped36", "stopped48"):
+                self.assertEqual(b[field], old[field])
+            self.assertLessEqual(b["peak"], 48)
+            self.assertEqual(b["invalid"], 0)
+            self.assertEqual(b["hits"], group["range"]["hits"])
+            self.assertEqual(b["width_pp"], group["range"]["width_pp"])
+            if k == "all":
+                self.assertEqual(b["trials"], 100000)
+            else:
+                self.assertGreaterEqual(lower(b["hits"], b["trials"], 3552), 95)
+                if (t, k) not in rule.COMMON:
+                    for field in ("hits", "bias_pp", "rmse_pp", "trials"):
+                        self.assertAlmostEqual(b[field], before[key]["robust"][field])
+        for group in ("ordinary", "loss56", "stops"):
+            rows = {r["method"]: r for r in cli("--balanced", "--group", group)}
+            for field in ("abs_bias_pp", "rmse_pp", "width_pp", "coverage_mean"):
+                self.assertLess(rows["balanced"][field], rows["robust"][field])
+        for scheme, count in (("refit", 192), ("double", 168)):
+            rows = cli(
+                "--balanced",
+                "--view",
+                scheme + "_stops",
+                "--method",
+                "balanced_" + scheme,
+                "--stop",
+                "combined",
+            )
+            self.assertEqual((len(rows), rows[0]["observed95"], rows[0]["invalid"]), (1, count, 0))
+
+    def test_balanced_pairs(self):
+        pairs = report.read("pairs", follow)
+        self.assertEqual(len(pairs), 2368 + 2880)
+        for row in pairs:
+            self.assertAlmostEqual(-row["mse"], row["rmse_pp"] ** 2 - row["previous_rmse"] ** 2)
+            self.assertAlmostEqual(
+                -row["mse"], row["increment_variance"] + row["twice_covariance"] + row["square_change"]
+            )
+        for study in (design, follow):
+            for table in (
+                "pairs",
+                "external",
+                "excluded",
+                "movements",
+                "aggregate",
+                "matched",
+                "uncertainty",
+            ):
+                for r in report.read(table, study):
+                    self.assertTrue(all(isfinite(v) for v in r.values() if isinstance(v, float)))
