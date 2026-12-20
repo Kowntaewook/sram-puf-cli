@@ -103,3 +103,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Natural stops and matched exclusions](RANGE48_PLAN.md)
 - [Bound the change and keep the interval midpoint](RANGE48_POLICY.md)
 - [Reduce the adjustment at late stops](RANGE48_BALANCE.md)
+- [Independent validation on 154 IoT-LAB M3 boards](M3_48_PLAN.md)

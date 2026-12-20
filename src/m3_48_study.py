@@ -225,7 +225,8 @@ def check_rows(tables, tag, values, truth, status):
         tables[target].append(dict(**tag, status=status, **row, observed95=passed, lower95=certified))
     if tag["sample"] == "pooled" and status == "complete":
         errors = values[:, :2, 0] - truth
-        tables["paired"].append(dict(**tag, **paired(errors, 32)))
+        meta = {"kind": "ordinary", "reached": len(values), "proposals": None, **tag}
+        tables["paired"].append({**meta, **paired(errors, 32)})
 
 
 def process(i, pairs, tables):
