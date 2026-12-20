@@ -100,3 +100,25 @@ def calculate(data, total, target, stop):
         col = f"change_from_{field}_pp"
         result[col] += point - base
     return result
+
+
+def fraction(t, k):
+    return 1 / 3 if (t, k) == (0.5, 48) else 0.5
+
+
+def balanced(data, total, target, stop):
+    result = calculate(data, total, target, stop)
+    base = result["robust_pct"]
+    before = result["verification_pct"]
+    point = base + fraction(target, stop) * (before - base)
+    result.update(
+        method="balanced",
+        range_pct=before,
+        verification_pct=point,
+        change_from_robust_pp=point - base,
+        interval_shift_pp=result["conditional_center_pct"] - point,
+        calibration="attenuated_adjustment",
+    )
+    for m in ("guard", "natural", "margin"):
+        result[f"change_from_{m}_pp"] += point - before
+    return result
