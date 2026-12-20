@@ -89,6 +89,7 @@ def calculate(data, total, target, stop):
     result.update(
         summarize(point, result["lower_pct"] + trim, result["upper_pct"] - trim),
         method="range",
+        scope_note="Exploratory AuthentiMem calibration. Intervals keep the prior robust midpoint.",
         robust_pct=base,
         change_from_robust_pp=point - base,
         interval_shift_pp=mid - point,

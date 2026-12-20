@@ -180,8 +180,9 @@ def run(a, *, reader=read, extra_columns=(), calculator=external.calculate):
         if a.source or a.omit:
             raise ValueError("External mode does not use an XMC training year or omission.")
         result = calculator(*args)
-        result["scope_note"] = (
-            "Exploratory rule informed by 25 compositions. The interval uses the calibrated midpoint offset."
+        result.setdefault(
+            "scope_note",
+            "Exploratory rule informed by 25 compositions. The interval uses the calibrated midpoint offset.",
         )
     else:
         if not a.source:
