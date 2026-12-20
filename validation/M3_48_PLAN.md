@@ -19,3 +19,7 @@ Require at least 95% observed coverage in each pooled stop cell. Report the one-
 ## Resources
 
 Use the original fixed46 comparison on the same ordinary stops. Union the reached triples with seven uniformly chosen positions on each of the first 46 devices. Use the existing seed component 916. For balanced and robust the union includes all nine readings on the reserved prefix. Count distinct devices, distinct records and startup cycles through the latest requested one-based ordinal on each used device, per frame, from startup one. Charge every ordinary assignment. Report savings relative to fixed46, separately from the earlier XMC2015 cycle and XMC2016 price comparisons. No local time or price inputs are available for M3. Do not infer its financial savings from XMC.
+
+## Pre-scoring clarification of conditional streams
+
+The initial interpretation of the conditional seed offsets allowed the windows to share up to 40 proposal blocks. Before scoring any physical data, separate them using 100 × (stream seed + zero-based window) + 50 + block for conditional block indices 0–49. The ordinary assignments, target counts and decision criteria are unchanged. The full files have about 1,000 records apiece. A post-window difference in record count has no effect on eligibility when the specified 19 records are present.
