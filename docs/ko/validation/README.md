@@ -115,3 +115,5 @@
 - [부품 내 칩 번호에 따른 표본 추출과 순서 의존성](BLOCK48_PLAN.md)
 - [48대 한도와 고정 추정법의 외부 검증](EXTERNAL51_PLAN.md)
 - [기기 구성이 바뀔 때 관측 분산으로 신뢰구간 정하기](FLEX48_PLAN.md)
+- [측정 비용을 유지하면서 과대 포함과 구간 폭 줄이기](RADIUS48_PLAN.md)
+- [추가 정밀 검증](RADIUS48_PRECISION.md)

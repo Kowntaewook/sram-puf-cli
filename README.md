@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops
 python3 src/flex48.py --view diagnosis --repeat 1
 python3 src/external51.py --view overall --source mix --group paid --stop all
@@ -144,6 +145,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Shorter intervals for the same budget](docs/en/radius48.md) · [Plan](docs/en/validation/RADIUS48_PLAN.md) · [Results](results/radius48/) · [Precision check](results/radius48/precision.csv)
+
+**On the original 51 entries, radius48 reduced mean interval width by 20.39% with identical estimates and measurement counts.** In the first replay grouped by actual board count, mean coverage fell from 99.38% to 98.88%. On the 57-entry mix, width fell by 19.56% and mean coverage remained high at 99.31%. All reachable stop and paid counts cleared 95% observed coverage within the 48-board cap. Across 50 extra record combinations, six adjusted simulation lower limits fell below 95%. A separate higher-precision run cleared all 1,150 limits on the same hardware.
+
+### Previous interval rule
 
 [Current-sample confidence intervals](docs/en/flex48.md) · [Plan](docs/en/validation/FLEX48_PLAN.md) · [Results](results/flex48/)
 

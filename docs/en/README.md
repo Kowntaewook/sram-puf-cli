@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Confidence intervals from the current sample on changing device populations](flex48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Shorter intervals for the same measurement budget](radius48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -86,3 +86,4 @@ For the latest comparison, start with [Confidence intervals from the current sam
 - [Sampling by chip number within each part](block48.md)
 - [External validation with frozen estimators and a 48-device cap](external51.md)
 - [Confidence intervals from the current sample on changing device populations](flex48.md)
+- [Shorter intervals for the same measurement budget](radius48.md)

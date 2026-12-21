@@ -317,3 +317,17 @@ h       = (2.65 + 1.25*(b-n)/(b-3)) * sqrt(max(between,pool) + within)
 ```
 
 The pool term is an empirical floor. The multiplier is a development choice. Clip point ± h to [0,100]. Below 48, draw six independent uniform pairs per unit with replacement and average the unit means. Use three times the square root of the sum of within-unit sample variances divided by 6N² under the root. A zero estimated variance gives no interval. For example, a single unseen unusual unit can be missed with probability 1−q/M. This limits extrapolation to new source mixtures.
+
+## Reducing excess coverage
+
+[Report](docs/en/radius48.md) · [Implementation](src/radius48.py). Keep the preceding estimate, standard error, reservations and stopping rule. For N ≥ 48 use the paid count b and full reservation n.
+
+```
+f = (b - 3) / (N - 3)
+g = clip(3 - 4 * between / pool, 0, 1)   (pool = 0 → g = 1)
+z = 2.65 + 1.25 * (b - n) / (b - 3)
+z0 = 1.96 + 0.5 * (1 - f)^2
+h = (z0 + sqrt(f) * g * (z - z0)) * sqrt(max(between, pool) + within)
+```
+
+Since both weights are in [0,1] and z0 ≤ z, the interval is nested in flex48 even after clipping. Inclusion can only decrease on a matched draw. For N < 48 use 2.35 in place of 3 with the previous six-pair design. Zero estimated variance remains unresolved and counts as a miss. These multipliers are empirical. The adjusted Wilson limits quantify Monte Carlo uncertainty at each fixed frame and event.

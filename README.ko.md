@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[같은 비용에서 구간 폭 줄이기](docs/ko/radius48.md) · [검증 계획](docs/ko/validation/RADIUS48_PLAN.md) · [결과표](results/radius48/) · [추가 정밀 검증](results/radius48/precision.csv)
+
+**기존 51개 구성에서 radius48은 점추정과 측정 횟수를 유지하면서 평균 구간 폭을 20.39% 줄였습니다.** 첫 실행의 실제 사용 대수별 평균 포함률은 99.38%에서 98.88%로 내려갔습니다. 57개 혼합 구성에서도 폭은 19.56% 줄었지만 평균 포함률은 99.31%로 높았습니다. 48대 한도에서 가능한 모든 종료·실사용 대수 조건의 관측 포함률이 95% 이상이었습니다. 추가 기록 조합 50개에서 다중 비교를 보정한 하한은 6건이 미달했습니다. 같은 기기로 반복 수를 늘린 별도 정밀 검증에서는 1,150개 하한이 모두 통과했습니다.
+
+### 이전 구간 추정 방식
+
 [현재 측정값으로 정하는 신뢰구간](docs/ko/flex48.md) · [검증 계획](docs/ko/validation/FLEX48_PLAN.md) · [결과표](results/flex48/)
 
 **이전 59.52% 조건의 포함률이 같은 표본에서 98.62%로 상승했습니다.** 새 CLI `flex48`은 345개 위치의 배정표 없이 현재 측정값으로 구간 폭을 계산합니다. 기존 51개 구성과 신규 항목 16개를 포함한 57개 혼합 구성 모두 두 실행에서 종료 대수별 288개와 실제 사용 대수별 264개 조건을 전부 통과했습니다. 기존 구성에서 실제 사용 대수별 평균 폭은 0.444%p에서 1.072%p로 늘었고 비용과 점추정은 grouped와 같았습니다. 새 두 출처는 각각 24대 미만이라 단독으로는 조기 종료를 검증할 수 없었습니다.
@@ -394,6 +400,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops
 python3 src/flex48.py --view diagnosis --repeat 1
 python3 src/external51.py --view overall --source mix --group paid --stop all

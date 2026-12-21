@@ -115,3 +115,5 @@ These reading copies accompany the [original validation files](../../../validati
 - [Sampling by chip number within each part](BLOCK48_PLAN.md)
 - [External validation with frozen estimators and a 48-device cap](EXTERNAL51_PLAN.md)
 - [Confidence intervals from the current sample on changing device populations](FLEX48_PLAN.md)
+- [Shorter intervals for the same measurement budget](RADIUS48_PLAN.md)
+- [Additional precision check](RADIUS48_PRECISION.md)

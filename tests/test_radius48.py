@@ -222,6 +222,39 @@ class Published(unittest.TestCase):
             self.assertEqual(r["trials"], "20000")
         self.assertTrue(all(len(x) == 1 for x in costs.values()))
 
+    def test_precision_and_initial_misses(self):
+        fields = ("scenario", "target", "group", "stop")
+        initial = Counter()
+        misses = []
+        with (rule.OUT / "cells.csv").open() as f:
+            for row in csv.DictReader(f):
+                if (row["panel"], row["source"], row["method"]) != ("new_windows", "legacy51", "radius48"):
+                    continue
+                if row["group"] == "natural":
+                    continue
+                key = tuple(row[k] for k in fields)
+                initial[key] += 1
+                if float(row["low_pct"]) < 95:
+                    misses.append(key)
+        self.assertEqual((len(initial), set(initial.values())), (1150, {2}))
+        self.assertEqual((len(misses), len(set(misses))), (6, 5))
+        self.assertEqual({key[1] for key in misses}, {"0.2"})
+        z = NormalDist().inv_cdf(1 - 0.05 / 1150)
+        with (rule.OUT / "precision.csv").open() as f:
+            for row in csv.DictReader(f):
+                self.assertEqual(initial.pop(tuple(row[k] for k in fields)), 2)
+                self.assertEqual((row["source"], row["family"], row["invalid"]), ("legacy51", "1150", "0"))
+                n = int(row["trials"])
+                self.assertEqual(n, 40000)
+                p = int(row["hits"]) / n
+                low = (p + z * z / (2 * n) - z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n)) / (
+                    1 + z * z / n
+                )
+                self.assertAlmostEqual(float(row["coverage_pct"]), 100 * p)
+                self.assertAlmostEqual(float(row["low_pct"]), 100 * low)
+                self.assertGreaterEqual(low, 0.95)
+        self.assertFalse(initial)
+
     def test_full_grids(self):
         self.assertEqual(len(rule.read("windows")), 50)
         self.assertEqual(
