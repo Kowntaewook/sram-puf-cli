@@ -1,0 +1,18 @@
+# Selection after the 24-board check
+
+Baseline f23d732. Both reported failures are from the same 345-board AuthentiMem frame transformed to SD 0.50 pp. M3 informed the existing switch. All are development data. Keep the assignment design, stop checks, paid reservations, XMC route, cap of 48 and earlier commands. No refitting. No frame labels or frame moments at prediction time.
+
+## Frozen before scoring the new method
+
+Use the same 36 reserved boards at target 0.2 pp. Only at stop 36 look for a small set driving failure of the first check. Require the existing low-dispersion gate or full reserved SD at most 0.8 pp. This extra margin is informed by the old SD minima and avoids discontinuities at the first gate. For the first 24 assigned triple rates, take the smallest of one or two largest squared deviations explaining at least half their sum. Require that removing those slots would pass the SE test on the remaining observations. Break ties by slot. Otherwise leave the point unchanged.
+
+Weight each flagged board as one of N and spread the remaining mass uniformly over the other reserved boards. This models unusually high inclusion in this stratum. It is an approximation. Average this estimate and balanced equally when their gap is at most twice the full reserved finite-population SE and the midpoint lies inside the new interval. Otherwise keep the reweighted point. Center the interval on the reweighted estimate. Use the residual sample SD with the remaining frame size and remaining sample size, scaled by the remaining mass. No board is discarded from the point estimate.
+
+For mean routes and reweighted intervals use 2.4 finite-population SEs with a floor of 0.05√(24/n) pp. Keep the earlier interval for identical scores and the unmodified balanced route. Clip the new intervals to [0,100]%. Use 1e−12 pp comparison tolerance. Original XMC and AuthentiMem results can only be inherited after the archived dispersion minima rule out every changed route. No post-selection coverage theorem is assumed.
+
+## Evidence
+
+* Reproduce the first follow-up cases at seed 25007001 and rare draws with 25008000 and 25009000. Repeat on 26007001, 26008000 and 26009000 using the same 20,000 ordinary assignments per scenario and up to 500 blocks of 20,000 proposals for 3,000 independent conditional draws per window. Assignments can be generated before locking. Do not inspect new method outcomes until locked. Hold out the repeat from design.
+* Diagnose first 24 versus remaining 12, upper-tail inclusion, selection of the mean, and bias-squared versus variance. For both primary rare cells compare drift48, balanced, raw mean, reweighting alone, new point alone, new interval alone and the combined rule. Test both errors by paired Monte Carlo contrasts over four primary comparisons. Keep ordinary and conditional rows separate. Report all point losses and width changes, especially on natural stops where opposite biases may cancel.
+* For every supported stop (at least 3,000 draws) require empirical coverage ≥95%. Report one-sided Wilson lower bounds with per-scenario and simultaneous adjustments separately. Compare unweighted averages of absolute signed bias, RMSE, full width and excess above 95%. Keep sparse ordinary cells visible. Reuse the two original M3 replay phases and the original ordinary/conditional separation. Verify the 24-only bound, peak devices, matched starts and reads.
+* Check robustness on the repeat conditional assignments shifted by ±0.2 and ±3 pp and reflected about 6%. Reuse the same stop only after checking it. These are sensitivity tests on the same boards. Compare scalar and vector calculations, the old route, the earlier data and the offline CLI. Report limitations without fitting to repeat outcomes.
