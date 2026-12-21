@@ -91,7 +91,7 @@ def calculate(data, total, target, stop, *, scheme):
     return out
 
 
-def main():
+def main(*, views=VIEWS, reader=read, calculator=calculate, description=__doc__):
     fit = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     fit.add_argument("--fit", choices=SCHEMES, help="Training records 02–10 (early) or 11–19 (late).")
     if any(v.split("=")[0] in ("--schedule", "--input") for v in sys.argv[1:]):
@@ -99,7 +99,7 @@ def main():
 
         import natural48
 
-        live = natural48.parser(__doc__, views=VIEWS)
+        live = natural48.parser(description, views=views)
         live.allow_abbrev = False
         live.add_argument(
             "--fit",
@@ -113,7 +113,7 @@ def main():
         elif opt.fit is not None:
             live.error("--fit is for external input only.")
         try:
-            result = natural48.run(opt, calculator=partial(calculate, scheme=opt.fit))
+            result = natural48.run(opt, calculator=partial(calculator, scheme=opt.fit))
             natural48.display.show(result, opt.format, None)
         except (ValueError, OSError, OverflowError) as exc:
             live.error(str(exc))
@@ -121,18 +121,18 @@ def main():
     import m3_48
 
     p = argparse.ArgumentParser(
-        description=__doc__,
+        description=description,
         parents=[fit],
         allow_abbrev=False,
         epilog="Use --input PATH --scope external --fit early or --fit late with the recorded plan.",
     )
-    p.add_argument("--view", choices=VIEWS, default="summary")
+    p.add_argument("--view", choices=views, default="summary")
     p.add_argument("--format", choices=("json", "csv", "table"), default="table")
     p.add_argument("--target-rmse", dest="target", type=float)
     for name in ("phase", "scenario", "stop", "method", "kind", "group", "transform", "window"):
         p.add_argument("--" + name)
     a = p.parse_args()
-    rows = read(a.view)
+    rows = reader(a.view)
     if a.view == "summary" and not a.group:
         a.group = "stops"
     for k, v in vars(a).items():
