@@ -12,6 +12,9 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/band48.py --view precision --stop 36
+python3 src/band48.py --view zoom
+python3 src/band48.py --phase completed
 python3 src/order48.py --view precision --stop 36
 python3 src/order48.py --phase completed
 python3 src/align48.py --group natural
@@ -129,6 +132,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Variance at 36 boards and bias in the first nine records](docs/en/band48.md) · [Plan](docs/en/validation/BAND48_PLAN.md) · [Tables](results/band48/)
+
+**At 36 boards, RMSE fell 28.81% and 33.86% below the joint fit on the original two windows held out of the new calibration.** Against order48 trained on the same single source, all 12 paired checks supported lower RMSE and five supported both error reductions. Interval widths, costs and the 48-board cap stayed fixed. All 55 supported stops exceeded 95% coverage in both replays.
+
+On 400,000 additional ordinary assignments for 01–09, absolute bias fell from 0.034282 to 0.000115 pp. An advantage in absolute bias over selective48 remains uncertain. In 13 of 16 new record combinations on the same 345 simulated boards, both natural errors fell.
+
+### Previous window transfer study
 
 [Transferring the estimator to other records](docs/en/order48.md) · [Plan](docs/en/validation/ORDER48_PLAN.md) · [Tables](results/order48/)
 

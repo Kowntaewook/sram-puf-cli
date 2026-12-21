@@ -174,9 +174,9 @@ def precision(tables, phase, name, d, r):
             )
 
 
-def summaries(rows, phases=STAGES):
+def summaries(rows, phases=STAGES, *, methods=MAIN, output_phase=None):
     for phase in phases:
-        for m in MAIN:
+        for m in methods:
             valid = [r for r in rows if r["phase"] == phase and r["method"] == m and r["supported"]]
             stops = [r for r in valid if r["stop"] != "all"]
             groups = {
@@ -190,7 +190,7 @@ def summaries(rows, phases=STAGES):
                     continue
                 family = len(g) if group == "natural" else len(stops)
                 yield dict(
-                    phase=phase,
+                    phase=output_phase or phase,
                     method=m,
                     group=group,
                     cells=len(g),

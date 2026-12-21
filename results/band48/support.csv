@@ -1,0 +1,13 @@
+phase,scenario,scheme,stop,trials,applied,median_used,clipped
+pooled,auth_0.50,late,all,40000,39734,10,955
+pooled,auth_0.50,late,24,39973,39707,10,954
+pooled,auth_0.50,late,36,6000,5987,2,121
+pooled,auth_0.50_later,early,all,40000,39721,1,881
+pooled,auth_0.50_later,early,24,39431,39159,1,869
+pooled,auth_0.50_later,early,36,6000,5962,0,125
+pooled,records_01_09,late,all,40000,39831,39821,317
+pooled,records_01_09,late,24,39970,39801,39791,317
+pooled,records_01_09,late,36,6000,5979,5977,33
+pooled,records_12_20,early,all,40000,39641,0,873
+pooled,records_12_20,early,24,39273,38916,0,862
+pooled,records_12_20,early,36,6000,5964,0,117

@@ -10,11 +10,7 @@ import order48_fit as old
 
 
 def fit_one(pairs, scheme):
-    if (
-        scheme not in rule.prior.SCHEMES
-        or pairs.shape != (345, 36)
-        or not np.isfinite(pairs).all()
-    ):
+    if scheme not in rule.prior.SCHEMES or pairs.shape != (345, 36) or not np.isfinite(pairs).all():
         raise ValueError("Invalid training data.")
     p = old.align.prev.previous.compress(pairs)
     r = {"scheme": scheme}

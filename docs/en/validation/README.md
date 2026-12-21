@@ -108,3 +108,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Selection bias at a rare stop of 36 boards](SELECTIVE48_PLAN.md)
 - [Estimation by stop and across all assignments](ALIGN48_PLAN.md)
 - [Transferring the estimator to other records](ORDER48_PLAN.md)
+- [Variance at 36 boards and bias in the first nine records](BAND48_PLAN.md)

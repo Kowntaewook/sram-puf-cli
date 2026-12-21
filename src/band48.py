@@ -18,6 +18,7 @@ VIEWS = (
     "diagnosis",
     "effects",
     "zoom",
+    "contrast",
     "ablation",
     "cost",
     "history",
@@ -26,14 +27,15 @@ VIEWS = (
     "transfer",
     "ratios",
     "support",
+    "supplement",
+    "changes",
+    "references",
 )
 LOW, HIGH = 0.25, 0.50
 SUPPORT = 3
 VOTES = 12
 PROMINENCE = 0.01
-INCIDENT = tuple(
-    tuple(i for i, pair in enumerate(PAIRS) if j in pair) for j in range(9)
-)
+INCIDENT = tuple(tuple(i for i, pair in enumerate(PAIRS) if j in pair) for j in range(9))
 
 
 def read(view):
@@ -76,9 +78,7 @@ def estimate(rows, sign, slots, total, weights):
     if robust:
         delta = [sign * (fmean(p) - median(p)) for p in rows]
         rest = [v for j, v in enumerate(delta, 1) if j not in slots]
-        residual = fsum(delta[j - 1] for j in slots) / total + (
-            1 - len(slots) / total
-        ) * fmean(rest)
+        residual = fsum(delta[j - 1] for j in slots) / total + (1 - len(slots) / total) * fmean(rest)
     return (
         sign * (origin + weights[int(robust)] * fmean(band) + residual),
         count,
