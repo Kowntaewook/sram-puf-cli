@@ -302,3 +302,18 @@ sum_g (M_g/N)^2 [(1/q_g - 1/M_g) S_g^2 + (b-n)/(b-3) V_g/q_g]
 ```
 
 The first term accounts for entry selection and the second for short readings. Interval coverage is simulated. A cell's empirical absolute bias is the magnitude of its signed mean error. Aggregation gives each evaluable cell equal weight. The overall view retains the separate phase-specific multiplicity adjustments and keeps unresolved cells in the denominator.
+
+## Confidence intervals from the current sample
+
+See [the transfer report](docs/en/flex48.md) and [live implementation](src/flex48.py). The live calculation needs only the inventory sizes and the scheduled pair percentages. Pilots and reservations use the previous decision rule. For every nonempty residual group sample at least two units or all remaining if fewer. More than ten groups are pooled at the outset so the minimum always fits. The weight of an observed residual unit is M/q, for M remaining and q sampled. Divide the sum of the weighted scores and the three unweighted pilots by N. A single group is sufficient.
+
+For a group with c short readings, let s² be the sample variance of all q observed scores. Use zero for a singleton census. Let W be the average of q within-unit estimates. A long observation gives the population variance over all 84 triple averages. A short observation gives 8/9 times the sample variance of its three pair scores. The latter is a proxy that need not bound an individual draw. If the true average triple variance is V, the expectation of s² given counts and pilots includes cV/q. The within term below complements the finite-population correction to avoid counting that contribution twice. Let s_all² be the unweighted residual sample variance and n the long reservation.
+
+```
+between = sum_g M² / N² * (1/q - 1/M) * s²
+within  = sum_g M * c * W / (q * N²)
+pool    = ((N-3)/N)² * (1/(b-3) - 1/(N-3)) * s_all²
+h       = (2.65 + 1.25*(b-n)/(b-3)) * sqrt(max(between,pool) + within)
+```
+
+The pool term is an empirical floor. The multiplier is a development choice. Clip point ± h to [0,100]. Below 48, draw six independent uniform pairs per unit with replacement and average the unit means. Use three times the square root of the sum of within-unit sample variances divided by 6N² under the root. A zero estimated variance gives no interval. For example, a single unseen unusual unit can be missed with probability 1−q/M. This limits extrapolation to new source mixtures.

@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/flex48.py --view overall --method flex48 --group stops
+python3 src/flex48.py --view diagnosis --repeat 1
 python3 src/external51.py --view overall --source mix --group paid --stop all
 python3 src/block48.py --phase raw --group stops --repeat 0
 python3 src/block48.py --view paid --method block48 --stop 36 --format csv
@@ -142,6 +144,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Current-sample confidence intervals](docs/en/flex48.md) · [Plan](docs/en/validation/FLEX48_PLAN.md) · [Results](results/flex48/)
+
+**The previous 59.52% coverage rose to 98.62% on the same draws.** The new `flex48` CLI computes interval width from current measurements without a 345-position inventory. Both the earlier 51-entry frame and a 57-entry mix with 16 new entries passed all 288 stopping and 264 paid-count cells twice. Mean paid-count width on the earlier frame rose from 0.444 to 1.072 pp. Costs and point estimates matched grouped. Neither new source alone could test a 24-device stop.
 
 [External validation with frozen estimators](docs/en/external51.md) · [Plan](docs/en/validation/EXTERNAL51_PLAN.md) · [Tables](results/external51/)
 

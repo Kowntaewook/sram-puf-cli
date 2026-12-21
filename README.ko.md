@@ -10,6 +10,10 @@
 
 ## 최신 결과
 
+[현재 측정값으로 정하는 신뢰구간](docs/ko/flex48.md) · [검증 계획](docs/ko/validation/FLEX48_PLAN.md) · [결과표](results/flex48/)
+
+**이전 59.52% 조건의 포함률이 같은 표본에서 98.62%로 상승했습니다.** 새 CLI `flex48`은 345개 위치의 배정표 없이 현재 측정값으로 구간 폭을 계산합니다. 기존 51개 구성과 신규 항목 16개를 포함한 57개 혼합 구성 모두 두 실행에서 종료 대수별 288개와 실제 사용 대수별 264개 조건을 전부 통과했습니다. 기존 구성에서 실제 사용 대수별 평균 폭은 0.444%p에서 1.072%p로 늘었고 비용과 점추정은 grouped와 같았습니다. 새 두 출처는 각각 24대 미만이라 단독으로는 조기 종료를 검증할 수 없었습니다.
+
 [고정 추정법의 외부 검증](docs/ko/external51.md) · [검증 계획](docs/ko/validation/EXTERNAL51_PLAN.md) · [결과표](results/external51/)
 
 **block48과 quota48의 독립 재현 여부는 미확인입니다.** 신규 자료인 Nordic 12대와 ESP32 7대에는 기존 345개 위치에 필요한 부품·칩 정보가 없어 소규모 측정법을 따로 검증했습니다. 51개 항목을 섞어 표본 배정을 바꾼 보조 실험에서는 좁은 반폭을 적용했을 때 두 실행 모두 종료 대수별 288개 조건 중 55개만 통과했습니다. 평균 약 35개 항목과 276개 기록을 사용했고 최대 48개를 지켰습니다.
@@ -390,6 +394,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/flex48.py --view overall --method flex48 --group stops
+python3 src/flex48.py --view diagnosis --repeat 1
 python3 src/external51.py --view overall --source mix --group paid --stop all
 python3 src/block48.py --phase raw --group stops --repeat 0
 python3 src/block48.py --view paid --method block48 --stop 36 --format csv

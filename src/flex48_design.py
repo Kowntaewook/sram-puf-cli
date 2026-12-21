@@ -13,6 +13,11 @@ def triples(N):
     return np.array(list(combinations(range(N), 3)), dtype=np.int32)
 
 
+def observed_var(values, axis, ddof=0):
+    """Protect exact constant rows from a non-zero floating-point residual."""
+    return np.where(np.ptp(values, axis=axis) == 0, 0.0, values.var(axis, ddof=ddof))
+
+
 class Survey:
     def __init__(self, data, sizes):
         self.p = data
@@ -21,10 +26,13 @@ class Survey:
         self.labels = np.repeat(np.arange(len(self.sizes)), self.sizes)
         if data.shape != (N, 36) or not np.isfinite(data).all() or data.min() < 0 or data.max() > 100:
             raise ValueError("Invalid panel.")
-        self.y = data.mean(1)
-        self.x = data[:, np.asarray(rule.INDEX)].mean(2)
-        self.full_var = self.x.var(1)
-        self.short_var = data[:, np.asarray(rule.INDEX)].var(2, ddof=1) * (8 / 9)
+        combinations_data = data[:, np.asarray(rule.INDEX)]
+        self.y = np.where(np.ptp(data, axis=1) == 0, data[:, 0], data.mean(1))
+        self.x = np.where(
+            np.ptp(combinations_data, axis=2) == 0, combinations_data[:, :, 0], combinations_data.mean(2)
+        )
+        self.full_var = observed_var(self.x, 1)
+        self.short_var = observed_var(combinations_data, 2, 1) * (8 / 9)
         self.truth = self.y.mean()
         self.pilots = triples(N)
         self.pilot_y = self.y[self.pilots]
@@ -90,11 +98,12 @@ class Survey:
             between += M * (M - count) / count * var / N**2
             short = mask[:, n - 3 :].sum(1)
             within += M * short / count**2 * (noise * mask).sum(1) / N**2
+        between[np.ptp(scores, axis=1) == 0] = 0.0
         return (
             point,
             between,
             within,
-            scores.var(1, ddof=1) * ((N - 3) / N) ** 2 * (1 / (b - 3) - 1 / (N - 3)),
+            observed_var(scores, 1, 1) * ((N - 3) / N) ** 2 * (1 / (b - 3) - 1 / (N - 3)),
         )
 
 
@@ -112,5 +121,5 @@ def intervals(stats, n, b):
 def small(values):
     N = values.shape[1]
     point = values.mean((1, 2))
-    se = np.sqrt(values.var(2, ddof=1).mean(1) / (N * 6))
+    se = np.sqrt(observed_var(values, 2, 1).mean(1) / (N * 6))
     return point, rule.SMALL * se
