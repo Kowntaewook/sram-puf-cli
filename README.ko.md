@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[부품 내 칩 번호에 따른 표본 추출과 순서 의존성](docs/ko/block48.md) · [검증 계획](docs/ko/validation/BLOCK48_PLAN.md) · [결과표](results/block48/)
+
+**원래 칩 번호를 유지했을 때 block48은 평균 41.24대와 294.72회로 기존 측정량을 유지하면서 평균 RMSE를 0.127974에서 0.085540%p로 줄였습니다.** 구간 폭은 31.52% 감소했고 두 실행 모두 실제 대수별 264개 조건에서 95% 이상이었습니다. 관측 절대 편향은 줄었지만 두 방식 모두 설계상 편향은 0입니다. 원본 결정 대수별 평균 RMSE는 lean48보다 4.40% 낮았고 자연 종료 RMSE는 11.00% 높았습니다.
+
+실행 중 과거 점수를 쓰지 않습니다. 같은 345대의 네 구간 산포로 배정표를 정했습니다. 부품 내 칩 번호를 섞었을 때 176개 실제 대수 조건 모두 95%에 미달했습니다. 실측 명령의 기본값은 quota48입니다. 부품과 칩 번호의 대응을 확인했을 때만 block48을 선택해 주세요.
+
+### 이전 부품 목록 실험
+
 [보드별 과거 기록 없이 평균 불일치율 추정하기](docs/ko/quota48.md) · [검증 계획](docs/ko/validation/QUOTA48_PLAN.md) · [결과표](results/quota48/)
 
 **quota48은 실행할 때 보드별 과거 기록을 조회하지 않고 평균 41.24대, 294.72회를 사용했습니다.** 최대 48대였고 실제 측정 대수별 264개 조건 모두 포함률이 95% 이상이었습니다. 최저치는 97.22%였습니다. 원본의 결정 대수별 240개 조건에서 lean48 대비 구간 폭은 44.05%, 평균 절대 편향은 92.12% 줄었습니다. 평균 RMSE는 0.127974%p로 43.02% 늘었습니다. 직전 추가 조합에서 두 오차가 늘었던 9개는 모두 절대 편향이 줄고 RMSE가 늘었습니다.
@@ -378,6 +386,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/block48.py --phase raw --group stops --repeat 0
+python3 src/block48.py --view paid --method block48 --stop 36 --format csv
 python3 src/quota48.py --phase raw --group stops
 python3 src/quota48.py --view paid --method quota48 --stop 36 --format csv
 python3 src/lean48.py --phase raw --group stops

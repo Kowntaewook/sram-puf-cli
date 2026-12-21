@@ -188,6 +188,11 @@ def main():
     cmd.add_argument("--schedule", action="store_true")
     cmd.add_argument("--input")
     p.add_argument("--seed", type=int)
+    p.add_argument("--repeat", type=int, choices=(0, 1), help="Select a published simulation run.")
+    p.epilog = (
+        "Live default is quota48. Choose --method block48 only when the original "
+        "RTNV chip number mapping is verified. Board 2 is Chip10 of the first part."
+    )
     p.add_argument("--pilot", nargs=3, type=float)
     p.add_argument("--target-rmse", type=float, choices=tuple(old.PREFIX), dest="target")
     p.add_argument("--format", choices=("table", "json", "csv"), default="table")
@@ -195,7 +200,10 @@ def main():
         p.add_argument("--" + key)
     a = p.parse_args()
     if a.schedule or a.input is not None:
-        mode = a.method or "block48"
+        # The ordinal sampler loses coverage when the board mapping is unknown.
+        mode = a.method or "quota48"
+        if a.repeat is not None:
+            p.error("--repeat selects a report only.")
         if mode not in MODES or a.seed is None or a.target is None or a.format == "csv":
             p.error("Use a live method, --seed and --target-rmse. Output is JSON.")
         if any((a.scenario, a.group, a.phase, a.stop, a.reference)) or (a.pilot and not a.schedule):
@@ -213,7 +221,7 @@ def main():
     if a.seed is not None or a.pilot is not None:
         p.error("Use a live command with these options.")
     rows = read(a.view or "summary")
-    for key in ("method", "scenario", "group", "phase", "stop", "reference", "target"):
+    for key in ("method", "scenario", "group", "phase", "stop", "reference", "target", "repeat"):
         v = getattr(a, key)
         if v is not None:
             rows = [r for r in rows if r.get(key) == str(v)]

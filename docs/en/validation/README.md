@@ -112,3 +112,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Estimation on the original measurement scale](NATIVE48_PLAN.md)
 - [How much historical data does a repeat measurement need?](LEAN48_PLAN.md)
 - [Estimating mismatch without board histories](QUOTA48_PLAN.md)
+- [Sampling by chip number within each part](BLOCK48_PLAN.md)

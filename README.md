@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/block48.py --phase raw --group stops --repeat 0
+python3 src/block48.py --view paid --method block48 --stop 36 --format csv
 python3 src/quota48.py --phase raw --group stops
 python3 src/quota48.py --view paid --method quota48 --stop 36 --format csv
 python3 src/lean48.py --phase raw --group stops
@@ -139,6 +141,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Sampling by chip number within each part](docs/en/block48.md) · [Plan](docs/en/validation/BLOCK48_PLAN.md) · [Tables](results/block48/)
+
+**With the original chip numbering, block48 reduced mean RMSE from 0.127974 to 0.085540 pp at the same 41.24 boards and 294.72 records on average.** Mean width fell 31.52%. Both runs passed all 264 conditions grouped by actual board count. Observed absolute bias fell, though both current-only designs have zero design bias. Mean RMSE across original stop conditions beat lean48 by 4.40%. Natural RMSE remained 11.00% higher than lean48.
+
+The design uses no historical scores at runtime. Its allocation table depends on dispersion in four windows of the same 345-board panel. Shuffling chip numbers within parts caused all 176 paid conditions to miss 95% coverage. The live CLI defaults to quota48. Select block48 only with the verified inventory order.
+
+### Previous inventory study
 
 [Estimating mismatch without board histories](docs/en/quota48.md) · [Plan](docs/en/validation/QUOTA48_PLAN.md) · [Tables](results/quota48/)
 
