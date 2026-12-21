@@ -119,3 +119,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Additional precision check](RADIUS48_PRECISION.md)
 - [Controlling excess coverage on mixed and low-variance frames](BLEND48_PLAN.md)
 - [Detecting a sparse upper tail from the current sample](UPPER48_PLAN.md)
+- [Choosing the upper-tail alert by measured board count](GATE48_PLAN.md)

@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
@@ -147,6 +148,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Choosing the alert by measured board count](docs/en/gate48.md) · [Protocol](docs/en/validation/GATE48_PLAN.md) · [Results](results/gate48/summary.csv) · [Tradeoffs](results/gate48/tradeoffs.csv)
+
+**gate48 shortened mean width from 0.83924 to 0.80243 pp (4.39%) at unchanged cost and RMSE.** On new assignments of the same devices, all 1,789 stopping and 1,640 paid cells cleared 95% observed coverage and adjusted lower bounds. Across 1,632 mixed paid cells, coverage fell from 98.169% to 98.111%. The rule applies alerts at 24, 30 and 36 boards and suppresses them at 48. Precision rose from 48.72% to 63.57% and recall fell from 51.51% to 49.93%. At 48, 160 cells got wider. Separate cuts on samples without a signal drove the average width reduction.
 
 [Upper-tail sampling risk](docs/en/upper48.md) · [Protocol](docs/en/validation/UPPER48_PLAN.md) · [Results](results/upper48/) · [Alert performance](results/upper48/detector.csv)
 

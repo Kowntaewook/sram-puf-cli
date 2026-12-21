@@ -10,6 +10,10 @@
 
 ## 최신 결과
 
+[측정 대수별 경보 선택](docs/ko/gate48.md) · [검증 계획](docs/ko/validation/GATE48_PLAN.md) · [결과](results/gate48/summary.csv) · [폭 증가 조건](results/gate48/tradeoffs.csv)
+
+**gate48은 비용과 RMSE를 유지하면서 평균 구간 폭을 0.83924에서 0.80243%p로 4.39% 줄였습니다.** 같은 기기를 새로 배정했을 때 종료 1,789개와 실사용 1,640개 조건의 관측 포함률과 보정 하한이 모두 95% 이상이었습니다. 혼합 실사용 1,632개 조건의 평균 포함률은 98.169%에서 98.111%로 낮아졌습니다. 24·30·36대에서 경보를 적용하고 48대에서 보류해 정밀도는 48.72%에서 63.57%로 올랐고 재현율은 51.51%에서 49.93%로 내려갔습니다. 48대 160개 조건에서는 폭이 늘었습니다. 전체 평균 폭은 기존 신호가 없던 표본에서 별도로 구간을 줄인 덕분에 감소했습니다.
+
 [상위 점수 기기 누락 위험 분석](docs/ko/upper48.md) · [검증 계획](docs/ko/validation/UPPER48_PLAN.md) · [결과표](results/upper48/) · [경보 성능](results/upper48/detector.csv)
 
 **upper48은 비용과 RMSE를 유지하면서 혼합 구성의 실사용 1,632개 조건에서 평균 폭을 9.77% 줄였습니다.** 새 배정의 종료 1,789개와 실사용 1,640개 조건에서 관측 포함률과 보정 하한이 모두 95% 이상이었습니다. 과거 24대 미달 두 사건이 회복됐고 이전에 폭이 늘었던 2,240행 모두 radius48 이하가 됐습니다. 경보 정밀도는 24대에서 85.86%, 48대에서 5.85%였습니다. 기존 기기에 다시 무작위 배정한 검증입니다.
@@ -412,6 +416,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all

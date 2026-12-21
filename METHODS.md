@@ -361,3 +361,15 @@ interval = [max(0, estimate − lower), min(100, estimate + upper)]
 ```
 
 A is an empirical flag. Ineligible observations retain the previous interval with a null flag. Zero estimated variance remains unresolved. The legacy multiplier and standard error fields describe the symmetric starting interval. Use the reported endpoints for coverage. The matched-length control moves the interval as close to centering on the estimate as [0,100] permits. The complete reference ranks enter only the retrospective assessment.
+
+## Selecting the alert by measured count
+
+[Protocol](validation/GATE48_PLAN.md) · [Report](docs/en/gate48.md) · [Audit tables](results/gate48/)
+
+The input to [gate48](src/gate48.py) is the upper48 survey. Let b be the greater of the pilot decision and the reservation. The old flag A and standardized median m are evaluated only on eligible observations. With b in {24, 30, 36} use upper48. With b = 48 omit both terms multiplied by A. Leave all fallbacks alone. The enable list follows the sign of recoveries minus losses from turning on the alert for each paid count in development stream 5. The list is fixed before testing.
+
+For a visible interval [L, U] and estimate x after this choice, return [L + dL(x − L), U − dU(U − x)]. When A is true, including a suppressed alert, dL and dU are zero. For eligible observations with A false and m < 0.1 use (0, 0.1875). For the remaining eligible observations use (0.05, 0.10) at b ≤ 30 and (0.05, 0) otherwise. These empirical fractions apply after clipping to [0, 100]. The upper fraction 0.1875 reduces an unclipped 0.80 margin multiplier to 0.65. All versions use the original estimate and schedule.
+
+The [support calculation](src/gate48_support.py) is diagnostic. For each pilot triple that selects 48, let M, K and q be a group's remaining count, remaining top-ranked count and quota. Compute p(j) = C(K,j) C(M−K,q−j) / C(M,q) for j = 0,1. In the product of the group polynomials p(0) + p(1)z, sum coefficients through degree one minus the number of top entries in the pilot, taking zero for a negative cutoff. Average over compatible triples. This probability conditions on stopping, without a further eligibility filter.
+
+The [paired audit](src/gate48_audit.py) counts an observed change D of +1 for a recovered interval, −1 for a loss and zero otherwise. For k equally weighted paid cells, the assignment standard error of the mean change in percentage points is 100 sqrt(Σ s²(Dᵢ)/nᵢ)/k. This treats the separate random assignments as independent conditional on the fixed frames. It does not measure between-device or between-lot uncertainty. Detector totals use only the paid view. A suppressed alert contributes no positive prediction and the corresponding sparse event remains in the denominator of recall.
