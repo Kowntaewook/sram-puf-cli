@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Controlling excess coverage on mixed and low-variance frames](blend48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Detecting a sparse upper tail from the current sample](upper48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -88,3 +88,4 @@ For the latest comparison, start with [Controlling excess coverage on mixed and 
 - [Confidence intervals from the current sample on changing device populations](flex48.md)
 - [Shorter intervals for the same measurement budget](radius48.md)
 - [Controlling excess coverage on mixed and low-variance frames](blend48.md)
+- [Detecting a sparse upper tail from the current sample](upper48.md)

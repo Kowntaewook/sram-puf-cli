@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops
@@ -146,6 +147,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Upper-tail sampling risk](docs/en/upper48.md) · [Protocol](docs/en/validation/UPPER48_PLAN.md) · [Results](results/upper48/) · [Alert performance](results/upper48/detector.csv)
+
+**At identical cost and RMSE, upper48 shortened mean width by 9.77% across 1,632 mixed-frame paid cells.** All 1,789 reachable decisions and 1,640 paid cells on new assignments cleared both 95% observed coverage and adjusted lower limits. The two previous stop-24 misses recovered and all 2,240 previously wider rows are now at or below radius48. Alert precision dropped from 85.86% at 24 boards to 5.85% at 48. The comparison reuses existing devices.
+
+### Earlier mixed-frame comparison
 
 [Mixed and low-variance frames](docs/en/blend48.md) · [Protocol](docs/en/validation/BLEND48_PLAN.md) · [Results](results/blend48/) · [Six earlier misses](results/blend48/misses.csv)
 

@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[상위 점수 기기 누락 위험 분석](docs/ko/upper48.md) · [검증 계획](docs/ko/validation/UPPER48_PLAN.md) · [결과표](results/upper48/) · [경보 성능](results/upper48/detector.csv)
+
+**upper48은 비용과 RMSE를 유지하면서 혼합 구성의 실사용 1,632개 조건에서 평균 폭을 9.77% 줄였습니다.** 새 배정의 종료 1,789개와 실사용 1,640개 조건에서 관측 포함률과 보정 하한이 모두 95% 이상이었습니다. 과거 24대 미달 두 사건이 회복됐고 이전에 폭이 늘었던 2,240행 모두 radius48 이하가 됐습니다. 경보 정밀도는 24대에서 85.86%, 48대에서 5.85%였습니다. 기존 기기에 다시 무작위 배정한 검증입니다.
+
+### 이전 혼합 구성 비교
+
 [혼합 구성과 저분산 환경 검증](docs/ko/blend48.md) · [검증 계획](docs/ko/validation/BLEND48_PLAN.md) · [결과표](results/blend48/) · [기존 미달 6건](results/blend48/misses.csv)
 
 **blend48은 비용과 RMSE를 유지하면서 평균 구간 폭을 mix57에서 6.10%, mix66에서 34.06%, M3에서 1.00% 줄였습니다.** 기존 구간에 새로 무작위 배정한 실사용 대수별 결과입니다. 추가 구간을 포함해 새 배정의 종료 대수별 1,789개와 실사용 대수별 1,640개 조건이 관측 포함률과 보정 하한 모두 95% 이상이었습니다. 과거 배정의 하한 미달 6건은 해소했고 다른 24대 종료 두 사건에서 새로 하한이 미달했습니다. 같은 기기를 재사용한 검증입니다.
@@ -406,6 +412,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops

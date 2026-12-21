@@ -1,0 +1,9 @@
+phase,scenario,repeat,panel,source,group,target,stop,boards,trials,eligible,alerts,sparse,true_alerts,none,none_alerts,old_upper_misses,upper_alerts,old_lower_misses,old_upper_no_top,old_lower_all_top,upper_rescued,rescued,lost,alert_rescued,alert_lost
+additional,new_36,3,new_windows,legacy51,stops,0.2,24,36,6000,6000,685,1361,685,144,143,154,151,31,110,31,17,17,24,17,0
+additional,new_38,2,new_windows,legacy51,paid,0.2,36,36,6000,6000,657,1354,657,142,142,165,162,28,110,28,20,20,20,20,0
+additional,new_39,2,new_windows,legacy51,paid,0.2,36,36,6000,6000,614,1364,614,146,146,168,165,23,120,23,8,8,24,8,0
+additional,new_39,3,new_windows,legacy51,stops,0.5,24,24,6000,6000,1277,3555,1277,970,953,203,203,40,203,39,73,73,20,73,0
+additional,new_40,3,new_windows,legacy51,paid,0.2,36,36,6000,6000,639,1434,639,150,149,168,162,26,111,26,15,15,24,15,0
+additional,new_40,3,new_windows,legacy51,stops,0.4,24,24,6000,6000,1233,3541,1233,923,909,219,219,42,219,40,84,84,15,84,0
+additional,new_41,2,new_windows,legacy51,paid,0.2,36,36,6000,6000,640,1377,640,144,144,162,158,36,104,36,14,14,23,14,0
+additional,new_41,3,new_windows,legacy51,paid,0.2,36,36,6000,6000,601,1389,601,146,146,152,149,32,106,32,16,16,22,16,0

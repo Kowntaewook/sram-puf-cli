@@ -347,3 +347,17 @@ h = [z − u(z−z0)] (1−c+g) sqrt(B + (1−0.9u) max(P−B,0) + W)
 ```
 
 For three or more groups require two observations in each group, positive overall spread, P > 0 and a unique largest sample variance. Treat differences within 10⁻¹² times the larger of overall and largest group variance as ties. Otherwise retain radius48, including for two groups. For one group with only complete readings use 0.99 times the former half-width. Below 48 units replace 2.35 by 2.25 for the six-pair design. Clip at 0 and 100. Zero estimated variance is unresolved. These empirical constants have no universal coverage guarantee.
+
+## Asymmetric intervals from observed upper-tail scarcity
+
+[Report](docs/en/upper48.md) · [Calculator](src/upper48.py) · [Experiment](src/upper48_batch.py). Retain the blend48 estimator and its fallback policy. Use this rule when the group profile is available, b < N, N ≥ 48 and P > 0. For each of the b measured entries including pilots, average its assigned pair percentages. Standardize these b scores using their unweighted mean and sample standard deviation. Let z₁, z₂ and m be the largest, second largest and median of the standardized scores. R = B/P and D is the normalized typical group spread above. H denotes the previous half-width before endpoint clipping. G denotes the same quantity with the additive protective term g removed, retaining the cut c. I denotes the indicator. The two margins are distances from the unchanged point estimate.
+
+```
+f = (b−3)/(N−3)
+A = I[z₂ ≤ 1.5 and m > 0.2 and R < 0.8]
+upper = H [1 + 0.20 A (1−f)² − 0.20 I[m < 0.1]]
+lower = G [0.95 − 0.15 A − 0.06 I[z₁ ≤ 2 and D < 0.375] − 0.12 I[R < 0.65 and b > n]]
+interval = [max(0, estimate − lower), min(100, estimate + upper)]
+```
+
+A is an empirical flag. Ineligible observations retain the previous interval with a null flag. Zero estimated variance remains unresolved. The legacy multiplier and standard error fields describe the symmetric starting interval. Use the reported endpoints for coverage. The matched-length control moves the interval as close to centering on the estimate as [0,100] permits. The complete reference ranks enter only the retrospective assessment.

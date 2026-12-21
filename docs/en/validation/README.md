@@ -118,3 +118,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Shorter intervals for the same measurement budget](RADIUS48_PLAN.md)
 - [Additional precision check](RADIUS48_PRECISION.md)
 - [Controlling excess coverage on mixed and low-variance frames](BLEND48_PLAN.md)
+- [Detecting a sparse upper tail from the current sample](UPPER48_PLAN.md)
