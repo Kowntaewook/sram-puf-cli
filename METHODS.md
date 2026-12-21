@@ -190,3 +190,13 @@ Fit the active residuals using ridge with penalty 0.001. Impose a zero estimated
 This gives the exact mean of P. The constraint sums signed errors on 24 stops and subtracts the sum of P minus its expectation over **all ordinary draws**, then divides by the number of 24 stops. At 36 use the conditional sample directly. Verify the clipped constraints after solving. This controls simulation noise in training. It does not guarantee zero bias in evaluation.
 
 For natural bias diagnostics only, subtract the centered proxy after prediction using the evaluation frame. The baselines use the raw sample mean as proxy. Use unadjusted paired errors for the six primary comparisons with normal intervals adjusted over 18 contrasts as in selective48. Archived history requires the old routing checks. M3 additionally has a maximum fourth-to-fourth span below the threshold in each window.
+
+## Estimation on other recording windows
+
+[order48 report](docs/en/order48.md) · [Validation plan](docs/en/validation/ORDER48_PLAN.md) · [Weights](results/order48/weights.csv)
+
+Choose training records 02–10 or 11–19 in advance. For each board compute the mean, minimum and maximum of its 36 pair scores. For each sample size n in {34, 35, 36}, draw 60,000 ordinary subsets without replacement within each subset. Sort each of the three columns separately and concatenate them into x. For source population mean μ, minimize `mean((wᵀx − μ)²) + 0.01 ||w||²` subject to `sum(w) = 1` and `wᵀE[x] = μ`. In each column, the probability of population rank j at sample rank r is `C(j−1,r−1) C(N−j,n−r) / C(N,n)` for ascending order. The expectation constraint applies before stopping, gating, reversing ranks or clipping.
+
+Use the existing align48 orientation and eligibility checks at 0.2 pp. At 24 retain all 36 paid boards. At 36 omit the one or two influential positions selected by selective48 only from the point estimate. For descending order, reverse each column and exchange the minimum and maximum columns. Apply the corresponding weights for n retained boards and clip to the existing interval. Ineligible cases keep selective48. The interval, population reference and invoice still include the original design. The limit is 48 boards including reservations. The held-out records do not enter the final weight fit. Earlier design choices used both windows, and the tests share devices.
+
+Compare four training and evaluation pairs at natural, 24 and 36 stops using matching draws. Apply the existing paired normal approximation with a Bonferroni correction over 36 contrasts. Report separate conditional draws only in the relevant stop. Preserve the original support counts when adding the separate check of five sparse cells.

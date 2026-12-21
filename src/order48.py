@@ -25,6 +25,7 @@ VIEWS = (
     "m3",
     "bills",
     "weights",
+    "supplement",
 )
 
 

@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Estimation by stop and across all assignments](align48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Transferring the estimator to other records](order48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -78,3 +78,4 @@ For the latest comparison, start with [Estimation by stop and across all assignm
 - [Why the M3 correction failed and when to use the mean](drift48.md)
 - [Selection bias at a rare stop of 36 boards](selective48.md)
 - [Estimation by stop and across all assignments](align48.md)
+- [Transferring the estimator to other records](order48.md)

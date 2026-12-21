@@ -174,8 +174,8 @@ def precision(tables, phase, name, d, r):
             )
 
 
-def summaries(rows):
-    for phase in STAGES:
+def summaries(rows, phases=STAGES):
+    for phase in phases:
         for m in MAIN:
             valid = [r for r in rows if r["phase"] == phase and r["method"] == m and r["supported"]]
             stops = [r for r in valid if r["stop"] != "all"]
@@ -238,6 +238,49 @@ def verify(tables):
         raise ValueError("Missing cost comparison.")
 
 
+def supplement(tables, m3, frames):
+    """Check rare spike stops on independent assignments without changing ordinary frequencies."""
+    needed = {
+        (r["scenario"], r["target"], r["stop"])
+        for r in tables["cells"]
+        if r["phase"] == "confirm"
+        and r["method"] == "order48"
+        and not r["supported"]
+        and r["scenario"] in ("plus10_one", "plus8_one")
+    }
+    if len(needed) != 5:
+        raise ValueError("Unexpected sparse spike cells.")
+    for name, p in prev.previous.cases(m3[0], frames[:2]):
+        if name not in ("plus10_one", "plus8_one"):
+            continue
+        x = p[:, base.boot.TRIPLE_PAIRS].mean(2)
+        a, b, z = base.draw(x, 35007001, 40000)
+        for case, t, k in sorted(needed):
+            if case != name:
+                continue
+            ix = np.flatnonzero(base.prev.stops(z, t) == k)[:3000]
+            d = measure(p, a[ix], b[ix], t, source(name))
+            if len(ix) != 3000 or not np.all(d["ns"] == k):
+                raise ValueError("Incomplete supplement.")
+            for m in MAIN:
+                tables["supplement"].append(
+                    cell(
+                        d,
+                        m,
+                        k,
+                        phase="completed",
+                        scenario=name,
+                        scheme=source(name),
+                        target=t,
+                        kind="supplement",
+                    )
+                )
+    copied = [
+        dict(r, phase="completed") for r in tables["cells"] if r["phase"] == "confirm" and r["supported"]
+    ]
+    tables["summary"].extend(summaries(copied + tables["supplement"], ("completed",)))
+
+
 def run(m3, frames, draw=prev.previous.rare):
     base.verify_model()
     tables = defaultdict(list)
@@ -298,6 +341,7 @@ def run(m3, frames, draw=prev.previous.rare):
         precision(tables, "pooled", name, *(combine(chunks) for chunks in zip(*rows, strict=True)))
     verify(tables)
     tables["summary"] = list(summaries(tables["cells"]))
+    supplement(tables, m3, frames)
     for table, rows in tables.items():
         if not rows or any(isinstance(v, float) and not np.isfinite(v) for r in rows for v in r.values()):
             raise ValueError("Non-finite table.")

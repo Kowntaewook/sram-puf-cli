@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/order48.py --view precision --stop 36
+python3 src/order48.py --phase completed
 python3 src/align48.py --group natural
 python3 src/align48.py --view precision --phase pooled
 python3 src/selective48.py --phase fresh
@@ -127,6 +129,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Transferring the estimator to other records](docs/en/order48.md) · [Plan](docs/en/validation/ORDER48_PLAN.md) · [Tables](results/order48/)
+
+**At 36 boards, RMSE fell from 0.107087 to 0.030576 pp when we trained on records 02–10 and evaluated on 11–19.** In the reverse direction it fell from 0.100106 to 0.032988 pp. Compared with align48 fitted on the same single window, absolute bias and RMSE fell across four window pairs for natural stopping and stops at 24 and 36.
+
+The interval widths and measurement charges stayed fixed within the 48-board cap. Including separate checks for five sparse cells in the second replay, minimum coverage across 55 stops was 95.795%. The simulations rescaled dispersion on the same 345 devices. The previous joint model trained on both original windows had lower RMSE at 36 on those two windows.
+
+### Earlier joint estimation study
 
 [Estimation by stop and across all assignments](docs/en/align48.md) · [Plan](docs/en/validation/ALIGN48_PLAN.md) · [Results](results/align48/)
 

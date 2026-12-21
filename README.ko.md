@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[학습에서 제외한 기록 구간의 추정](docs/ko/order48.md) · [검증 계획](docs/ko/validation/ORDER48_PLAN.md) · [결과표](results/order48/)
+
+**학습과 평가 기록을 분리했을 때 36대 RMSE가 0.107087에서 0.030576%p로 줄었습니다.** 앞뒤 구간을 바꿔도 0.100106에서 0.032988%p로 줄었습니다. 같은 한 구간만 학습한 align48과 비교해 4개 구간 조합의 자연 종료·24대·36대에서 절대 편향과 RMSE가 모두 줄었습니다.
+
+기존 구간 폭과 예약 포함 최대 48대의 비용을 유지했습니다. 두 번째 배정에서 표본이 부족한 5개 조건은 별도로 검증했습니다. 보충 검증을 포함해 55개 종료 조건의 최저 포함률은 95.795%였습니다. 같은 345대에서 산포를 조정한 모의 실험입니다. 두 구간을 모두 학습한 기존 모델은 원래 두 구간에서 36대 RMSE가 더 낮았습니다.
+
+### 직전 종료별 보정 연구
+
 [자연 종료와 대수별 오차의 공동 개선](docs/ko/align48.md) · [검증 계획](docs/ko/validation/ALIGN48_PLAN.md) · [결과표](results/align48/)
 
 **구간과 비용을 유지하며 24대와 36대 점추정값을 함께 보정했습니다.** 두 새 배정에서 직전 selective48 대비 자연 종료 48개 조건 평균 절대 편향은 11.82%, RMSE는 2.22% 줄었습니다. 종료 대수별 55개 모두 두 배정에서 95%를 넘었으며 최저 포함률은 95.845%였습니다.
@@ -338,6 +346,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/order48.py --view precision --stop 36
+python3 src/order48.py --phase completed
 python3 src/align48.py --group natural
 python3 src/align48.py --view precision --phase pooled
 python3 src/selective48.py --phase fresh

@@ -81,7 +81,8 @@ def fit_one(pairs, scheme):
         for method, d in (("order48", 3 * n), ("means_only", n)):
             w = rank_fit(h[:d, :d], expected[:d])
             rows.extend(
-                {"scheme": scheme, "method": method, "size": n, "index": j, "weight": v} for j, v in enumerate(w)
+                {"scheme": scheme, "method": method, "size": n, "index": j, "weight": v}
+                for j, v in enumerate(w)
             )
     return rows
 

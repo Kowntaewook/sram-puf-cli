@@ -107,3 +107,4 @@
 - [M3 저분산 환경의 후속 검증 계획](DRIFT48_PLAN.md)
 - [36대 희소 종료의 선택 편향 보정](SELECTIVE48_PLAN.md)
 - [자연 종료와 대수별 오차의 공동 개선](ALIGN48_PLAN.md)
+- [학습에서 제외한 기록 구간의 추정](ORDER48_PLAN.md)
