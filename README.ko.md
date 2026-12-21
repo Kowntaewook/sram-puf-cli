@@ -10,6 +10,10 @@
 
 ## 최신 결과
 
+[경보 보류와 구간 축소를 따로 조절하기](docs/ko/duet48.md) · [검증 계획](docs/ko/validation/DUET48_PLAN.md) · [48대 비교](results/duet48/cohorts.csv) · [손실 추적](results/duet48/losses.csv)
+
+**duet48은 같은 기기를 새로 배정한 실험에서 48대 592개 조건 모두의 평균 폭을 줄였습니다.** 48대 전체에서 4.25%, 이전에 넓어졌던 160개에서 10.41% 감소했습니다. 비용과 RMSE를 유지하면서 종료 1,789개와 실사용 1,640개 조건 모두에서 관측 포함률과 보정 하한이 95%를 넘었습니다. 과거 축소 손실 7,871건 중 7,842건을 회복했습니다. 새 배정에서는 48대에서 gate48 대비 8,320건을 구제하고 38,038건을 새로 놓쳤습니다. 평균 포함률은 98.1535%에서 98.0280%로 낮아졌고 최저 포함률은 96.1350%에서 96.3350%로 올랐습니다. 48대 경보 정밀도는 72.00%, 재현율은 5.18%였습니다.
+
 [측정 대수별 경보 선택](docs/ko/gate48.md) · [검증 계획](docs/ko/validation/GATE48_PLAN.md) · [결과](results/gate48/summary.csv) · [폭 증가 조건](results/gate48/tradeoffs.csv)
 
 **gate48은 비용과 RMSE를 유지하면서 평균 구간 폭을 0.83924에서 0.80243%p로 4.39% 줄였습니다.** 같은 기기를 새로 배정했을 때 종료 1,789개와 실사용 1,640개 조건의 관측 포함률과 보정 하한이 모두 95% 이상이었습니다. 혼합 실사용 1,632개 조건의 평균 포함률은 98.169%에서 98.111%로 낮아졌습니다. 24·30·36대에서 경보를 적용하고 48대에서 보류해 정밀도는 48.72%에서 63.57%로 올랐고 재현율은 51.51%에서 49.93%로 내려갔습니다. 48대 160개 조건에서는 폭이 늘었습니다. 전체 평균 폭은 기존 신호가 없던 표본에서 별도로 구간을 줄인 덕분에 감소했습니다.
@@ -416,6 +420,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all

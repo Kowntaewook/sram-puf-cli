@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
 python3 src/blend48.py --panel check --method blend48 --group paid --stop all
@@ -148,6 +149,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Independent alert and margin choices](docs/en/duet48.md) · [Protocol](docs/en/validation/DUET48_PLAN.md) · [48-board comparison](results/duet48/cohorts.csv) · [Losses](results/duet48/losses.csv)
+
+**duet48 reduced mean width in all 592 paid 48-board cells on fresh assignments of the same devices.** The mean reduction at 48 was 4.25% and reached 10.41% in the 160 previously wider cells. All 1,789 decision and 1,640 paid cells cleared both 95% coverage checks at identical cost and RMSE. We recovered 7,842 of 7,871 historical cut losses. On fresh draws at 48, 8,320 hits were gained and 38,038 lost compared with gate48. Mean coverage fell from 98.1535% to 98.0280% and minimum coverage rose from 96.1350% to 96.3350%. Alert precision at 48 was 72.00% with 5.18% recall.
 
 [Choosing the alert by measured board count](docs/en/gate48.md) · [Protocol](docs/en/validation/GATE48_PLAN.md) · [Results](results/gate48/summary.csv) · [Tradeoffs](results/gate48/tradeoffs.csv)
 

@@ -373,3 +373,26 @@ For a visible interval [L, U] and estimate x after this choice, return [L + dL(x
 The [support calculation](src/gate48_support.py) is diagnostic. For each pilot triple that selects 48, let M, K and q be a group's remaining count, remaining top-ranked count and quota. Compute p(j) = C(K,j) C(M−K,q−j) / C(M,q) for j = 0,1. In the product of the group polynomials p(0) + p(1)z, sum coefficients through degree one minus the number of top entries in the pilot, taking zero for a negative cutoff. Average over compatible triples. This probability conditions on stopping, without a further eligibility filter.
 
 The [paired audit](src/gate48_audit.py) counts an observed change D of +1 for a recovered interval, −1 for a loss and zero otherwise. For k equally weighted paid cells, the assignment standard error of the mean change in percentage points is 100 sqrt(Σ s²(Dᵢ)/nᵢ)/k. This treats the separate random assignments as independent conditional on the fixed frames. It does not measure between-device or between-lot uncertainty. Detector totals use only the paid view. A suppressed alert contributes no positive prediction and the corresponding sparse event remains in the denominator of recall.
+
+## Separate alert and margin decisions at 48 boards
+
+[Protocol](validation/DUET48_PLAN.md) · [Report](docs/en/duet48.md) · [Tables](results/duet48/)
+
+[duet48](src/duet48.py) inherits the gate48 survey, fallback rules and all estimates below 48 paid boards. For eligible draws at 48, use the visible margins of gate_only around estimate x. Let A be the original upper48 signal, m the standardized sample median and H the original blend48 half-width before clipping. The new features are computed as follows.
+
+1. Let sᵢ be board i's mean observed score. For group g let n_g be its observed size. Compute B = Σ_g n_g (mean_g − mean)² / Σᵢ (sᵢ − mean)² using all 48 scores including pilots. This is the share of sample variation explained by group means.
+2. Each fully measured board contributes nine offsets. Offset r is the mean of the eight pair scores involving record r minus that board's mean over all 36 pairs. Average these offsets across the fully measured boards, including pilots. Divide the largest mean offset by the sample SD of the 45 nonpilot scores to obtain J. The records must be aligned across boards.
+3. At the maximizing position, C is the proportion of full boards with a positive offset. Use the largest such proportion when positions tie. Offset ties and positive comparisons use a tolerance of 1e−12 pp.
+
+At 48 require A, B ≥ 0.55 and J ≥ 0.20 for an alert. Add 0.20 (1 − 45/(N − 3))² H to the upper endpoint on applied alerts. The lower margin is independent of this flag. Apply proportional cuts to the visible margins according to this table. A value within 1e−12 below a new inclusive cutoff is treated as equal. The strict test at 0.15 is complementary.
+
+| Region | Lower fraction | Upper fraction |
+| --- | ---: | ---: |
+| m ≥ 0.10 and J ≥ 0.25 | 0.20 | 0 |
+| m ≥ 0.10 and J < 0.15 and C < 0.75 | 0 | 0.25 |
+| m < 0.10 | 0 | min(0.25, max(0, 5 × (0.075 − m))) |
+| Otherwise | 0 | 0 |
+
+For margins L and U and fractions dL and dU, the result is [x − L(1 − dL), min(100, x + U(1 − dU) + addition)]. Alert-only uses the gate48 cuts with the addition. Trim-only uses the table without the addition. Only a lower cut can coincide with an alert. The observed coverage interaction is the joint minus trim-only rate less the alert-only minus gate48 rate. Zero is expected from the separate endpoints and does not establish statistical independence.
+
+The [audit](src/duet48_audit.py) identifies the 160 cells using stream 6, paid 48 and gate48 width greater than upper48 by more than 1e−12 pp. It carries frame, window and target to streams 5 and 7. In the matched analysis each affected cell has equal weight after averaging its neighbours with eight shared records and the first record present. For signal totals, count the paid view once. The earlier 7,871 cases compare gate_only with gate48 in stream 5. Recovery is computed on these very same assignments. All gains and losses against gate48 are counted separately. The paired assignment standard error uses the gate48 formula above. Columns measuring the new cuts and record diagnostics in the signal table apply only at 48.
