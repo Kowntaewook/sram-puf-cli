@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[혼합 구성과 저분산 환경 검증](docs/ko/blend48.md) · [검증 계획](docs/ko/validation/BLEND48_PLAN.md) · [결과표](results/blend48/) · [기존 미달 6건](results/blend48/misses.csv)
+
+**blend48은 비용과 RMSE를 유지하면서 평균 구간 폭을 mix57에서 6.10%, mix66에서 34.06%, M3에서 1.00% 줄였습니다.** 기존 구간에 새로 무작위 배정한 실사용 대수별 결과입니다. 추가 구간을 포함해 새 배정의 종료 대수별 1,789개와 실사용 대수별 1,640개 조건이 관측 포함률과 보정 하한 모두 95% 이상이었습니다. 과거 배정의 하한 미달 6건은 해소했고 다른 24대 종료 두 사건에서 새로 하한이 미달했습니다. 같은 기기를 재사용한 검증입니다.
+
+### 이전 비교
+
 [같은 비용에서 구간 폭 줄이기](docs/ko/radius48.md) · [검증 계획](docs/ko/validation/RADIUS48_PLAN.md) · [결과표](results/radius48/) · [추가 정밀 검증](results/radius48/precision.csv)
 
 **기존 51개 구성에서 radius48은 점추정과 측정 횟수를 유지하면서 평균 구간 폭을 20.39% 줄였습니다.** 첫 실행의 실제 사용 대수별 평균 포함률은 99.38%에서 98.88%로 내려갔습니다. 57개 혼합 구성에서도 폭은 19.56% 줄었지만 평균 포함률은 99.31%로 높았습니다. 48대 한도에서 가능한 모든 종료·실사용 대수 조건의 관측 포함률이 95% 이상이었습니다. 추가 기록 조합 50개에서 다중 비교를 보정한 하한은 6건이 미달했습니다. 같은 기기로 반복 수를 늘린 별도 정밀 검증에서는 1,150개 하한이 모두 통과했습니다.
@@ -400,6 +406,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops
 python3 src/flex48.py --view diagnosis --repeat 1

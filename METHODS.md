@@ -331,3 +331,19 @@ h = (z0 + sqrt(f) * g * (z - z0)) * sqrt(max(between, pool) + within)
 ```
 
 Since both weights are in [0,1] and z0 ≤ z, the interval is nested in flex48 even after clipping. Inclusion can only decrease on a matched draw. For N < 48 use 2.35 in place of 3 with the previous six-pair design. Zero estimated variance remains unresolved and counts as a miss. These multipliers are empirical. The adjusted Wilson limits quantify Monte Carlo uncertainty at each fixed frame and event.
+
+## Mixed groups and low variance
+
+[Report](docs/en/blend48.md) · [Calculator](src/blend48.py) · [Simulation](src/blend48_design.py). Retain the previous sampling design. Write B, P and W for between, pool and within above. Here z denotes the **final** radius48 multiplier and z0 its base. For shape only, use the scores of all sampled entries including the pilots. Divide both of the following quantities by the sample standard deviation across all scores. D uses the square root of the median of group sample variances. L uses the unweighted population standard deviation of the group means after excluding the group with largest sample variance.
+
+```
+C(x) = min(1, max(0, x))
+r = B / P                 f = (b−3) / (N−3)           a = n / b
+u = C(8D−3) if n = b else 0
+v = C(6L−1)
+c = (1−u) [0.10 v C(2r) a + 0.05 C(5r−4)]
+g = (1−u) 0.08 C(6f−3) C(5(0.9−r)) (1−v) a⁴
+h = [z − u(z−z0)] (1−c+g) sqrt(B + (1−0.9u) max(P−B,0) + W)
+```
+
+For three or more groups require two observations in each group, positive overall spread, P > 0 and a unique largest sample variance. Treat differences within 10⁻¹² times the larger of overall and largest group variance as ties. Otherwise retain radius48, including for two groups. For one group with only complete readings use 0.99 times the former half-width. Below 48 units replace 2.35 by 2.25 for the six-pair design. Clip at 0 and 100. Zero estimated variance is unresolved. These empirical constants have no universal coverage guarantee.

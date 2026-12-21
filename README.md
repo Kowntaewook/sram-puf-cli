@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/blend48.py --panel check --method blend48 --group paid --stop all
 python3 src/radius48.py --panel fresh --method radius48 --group stops --stop all
 python3 src/flex48.py --view overall --method flex48 --group stops
 python3 src/flex48.py --view diagnosis --repeat 1
@@ -145,6 +146,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Mixed and low-variance frames](docs/en/blend48.md) · [Protocol](docs/en/validation/BLEND48_PLAN.md) · [Results](results/blend48/) · [Six earlier misses](results/blend48/misses.csv)
+
+**With unchanged RMSE and costs, blend48 shortened mean intervals by 6.10% on mix57, 34.06% on mix66 and 1.00% on M3.** These results use fresh assignments on the original windows, grouped by paid count. Including additional windows, all 1,789 reachable decision cells and 1,640 paid cells cleared both observed coverage and adjusted lower limits of 95% on fresh assignments. The replay recovered all six earlier lower-limit misses but two other stop-24 events missed the adjusted threshold. These checks reuse existing devices.
+
+### Previous comparison
 
 [Shorter intervals for the same budget](docs/en/radius48.md) · [Plan](docs/en/validation/RADIUS48_PLAN.md) · [Results](results/radius48/) · [Precision check](results/radius48/precision.csv)
 
