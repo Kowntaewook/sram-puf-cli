@@ -91,7 +91,7 @@ def calculate(data, total, target, stop, *, scheme):
     return out
 
 
-def main(*, views=VIEWS, reader=read, calculator=calculate, description=__doc__):
+def main(*, views=VIEWS, reader=read, calculator=calculate, description=__doc__, compressed=None):
     fit = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     fit.add_argument("--fit", choices=SCHEMES, help="Training records 02–10 (early) or 11–19 (late).")
     if any(v.split("=")[0] in ("--schedule", "--input") for v in sys.argv[1:]):
@@ -106,7 +106,15 @@ def main(*, views=VIEWS, reader=read, calculator=calculate, description=__doc__)
             choices=SCHEMES,
             help="Required only for external input. Choose the training window (early 02–10, late 11–19).",
         )
+        if compressed is not None:
+            live.add_argument(
+                "--compressed", action="store_true", help="Use the separate SD 0.50 simulation rule."
+            )
         opt = live.parse_args()
+        if compressed is not None and opt.compressed:
+            if opt.scope != "external" or opt.input is None:
+                live.error("--compressed is for simulated external input only.")
+            calculator = compressed
         if opt.scope == "external" and opt.input is not None:
             if opt.fit is None:
                 live.error("External input requires --fit early or --fit late.")
