@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Independent validation on 154 IoT-LAB M3 boards](m3_48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Why the M3 correction failed and when to use the mean](drift48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -75,3 +75,4 @@ For the latest comparison, start with [Independent validation on 154 IoT-LAB M3 
 - [Refitting the correction after removing chip groups](robust48.md)
 - [Bounded corrections and interval width](range48.md)
 - [Independent validation on 154 IoT-LAB M3 boards](m3_48.md)
+- [Why the M3 correction failed and when to use the mean](drift48.md)

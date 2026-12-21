@@ -12,6 +12,9 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/drift48.py --phase repeat
+python3 src/drift48.py --view history
+python3 src/drift48.py --view follow --kind conditional
 python3 src/m3_48.py --group natural
 python3 src/m3_48.py --view stops --method balanced
 python3 src/m3_48.py --view savings --target all
@@ -120,6 +123,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Low-dispersion switch](docs/en/drift48.md) · [Validation plan](docs/en/validation/DRIFT48_PLAN.md) · [Tables](results/drift48/)
+
+**The new CLI uses the reserved mean when board scores cluster tightly.** On M3 the previous correction estimated 3.970% against a 5.688% reference and every interval missed. On matched assignments, average absolute bias fell from 1.717765 to 0.000037 pp, RMSE from 1.717825 to 0.020962 pp and width from 1.23250 to 0.11118 pp.
+
+Minimum coverage at 24 reached 98.63% on new assignments. The plan still used at most 36 boards including reservations and 37.16% fewer starts than fixed46. Every historical AuthentiMem assignment retained the previous estimate. Two rare 36-board cells on simulated distributions showed higher errors. M3 informed this rule and cannot reach stops of 36 or 48.
+
+### First independent test
 
 [Independent validation on 154 IoT-LAB M3 boards](docs/en/m3_48.md) · [Result tables](results/m3_48/)
 

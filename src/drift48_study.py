@@ -35,7 +35,7 @@ def predict(y, z, total, t, k):
     if y.shape[1] != base.PREFIX[t] or z.shape != (len(y), k):
         raise ValueError("Supply only reserved means and reached triples.")
     p, mid, h = base.frozen.predictions(y, z, total, t, k)["balanced"]
-    chosen, switched, fpc = select(y, total, (p, mid, h))
+    chosen, switched, fpc = select(y, total, (p, mid, h), initial=True)
     mean = y.mean(1)
     new_h = np.maximum(rule.FLOOR, rule.SCALE * fpc)
 
@@ -77,7 +77,7 @@ def score(data, truth, family):
     }
 
 
-def check_live(pairs, ids, cols, z, t, k, row):
+def check_live(pairs, ids, cols, z, t, k, row, *, initial=True):
     n = base.PREFIX[t]
     data = {
         "prefix": [
@@ -86,7 +86,7 @@ def check_live(pairs, ids, cols, z, t, k, row):
         ],
         "continuation_pct": z[n:k].tolist(),
     }
-    live = rule.calculate(data, len(pairs), t, k)
+    live = rule.calculate(data, len(pairs), t, k, initial=initial)
     np.testing.assert_allclose(
         [live[m] for m in ("verification_pct", "lower_pct", "upper_pct")], row, atol=1e-10, rtol=0
     )
@@ -108,6 +108,9 @@ def bounds(i, pairs):
         n = base.PREFIX[t]
         # A board mean equals its mean over triples. The same top-n bound applies.
         limit = base.se_bound(f[:, None], n)
+        # If no n boards have identical scores the singleton guard also stays off.
+        if np.min(np.ptp(np.lib.stride_tricks.sliding_window_view(np.sort(f), n), axis=1)) <= rule.EPS:
+            raise ValueError("M3 permits a constant reservation.")
         if limit > rule.LIMIT:
             raise ValueError("Mean routing is not certain on this frame.")
         yield {

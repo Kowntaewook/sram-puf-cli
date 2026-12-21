@@ -104,3 +104,4 @@
 - [보정량 제한과 구간 중점 유지](RANGE48_POLICY.md)
 - [종료 대수별 오차를 고려한 보정 강도 조절](RANGE48_BALANCE.md)
 - [IoT-LAB M3 보드 154대 독립 검증](M3_48_PLAN.md)
+- [M3 저분산 환경의 후속 검증 계획](DRIFT48_PLAN.md)

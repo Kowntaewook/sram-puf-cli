@@ -36,7 +36,15 @@ def check(job, rare=reservations):
         if len(y):
             se, core = diagnostics(y)
             records[sample, t, stop].append(
-                (len(y), int(rule.choose(se, core).sum()), se.min(), core.min(), se.sum(), key, proposals)
+                (
+                    len(y),
+                    int(rule.choose(se, core, y.shape[1]).sum()),
+                    se.min(),
+                    core.min(),
+                    se.sum(),
+                    key,
+                    proposals,
+                )
             )
 
     for sample in old.SEEDS:
