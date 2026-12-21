@@ -98,11 +98,24 @@ def main():
 
         import natural48
 
-        opt, rest = fit.parse_known_args()
-        sys.argv[1:] = rest
-        natural48.execute(
-            natural48.parser(__doc__, views=VIEWS), calculator=partial(calculate, scheme=opt.fit)
+        live = natural48.parser(__doc__, views=VIEWS)
+        live.allow_abbrev = False
+        live.add_argument(
+            "--fit",
+            choices=SCHEMES,
+            help="Required only for external input. Choose the training window (early 02–10, late 11–19).",
         )
+        opt = live.parse_args()
+        if opt.scope == "external" and opt.input is not None:
+            if opt.fit is None:
+                live.error("External input requires --fit early or --fit late.")
+        elif opt.fit is not None:
+            live.error("--fit is for external input only.")
+        try:
+            result = natural48.run(opt, calculator=partial(calculate, scheme=opt.fit))
+            natural48.display.show(result, opt.format, None)
+        except (ValueError, OSError, OverflowError) as exc:
+            live.error(str(exc))
         return
     import m3_48
 
