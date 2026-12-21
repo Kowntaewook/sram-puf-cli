@@ -63,16 +63,18 @@ def extra_cases(frames):
         )
 
 
-def shared_rare(frames):
+def shared_rare(frames, *, start=39008000, skip=()):
     """Re-use uniform permutations across targets. Check stop 36 only after failing 24."""
-    scoring = {name: p[:, base.boot.TRIPLE_PAIRS].mean(2) for name, _, p in extra_cases(frames)}
+    scoring = {
+        name: p[:, base.boot.TRIPLE_PAIRS].mean(2) for name, _, p in extra_cases(frames) if name not in skip
+    }
     found = {key: [] for key in scoring}
     left = dict.fromkeys(scoring, 3000)
     tried = dict.fromkeys(scoring, 0)
     for b in range(500):
         if not any(left.values()):
             break
-        a, c = base.prev.draw(345, 39008000 + b, 20000)
+        a, c = base.prev.draw(345, start + b, 20000)
         for key, x in scoring.items():
             if not left[key]:
                 continue

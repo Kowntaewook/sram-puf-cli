@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[분산을 조정하지 않은 원본 기록의 추정](docs/ko/native48.md) · [검증 계획](docs/ko/validation/NATIVE48_PLAN.md) · [결과표](results/native48/)
+
+**AuthentiMem 원본 20개 구간에서 자연 종료의 평균 절대 편향은 0.23144에서 0.01266%p로, 평균 RMSE는 0.33630에서 0.08962%p로 줄었습니다.** band48 대비 종료 대수별 240개 조건 모두에서 RMSE가 줄었고 194개에서는 두 오차가 함께 줄었습니다. 24·36·48대 종료의 최저 포함률은 각각 98.50%, 98.40%, 98.13%였습니다. 구간 폭을 유지했고 측정량도 평균 46.18대, 309.54회로 같았습니다.
+
+같은 345대에 대한 별도 기준 기록이 각 9회씩 있을 때의 반복 측정 결과입니다. 기존에 편향이 커진 여섯 조건은 새 모의 배정에서 모두 개선됐고, 대응하는 원본에서는 네 조건에서 두 오차가 함께 줄었습니다. 보고서에서 두 평가와 남은 열세를 구분했습니다.
+
+### 이전 저분산 보정 연구
+
 [36대 종료의 분산과 첫 기록을 포함한 구간의 편향](docs/ko/band48.md) · [검증 계획](docs/ko/validation/BAND48_PLAN.md) · [결과표](results/band48/)
 
 **학습에서 뺀 두 원래 기록 구간에서 36대 RMSE가 공동 학습보다 28.81%, 33.86% 낮았습니다.** 같은 한 구간을 학습한 order48과 비교해 12개 짝비교에서 모두 RMSE가 줄었고 5개에서 절대 편향 감소까지 통계적으로 확인했습니다. 구간 폭과 예약 포함 최대 48대의 비용을 유지했고 두 배정 모두 기존 55개 종료 조건의 최저 포함률이 95%를 넘었습니다.
@@ -354,6 +362,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/native48.py --phase raw
+python3 src/native48.py --view stress
 python3 src/band48.py --view precision --stop 36
 python3 src/band48.py --view zoom
 python3 src/band48.py --phase completed

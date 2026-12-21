@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/native48.py --phase raw
+python3 src/native48.py --view stress
 python3 src/band48.py --view precision --stop 36
 python3 src/band48.py --view zoom
 python3 src/band48.py --phase completed
@@ -132,6 +134,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Estimation on the original measurement scale](docs/en/native48.md) · [Plan](docs/en/validation/NATIVE48_PLAN.md) · [Tables](results/native48/)
+
+**Across 20 unscaled AuthentiMem windows, mean absolute bias at natural stopping fell from 0.23144 to 0.01266 pp and mean RMSE from 0.33630 to 0.08962 pp.** Against band48, RMSE fell in all 240 stop conditions and both errors fell in 194. Minimum coverage was 98.50%, 98.40% and 98.13% at 24, 36 and 48 boards. The rule retains interval width and averages 46.18 boards and 309.54 reads per run.
+
+The comparison assumes nine existing reference records on each of the same 345 boards. It measures repeat sampling on a fixed panel. All six prior regressions improved on new simulated draws, with four joint gains on the corresponding original data. The report separates these results and documents the remaining bias increases.
+
+### Previous calibration at low dispersion
 
 [Variance at 36 boards and bias in the first nine records](docs/en/band48.md) · [Plan](docs/en/validation/BAND48_PLAN.md) · [Tables](results/band48/)
 

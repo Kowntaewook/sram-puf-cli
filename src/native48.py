@@ -23,6 +23,7 @@ VIEWS = (
     "width",
     "stress",
     "sensitivity",
+    "slices",
 )
 LOW, HIGH = 1.5, 3.0
 PSEUDO = 24
