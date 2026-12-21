@@ -27,28 +27,28 @@ VIEWS = (
     "holdout",
     "precision",
 )
-COLUMNS = ("direction", "low", "high", "triple_high", "mismatch")
+RANKS = (0, 30, 33, 34, 35)
+SPREAD = 0.85
+COLUMNS = tuple(f"r{j + 1}" for j in RANKS) + ("triple_high", "mismatch")
 
 
 def direction(y):
     """Require variation in the middle and concentration at one end."""
     a = sorted(y)
     left, right = a[1] - a[0], a[-1] - a[-2]
-    if a[-4] - a[3] < 0.60 - EPS or min(left, right) > 0.05 + EPS or abs(left - right) <= EPS:
+    if a[-4] - a[3] < SPREAD - EPS or min(left, right) > 0.05 + EPS or abs(left - right) <= EPS:
         return 0
     return 1 if left < right else -1
 
 
 def features(y, z, sign):
     mu = fmean(y)
-    e = max(abs(t - v) for v, t in zip(y[: len(z)], z, strict=True))
-    return (
-        sign,
-        (min(y) if sign > 0 else max(y)) - mu,
-        (max(y) if sign > 0 else min(y)) - mu,
-        (max(z) if sign > 0 else min(z)) - mu,
-        sign * e,
-    )
+    ordered = sorted(y, reverse=sign < 0)
+    ranks = tuple(ordered[j] - mu for j in RANKS)
+    if len(z) == 24:
+        return (*ranks, 0.0, 0.0)
+    e = max(abs(t - v) for v, t in zip(y, z, strict=True))
+    return (*ranks, (max(z) if sign > 0 else min(z)) - mu, sign * e)
 
 
 @cache
@@ -96,10 +96,11 @@ def calculate(data, total, target, stop):
     return out
 
 
-def read(view):
+def read(view, first=False):
     if view not in VIEWS:
         raise ValueError("Unknown comparison.")
-    with (OUT / (view + ".csv")).open(newline="") as f:
+    folder = OUT / "first" if first else OUT
+    with (folder / (view + ".csv")).open(newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -116,6 +117,7 @@ def main():
         allow_abbrev=False,
         epilog="See --schedule --help or --input - --help for live measurements.",
     )
+    p.add_argument("--first", action="store_true", help="Show the initial frozen comparison.")
     p.add_argument("--view", choices=VIEWS, default="summary")
     p.add_argument("--format", choices=("json", "table", "csv"), default="table")
     p.add_argument("--target-rmse", dest="target", type=float)
@@ -134,13 +136,13 @@ def main():
         p.add_argument("--" + field)
     a = p.parse_args()
     try:
-        rows = read(a.view)
+        rows = read(a.view, a.first)
     except ValueError as exc:
         p.error(str(exc))
     if a.view == "summary" and not a.group:
         a.group = "stops"
     for k, v in vars(a).items():
-        if k not in ("view", "format") and v is not None:
+        if k not in ("view", "format", "first") and v is not None:
             rows = [r for r in rows if r.get(k) == str(v)]
     if not rows:
         p.error("No matching rows.")

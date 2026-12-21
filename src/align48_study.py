@@ -10,7 +10,7 @@ import numpy as np
 import align48_fit as model
 from align48_fit import prev, rule
 
-PHASES = {"development": 27007001, "check": 28007001, "confirm": 29007001}
+PHASES = {"development": 27007001, "check": 30007001, "confirm": 31007001}
 MAIN = ("drift48", "selective48", "align48")
 RARE = prev.RARE
 base = prev.base
@@ -247,7 +247,7 @@ def inherit(tables, m3):
     for i, p in enumerate(m3):
         list(prev.study.bounds(i, p))
         a = np.sort(p.mean(1))
-        if a[-4] - a[3] >= 0.6 - rule.EPS:
+        if a[-4] - a[3] >= rule.SPREAD - rule.EPS:
             raise ValueError("M3 needs a new replay.")
     tables["history"] = prev.history()
     for table in ("m3", "bills"):
