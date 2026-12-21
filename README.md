@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/external51.py --view overall --source mix --group paid --stop all
 python3 src/block48.py --phase raw --group stops --repeat 0
 python3 src/block48.py --view paid --method block48 --stop 36 --format csv
 python3 src/quota48.py --phase raw --group stops
@@ -141,6 +142,10 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[External validation with frozen estimators](docs/en/external51.md) · [Plan](docs/en/validation/EXTERNAL51_PLAN.md) · [Tables](results/external51/)
+
+**Replication of block48 and quota48 remains open.** Neither new source (12 Nordic and 7 ESP32 devices) supplies the original 345-position mapping. We tested small-frame procedures separately. In a mixed sensitivity study with 51 entries, using the narrow radius passed only 55 of 288 stopping conditions in each stream. Costs averaged about 35 entries and 276 records within the 48-entry cap. These mixed results describe a changed sampling design.
 
 [Sampling by chip number within each part](docs/en/block48.md) · [Plan](docs/en/validation/BLOCK48_PLAN.md) · [Tables](results/block48/)
 

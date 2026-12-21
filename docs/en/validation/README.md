@@ -113,3 +113,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [How much historical data does a repeat measurement need?](LEAN48_PLAN.md)
 - [Estimating mismatch without board histories](QUOTA48_PLAN.md)
 - [Sampling by chip number within each part](BLOCK48_PLAN.md)
+- [External validation with frozen estimators and a 48-device cap](EXTERNAL51_PLAN.md)

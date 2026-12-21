@@ -288,3 +288,17 @@ Build candidate allocations within a part by dynamic programming over full and s
 Cap the interval radius at the previous radius for the same reservation and paid count. Before capping, multiply the highest projected development SD by 2.4 and round up to 0.01 pp. Compare paired squared errors using the standard error of the within-draw difference. The upper limit uses a normal quantile at 1 minus 0.05 divided by the phase-specific number of cells. Score coverage with the same families as quota48. In the permutation stress report the conservative raw-window Wilson family sizes remain 240 nominal and 220 paid. Results without perturbations use 20, 2 and 2 windows separately. The ordinary draw, conditional draw and separate paid-36 pilot streams use the quota48 seeds plus 3,000,000 times the repeat index. Within-part ranks and triple indices use the independent NumPy seed vector [64007001, repeat, 100 × window + target index, permutation]. Index targets in ascending order from zero.
 
 The [component check](results/block48/precision.csv) separates between-board variance and short-read noise after the sample is fixed. Neither full-frame term reaches the estimator. The live default is quota48 because the ordinal design depends on the original mapping. The operator must check physical identity externally.
+
+## External repeatability and allocation sensitivity
+
+The [report](docs/en/external51.md) separates applicability from [sampling diagnostics](results/external51/diagnostic.csv). No prior model was fitted or resized. Each input matrix holds 36 pair mismatch percentages for each entry. A sum of ones times zeros over bit positions verifies each row sum. Uniform bit sampling with replacement gives a binomial count with 128 trials and success probability equal to the full pair percentage divided by 100.
+
+For the exploratory mixed experiment let N = 51, with three pilots measured in full. After any pilot triple, let M_g be residual group sizes, q_g the numbers drawn uniformly without replacement and b the total paid count. Allocate at least one draw per group, then maximize (b−3)M_g − 48q_g at each remaining slot, subject to capacity and breaking ties in source order. The ungrouped case has one group. Permute the b−3 slots uniformly. Of these n−3 use all nine records and the remaining b−n use independent uniform triples. Charge 9n + 3(b−n) records. Each entry's triple score averages three pair scores. Its expectation equals the nine-record mean because every pair appears in seven of 84 triples.
+
+The estimator sums the three pilot means and the residual sample totals multiplied by M_g/q_g, then divides by N. For each pilot set the conditional expectation is the full-frame mean. This remains true given any event determined by the pilots. A post hoc diagnostic integrates the following conditional variance over all eligible pilot sets, then takes a square root per cell. S_g² is the residual variance of entry means with divisor M_g−1. V_g averages the per-entry variance over all 84 triples with divisor 84.
+
+```
+sum_g (M_g/N)^2 [(1/q_g - 1/M_g) S_g^2 + (b-n)/(b-3) V_g/q_g]
+```
+
+The first term accounts for entry selection and the second for short readings. Interval coverage is simulated. A cell's empirical absolute bias is the magnitude of its signed mean error. Aggregation gives each evaluable cell equal weight. The overall view retains the separate phase-specific multiplicity adjustments and keeps unresolved cells in the denominator.

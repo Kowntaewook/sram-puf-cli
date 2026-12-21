@@ -10,6 +10,10 @@
 
 ## 최신 결과
 
+[고정 추정법의 외부 검증](docs/ko/external51.md) · [검증 계획](docs/ko/validation/EXTERNAL51_PLAN.md) · [결과표](results/external51/)
+
+**block48과 quota48의 독립 재현 여부는 미확인입니다.** 신규 자료인 Nordic 12대와 ESP32 7대에는 기존 345개 위치에 필요한 부품·칩 정보가 없어 소규모 측정법을 따로 검증했습니다. 51개 항목을 섞어 표본 배정을 바꾼 보조 실험에서는 좁은 반폭을 적용했을 때 두 실행 모두 종료 대수별 288개 조건 중 55개만 통과했습니다. 평균 약 35개 항목과 276개 기록을 사용했고 최대 48개를 지켰습니다.
+
 [부품 내 칩 번호에 따른 표본 추출과 순서 의존성](docs/ko/block48.md) · [검증 계획](docs/ko/validation/BLOCK48_PLAN.md) · [결과표](results/block48/)
 
 **원래 칩 번호를 유지했을 때 block48은 평균 41.24대와 294.72회로 기존 측정량을 유지하면서 평균 RMSE를 0.127974에서 0.085540%p로 줄였습니다.** 구간 폭은 31.52% 감소했고 두 실행 모두 실제 대수별 264개 조건에서 95% 이상이었습니다. 관측 절대 편향은 줄었지만 두 방식 모두 설계상 편향은 0입니다. 원본 결정 대수별 평균 RMSE는 lean48보다 4.40% 낮았고 자연 종료 RMSE는 11.00% 높았습니다.
@@ -386,6 +390,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/external51.py --view overall --source mix --group paid --stop all
 python3 src/block48.py --phase raw --group stops --repeat 0
 python3 src/block48.py --view paid --method block48 --stop 36 --format csv
 python3 src/quota48.py --phase raw --group stops

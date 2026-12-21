@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Sampling by chip number within each part](block48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [External validation with frozen estimators and a 48-device cap](external51.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -84,3 +84,4 @@ For the latest comparison, start with [Sampling by chip number within each part]
 - [How much historical data does a repeat measurement need?](lean48.md)
 - [Estimating mismatch without board histories](quota48.md)
 - [Sampling by chip number within each part](block48.md)
+- [External validation with frozen estimators and a 48-device cap](external51.md)
