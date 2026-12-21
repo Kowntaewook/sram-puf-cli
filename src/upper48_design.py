@@ -37,6 +37,9 @@ def predict(survey, observed, n, b, controls):
     ok = flag = np.zeros(len(h), dtype=bool)
     if order is None:
         result["upper48"] = result["blend48"]
+        if controls:
+            # No adjustment is possible on a census or without a group profile.
+            result.update(no_alert=result["blend48"], equal_width=result["blend48"])
         return result, ok, flag
     ok = profile[2] & (P > 0)
     ratio = np.divide(B, P, out=np.zeros_like(P), where=P > 0)
