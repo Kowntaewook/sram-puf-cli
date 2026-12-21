@@ -16,13 +16,13 @@ def scheme(i):
     return "late" if i in (0, 2, 21) or 4 <= i < 12 else "early"
 
 
-def held(path):
+def held(path, *, windows=EXTRA):
     import h5py
 
     with path.open("rb") as f:
         if file_digest(f, "sha256").hexdigest() != base.prev.AUTH_HASH:
             raise ValueError("Unexpected source hash.")
-    frames = [[], []]
+    frames = [[] for _ in windows]
     with h5py.File(path, "r") as mat:
         seen = set()
         for parts in mat["sram"].values():
@@ -35,7 +35,7 @@ def held(path):
                         raise ValueError("Invalid board.")
                     seen.add(obj.id)
                     data = obj[:]
-                    for rows, idx in zip(frames, EXTRA, strict=True):
+                    for rows, idx in zip(frames, windows, strict=True):
                         rows.append(base.prev.differences(data[list(idx)]))
     if len(seen) != 345:
         raise ValueError("Invalid frame.")

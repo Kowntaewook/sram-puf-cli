@@ -15,17 +15,19 @@ def ordinary(i):
     return prev.draw(345, ORDINARY + i, 20000)
 
 
-def early(x, i, j, *, fast=False):
+def early(x, i, j, *, fast=False, seed=None):
+    seed = LOW if seed is None else seed
     t, k = RARE[j]
     inverse = None
     if fast:
         from margin48_inverse import invert
 
         inverse = invert
-    return conditional(x, t, k, LOW + 100 * i + j, COUNT, inverse=inverse)
+    return conditional(x, t, k, seed + 100 * i + j, COUNT, inverse=inverse)
 
 
-def direct(x, i):
+def direct(x, i, *, seed=None):
+    seed = DIRECT if seed is None else seed
     # Shared batches across targets. Retain matching draws in their original order.
     chunks = {key: [] for key in EXTRA}
     remain = dict.fromkeys(EXTRA, COUNT)
@@ -33,7 +35,7 @@ def direct(x, i):
     for j in range(200):
         if not any(remain.values()):
             break
-        a, b = prev.draw(len(x), DIRECT + 1000 * i + j, 20000)
+        a, b = prev.draw(len(x), seed + 1000 * i + j, 20000)
         z = x[a, b]
         stops = {t: prev.stops(z, t) for t in {u for (u, v) in EXTRA if remain[u, v]}}
         for key in EXTRA:
