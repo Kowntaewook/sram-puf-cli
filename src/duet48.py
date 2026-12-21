@@ -31,9 +31,10 @@ TOL = 1e-12
 
 def policy(raw, share, peak, agreement, mid, eligible=True, clip=lambda x: max(0.0, min(0.25, x))):
     """The signal only authorizes an upper addition. Neither cut uses this decision."""
-    enabled = eligible & (share >= 0.55) & (peak >= 0.20)
-    lower = 0.20 * (eligible & (mid >= 0.10) & (peak >= 0.25))
-    upper = 0.25 * (eligible & (mid >= 0.10) & (peak < 0.15) & (agreement < 0.75))
+    # Treat roundoff at a decision threshold as equality on both paths.
+    enabled = eligible & (share >= 0.55 - TOL) & (peak >= 0.20 - TOL)
+    lower = 0.20 * (eligible & (mid >= 0.10 - TOL) & (peak >= 0.25 - TOL))
+    upper = 0.25 * (eligible & (mid >= 0.10 - TOL) & (peak < 0.15 - TOL) & (agreement < 0.75))
     upper += eligible * clip(5 * (0.075 - mid))
     return enabled, raw & enabled, lower, upper
 

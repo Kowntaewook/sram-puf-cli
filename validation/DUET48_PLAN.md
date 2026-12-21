@@ -16,3 +16,7 @@ Rebuild streams 0–6 with their original Wilson families. The 160 wider cells a
 Use stream 7 at base seed 140007001 plus existing frame and window offsets. Verify disjoint seeds. Reuse the stream 6 design with 20,000 ordinary assignments per cost and natural row and 40,000 per reachable conditional cell. Reuse identical event draws and sample the paid 36 union at target 0.2 separately. Keep the one-sided Bonferroni Wilson adjustment per frame and method over both conditional views including unreachable planned rows, and the separate natural family.
 
 Require at least 95% observed coverage per reachable stop and paid cell. Report all adjusted lower failures. Check exact cost and point-error parity. Compare equally weighted mixed paid width and excess over 95% against gate48 overall, at 48 and in the historical cohort. Report regressions and uncertainty from assignment separately. The same devices are reused. No tuning based on stream 7.
+
+## Numerical amendment before results
+
+The first run was stopped before producing any result tables. A synthetic schedule with a mathematical peak of 0.25 gave 0.2499999999999969 in the array path and 0.25 in the live calculator. Treat values within 1e-12 below inclusive thresholds as equal in the new decisions, and use the complementary strict comparison at 0.15. The empirical parameters and seeds remain frozen. Restart every assignment from scratch.

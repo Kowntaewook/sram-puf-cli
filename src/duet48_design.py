@@ -117,7 +117,7 @@ def observed_counts(bank, info, truth, top_size):
         "high_restored": higher & new,
         "low_all_top": lower & (count == top_size),
         "high_sparse": higher & sparse,
-        "low_strong": lower & (peak >= 0.25),
+        "low_strong": lower & (peak >= 0.25 - rule.TOL),
         "high_boundary": higher & (mid >= 0.075),
         "prior_loss": off & ~upper,
         "prior_preserved": off & ~upper & new,
