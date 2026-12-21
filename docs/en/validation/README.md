@@ -106,3 +106,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Independent validation on 154 IoT-LAB M3 boards](M3_48_PLAN.md)
 - [Low-dispersion switch and follow-up stress tests](DRIFT48_PLAN.md)
 - [Selection bias at a rare stop of 36 boards](SELECTIVE48_PLAN.md)
+- [Estimation by stop and across all assignments](ALIGN48_PLAN.md)

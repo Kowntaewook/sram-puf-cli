@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[자연 종료와 대수별 오차의 공동 개선](docs/ko/align48.md) · [검증 계획](docs/ko/validation/ALIGN48_PLAN.md) · [결과표](results/align48/)
+
+**구간과 비용을 유지하며 24대와 36대 점추정값을 함께 보정했습니다.** 두 새 배정에서 직전 selective48 대비 자연 종료 48개 조건 평균 절대 편향은 11.82%, RMSE는 2.22% 줄었습니다. 종료 대수별 55개 모두 두 배정에서 95%를 넘었으며 최저 포함률은 95.845%였습니다.
+
+같은 보드의 두 모의 구간을 사용했습니다. 앞 구간의 일반 36대 종료는 15/16과 7/8만 포함됐습니다. 별도로 모은 6,000건은 98.12%였습니다. 확대 짝비교 6개 중 4개에서 두 오차 감소가 통계적으로 확인됐습니다. 반대 기록 구간만 학습하면 36대 성능이 떨어졌습니다.
+
+### 직전 36대 보정 실험
+
 [36대 희소 종료의 선택 편향 보정](docs/ko/selective48.md) · [검증 계획](docs/ko/validation/SELECTIVE48_PLAN.md) · [결과표](results/selective48/)
 
 **첫 24대에 극단적인 값이 들어가면 36대까지 측정할 가능성이 높아집니다.** 저분산 모의 조건 두 곳에서 이 선택 편향을 보정했습니다. 같은 보드의 새 배정에서 직전 drift48 대비 두 조건 평균 절대 편향은 0.076461→0.003999%p, RMSE는 0.106043→0.039674%p, 전체 폭은 0.568824→0.380587%p로 줄었습니다. 조건부 배정 각 3,000건의 포함률은 98.30%, 97.40%입니다.
@@ -330,6 +338,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/align48.py --group natural
+python3 src/align48.py --view precision --phase pooled
 python3 src/selective48.py --phase fresh
 python3 src/selective48.py --phase fresh --group stops
 python3 puf.py bias

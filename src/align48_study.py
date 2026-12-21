@@ -40,6 +40,7 @@ def predict(y, z, total, t, k, extra):
     bank, route, _, _ = prev.predictions(y, z, total, t, k)
     old = bank["selective48"]
     mask = clipped = np.zeros(len(y), bool)
+    alternate = {}
     bank["align48"] = old
     if t == 0.2 and k in (24, 36):
         data = model.design(y, z, route, k)
@@ -49,12 +50,12 @@ def predict(y, z, total, t, k, extra):
             for r in rule.read("coefficients"):
                 if int(r["stop"]) == k and r["scheme"] != "both":
                     w = np.array([float(r[c]) for c in rule.COLUMNS])
-                    bank[r["scheme"]] = model.apply(old, y, data, w)[0]
+                    bank[r["scheme"]], alternate[r["scheme"]] = model.apply(old, y, data, w)
     elif extra:
         bank.update(early=old, late=old)
     if not np.array_equal(old[:, 1:], bank["align48"][:, 1:]):
         raise ArithmeticError("Interval changed.")
-    return bank, mask, clipped
+    return bank, mask, clipped, alternate
 
 
 def measure(pairs, a, b, t, conditional=False, extra=False, check=False):
@@ -67,18 +68,21 @@ def measure(pairs, a, b, t, conditional=False, extra=False, check=False):
     y = f[a[:, :n]]
     used = np.zeros(len(a), bool)
     clipped = np.zeros(len(a), bool)
+    alternate = {m: np.zeros(len(a), bool) for m in ("early", "late")} if extra else {}
     obs = {}
     for k in base.SIZES:
         ix = np.flatnonzero(ns == k)
         if not len(ix):
             continue
-        bank, active, trim = predict(y[ix], z[ix, :k], len(f), t, k, extra)
+        bank, active, trim, other = predict(y[ix], z[ix, :k], len(f), t, k, extra)
         if check:
             for i in np.unique(np.column_stack([active, trim]), axis=0, return_index=True)[1]:
                 j = ix[i]
                 live(pairs, a[j], b[j], z[j], t, k, bank["align48"][i], active[i])
         used[ix] = active
         clipped[ix] = trim
+        for scheme, flags in other.items():
+            alternate[scheme][ix] = flags
         for m in (
             *MAIN,
             *(("early", "late") if extra else ()),
@@ -87,16 +91,32 @@ def measure(pairs, a, b, t, conditional=False, extra=False, check=False):
             if m not in obs:
                 obs[m] = np.empty((len(ns), 3))
             obs[m][ix] = bank[m]
-    # Store the simple mean for an unconditional, design-based bias check only.
-    return {"obs": obs, "ns": ns, "used": used, "clipped": clipped, "mean": y.mean(1), "truth": f.mean()}
+    # Diagnostic only. Center the ascending (ungated) linear statistic over
+    # the entire frame after prediction. Never use this in a conditional cell.
+    mu = y.mean(1)
+    proxy = mu
+    if t == 0.2 and not conditional:
+        x = np.sort(y, axis=1)[:, rule.RANKS] - mu[:, None]
+        proxy = mu + (x - model.expected_ranks(f)) @ np.array(rule.weights(24)[: len(rule.RANKS)])
+    return {
+        "obs": obs,
+        "ns": ns,
+        "used": used,
+        "clipped": clipped,
+        "mean": mu,
+        "truth": f.mean(),
+        "proxy": proxy,
+        "alternate": alternate,
+    }
 
 
 def metrics(d, m, k, **tag):
     take = np.ones(len(d["ns"]), bool) if k == "all" else d["ns"] == k
+    flags = d.get("alternate", {}).get(m, d["clipped"] if m == "align48" else None)
     return dict(
         **prev.metrics(d["obs"][m][take], d["truth"], k, method=m, **tag),
-        active=int(d["used"][take].sum()) if m == "align48" else 0,
-        clipped=int(d["clipped"][take].sum()) if m == "align48" else 0,
+        active=int(d["used"][take].sum()) if flags is not None else 0,
+        clipped=int(flags[take].sum()) if flags is not None else 0,
     )
 
 
@@ -107,6 +127,7 @@ def stops(d):
 def contributions(d, phase, name, m):
     e = d["obs"][m][:, 0] - d["truth"]
     diff = d["obs"][m][:, 0] - d["mean"]
+    control = d["obs"][m][:, 0] - (d["proxy"] if m == "align48" else d["mean"])
     ns = d["ns"]
     parts = {f"from{k}_pp": e[ns == k].sum() / len(e) for k in base.SIZES}
     assert abs(sum(parts.values()) - e.mean()) < 1e-12
@@ -122,6 +143,8 @@ def contributions(d, phase, name, m):
         bias_pp=e.mean(),
         mcse_pp=e.std(ddof=1) / np.sqrt(len(e)),
         relative_bias_pp=diff.mean(),
+        control_bias_pp=control.mean(),
+        control_mcse_pp=control.std(ddof=1) / np.sqrt(len(e)),
         relative_mcse_pp=diff.std(ddof=1) / np.sqrt(len(e)),
     )
 
@@ -167,7 +190,7 @@ def diagnostic(d, phase, name, label, original, sign, shift):
 
 
 def combine(chunks):
-    fields = ("ns", "used", "clipped", "mean")
+    fields = ("ns", "used", "clipped", "mean", "proxy")
     return dict(
         truth=chunks[0]["truth"],
         obs={m: np.vstack([d["obs"][m] for d in chunks]) for m in MAIN},

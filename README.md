@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/align48.py --group natural
+python3 src/align48.py --view precision --phase pooled
 python3 src/selective48.py --phase fresh
 python3 src/selective48.py --phase fresh --group stops
 python3 src/drift48.py --phase repeat
@@ -125,6 +127,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Estimation by stop and across all assignments](docs/en/align48.md) · [Plan](docs/en/validation/ALIGN48_PLAN.md) · [Results](results/align48/)
+
+**We adjusted the point estimates at 24 and 36 while preserving costs and interval endpoints.** Across two new replays of 48 natural cases, mean absolute bias fell 11.82% and RMSE fell 2.22% against selective48. All 55 supported stops exceeded 95% coverage in each replay with a minimum of 95.845%.
+
+The two simulated windows share devices. Early-window ordinary draws gave 15/16 and 7/8 hits at 36. The 6,000 separate conditional draws gave 98.12%. Four of six larger paired comparisons supported both error reductions. Training on the opposite window alone hurt performance at 36.
+
+### Earlier 36-board correction
 
 [Selection bias at a rare stop of 36 boards](docs/en/selective48.md) · [Plan](docs/en/validation/SELECTIVE48_PLAN.md) · [Results](results/selective48/)
 
