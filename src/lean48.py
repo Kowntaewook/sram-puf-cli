@@ -29,6 +29,7 @@ VIEWS = (
     "controls",
     "width",
     "sensitivity",
+    "follow",
 )
 
 

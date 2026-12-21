@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[반복 측정에 필요한 과거 기록 줄이기](docs/ko/lean48.md) · [검증 계획](docs/ko/validation/LEAN48_PLAN.md) · [결과표](results/lean48/)
+
+**과거 기록 3,105회 중 2,103회 또는 2,115회를 사용해 원본 240개 종료 조건에서 native48 대비 평균 절대 편향을 23.13%, 평균 RMSE를 10.81% 줄였습니다.** 최저 포함률은 99.80%였습니다. 구간 폭과 현재 측정량은 그대로 유지했습니다. 평균 46.18대와 309.54회, 최대 48대입니다. 기존 열세 46개를 새 배정에서 재검사한 결과 31개는 두 지표가 모두 줄었고 15개는 native48보다 편향이 컸습니다.
+
+같은 345대의 과거와 현재를 보드별로 연결하는 회고적 검증입니다. 약 32% 절감은 추정에 사용하는 과거 기록 수 기준입니다. 새 기록 조합 2개의 종료 조건 24개 중 9개에서는 두 오차가 모두 늘었습니다. 과대 포함도 남았습니다.
+
+### 이전 원본 분포 비교
+
 [분산을 조정하지 않은 원본 기록의 추정](docs/ko/native48.md) · [검증 계획](docs/ko/validation/NATIVE48_PLAN.md) · [결과표](results/native48/)
 
 **AuthentiMem 원본 20개 구간에서 자연 종료의 평균 절대 편향은 0.23144에서 0.01266%p로, 평균 RMSE는 0.33630에서 0.08962%p로 줄었습니다.** band48 대비 종료 대수별 240개 조건 모두에서 RMSE가 줄었고 194개에서는 두 오차가 함께 줄었습니다. 24·36·48대 종료의 최저 포함률은 각각 98.50%, 98.40%, 98.13%였습니다. 구간 폭을 유지했고 측정량도 평균 46.18대, 309.54회로 같았습니다.
@@ -362,6 +370,9 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/lean48.py --phase raw --group stops
+python3 src/lean48.py --phase raw --group loss46
+python3 src/lean48.py --view history
 python3 src/native48.py --phase raw
 python3 src/native48.py --view stress
 python3 src/band48.py --view precision --stop 36

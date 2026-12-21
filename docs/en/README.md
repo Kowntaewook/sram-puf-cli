@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Estimation on the original measurement scale](native48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [How much historical data does a repeat measurement need?](lean48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -81,3 +81,4 @@ For the latest comparison, start with [Estimation on the original measurement sc
 - [Transferring the estimator to other records](order48.md)
 - [Variance at 36 boards and bias in the first nine records](band48.md)
 - [Estimation on the original measurement scale](native48.md)
+- [How much historical data does a repeat measurement need?](lean48.md)

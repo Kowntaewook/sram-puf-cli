@@ -110,3 +110,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Transferring the estimator to other records](ORDER48_PLAN.md)
 - [Variance at 36 boards and bias in the first nine records](BAND48_PLAN.md)
 - [Estimation on the original measurement scale](NATIVE48_PLAN.md)
+- [How much historical data does a repeat measurement need?](LEAN48_PLAN.md)

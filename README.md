@@ -12,6 +12,9 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/lean48.py --phase raw --group stops
+python3 src/lean48.py --phase raw --group loss46
+python3 src/lean48.py --view history
 python3 src/native48.py --phase raw
 python3 src/native48.py --view stress
 python3 src/band48.py --view precision --stop 36
@@ -134,6 +137,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[How much historical data does a repeat measurement need?](docs/en/lean48.md) · [Plan](docs/en/validation/LEAN48_PLAN.md) · [Tables](results/lean48/)
+
+**Using 2,103 or 2,115 of 3,105 historical reads, lean48 reduced mean absolute bias by 23.13% and mean RMSE by 10.81% against native48 across 240 original-scale stop conditions.** Minimum coverage was 99.80%. Widths stayed fixed and current measurements averaged 46.18 boards and 309.54 reads, with a 48-board cap. Of 46 previously flagged conditions, 31 improved on both errors and 15 retained higher bias than native48 on the new draws.
+
+This retrospective study requires matching the same 345 boards across disjoint recording windows. The roughly 32% reduction applies to archived records used by the estimator. Nine of 24 stop conditions in two new combinations had higher values of both errors. Coverage remains conservative.
+
+### Previous original-scale comparison
 
 [Estimation on the original measurement scale](docs/en/native48.md) · [Plan](docs/en/validation/NATIVE48_PLAN.md) · [Tables](results/native48/)
 

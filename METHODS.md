@@ -232,3 +232,28 @@ Here 24 is a shrinkage constant. Moment weighting compensates for shifts in the 
 The separate `--compressed` option operates on the SD 0.50 pp simulation. On the band mean route mix the band estimate with order48. Fit the share on 20,000 ordinary source assignments. With band error e and rank minus band v, the share is 0.5 clip(−sum(ev)/sum(v²), 0, 1). Other routes and endpoints stay fixed. In the six-case diagnostic decompose signed bias into source ratio times target band mean distance minus target all-board mean distance, plus the remaining signed error. Target ratios are computed after scoring.
 
 For target 0.2, 0.3, 0.4 or 0.5 pp reserve n = 36, 30, 24 or 24 boards respectively. A stop k pays for max(n,k) boards and 9n + 3 max(0,k−n) reads. The 24 and 36 raw samples use conditional assignments. Natural and 48-board raw cells use uniform draws. For each method use Bonferroni one-sided Wilson bounds within 80/240 natural/stop cells for raw, 8/24 for held and 20/40 for compressed. Only primary rows enter those families. Paired normal intervals for the signed error sum, difference and MSE gain use 3 times the total number of paired cells in the corresponding phase. Support for lower absolute bias requires the first two intervals to exclude zero on the same side. Joint support additionally requires positive MSE gain. These quantify assignment uncertainty conditional on a fixed panel.
+
+## Screened historical archive
+
+[Report](docs/en/lean48.md) · [Plan](docs/en/validation/LEAN48_PLAN.md) · [Reference use](results/lean48/history.csv)
+
+This retrospective rule requires the same 345 physical boards in both windows. Use separate source and target records. Read positions 1, 5 and 9 from the historical nine. The three pairs have zero-based indices 3, 7 and 29 in the full lexicographic list. With all three below 3%, h is their mean. Otherwise h is the average over all 36 pairs. Preserve the board mapping. Use d and z from the native48 vote above, computed from the current paid prefix only.
+
+```text
+P = mean_reserved(min(h,9)^2.5) / max(1e-12, mean_panel(min(h,9)^2.5))
+T = mean_reserved(clip(h-5,0,2)) / mean_panel(clip(h-5,0,2))
+w = 0.8 min(P,1)
+A = max(0.1, P + w (T-P))
+point = mean_panel(h) + 0.25 mean_reserved(clip(z-h,-0.1,0.1)) + clip(mean_reserved(d)/A,0,1)
+```
+
+If the denominator of T vanishes use P for T. Take the balanced route width from selective48, center on the new point and translate within [0,100] before clipping the point. Other routes are outside this comparison. No call to the full native48 fit is needed for live calculation. Keep the previous reservation and continuation costs. Count historical records separately. A 3% threshold on a pair rate is equivalent to three percentage points above zero.
+
+For local JSON inputs replace the two sample filenames below with the recorded files. The historical file is an array of 345 objects containing a unique integer `board` from 1 through 345 and `pairs_pct` in pair order (1,5), (1,9), (5,9) for a short row or all 36 pairs for an expanded row. Use percent units throughout. The current file follows the center48 format with `prefix` and `continuation_pct`. Add the matching `board` to every reserved row alongside `triple`, `pairs_pct` and `mismatches`. Retain the original assignment order and use the observed stop. The program checks distinct identifiers and the triple design. Verification of physical identity and non-overlap of recording windows requires acquisition metadata.
+
+```sh
+python3 src/lean48.py --schedule --total 345 --target-rmse 0.2 --seed 24 --format json
+python3 src/lean48.py --scope external --total 345 --target-rmse 0.2 --stop 48 --reference-file history.json --input current.json --format json
+```
+
+For each comparator the paired contrasts use 320 raw cells, 32 previously held and 32 new cells as separate families. The 46 keys come from the previous assignments. The separate 30,000-draw check was selected after the primary comparison and uses conditional seed 54007001 at target 0.3 and stop 24. It has a single paired comparison and never enters any aggregate.
