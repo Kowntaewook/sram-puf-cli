@@ -257,3 +257,24 @@ python3 src/lean48.py --scope external --total 345 --target-rmse 0.2 --stop 48 -
 ```
 
 For each comparator the paired contrasts use 320 raw cells, 32 previously held and 32 new cells as separate families. The 46 keys come from the previous assignments. The separate 30,000-draw check was selected after the primary comparison and uses conditional seed 54007001 at target 0.3 and stop 24. It has a single paired comparison and never enters any aggregate.
+
+## quota48 with a known inventory
+
+[Results and CLI examples](docs/en/quota48.md) · [Frozen plan](validation/QUOTA48_PLAN.md) · [Inventory order](results/residual48/audit.csv)
+
+Use the registered order of RTNV boards, numbered 1 through 345. Pool IDT into one stratum and REA into one. Each remaining part forms its own stratum. Use a random seed chosen before seeing the data. Draw three distinct pilots P uniformly and compute the sample standard deviation of their nine-record scores. The first k in 24, 36 satisfying SD ≤ target × √k is the nominal size. Otherwise take 48. This pilot heuristic replaces the earlier sequential rule. Full reservations n are 36, 30, 24, 24 at targets 0.2, 0.3, 0.4, 0.5 pp respectively.
+
+```text
+b = max(n, k)                        records = 9 n + 3 (b - n)
+Yhat = (sum_{i in P} y_i + sum_g M_g mean(z_g)) / 345
+V(P) = sum_g M_g² [(1/q_g - 1/M_g) S_g² + c_g W_g / q_g²] / 345²
+B(P) = max(0, (sum_g M_g S_g)² / (b - 3) - sum_g M_g S_g²) / 345²
+```
+
+After removing the pilots, stratum g has M_g boards. Draw q_g uniformly without replacement, choosing c_g at random within that sample for three records each. A full score y averages all 36 pair rates. Observed z uses y or the average of the three pairs in a uniformly drawn triple. All 36 pairs are equally likely to enter, so the conditional mean of z for a given board equals y. The pilot totals are exact, and each residual sample mean is unbiased conditional on P. The law of iterated expectation gives unbiasedness within each decision and paid count.
+
+For the evaluator, S_g² is the finite variance of remaining y values with denominator M_g − 1. W_g is their average within-board variance across the 84 equally likely triples. Independent triple draws add c_g W_g / q_g² to stratum-mean variance. Taking the square root of the average V(P) estimates design RMSE. Dropping that nonnegative noise and applying Cauchy–Schwarz with sum q_g = b − 3 gives the diagnostic variance bound B(P). Both use unseen scores only in retrospective checks, after sampling has been fixed.
+
+The frozen plan minimizes projected variance by dynamic programming on integer counts of full and short boards, with positive support in each stratum. It substitutes original sizes and mean dispersions over four development windows. The radius uses 2.25 times the largest projected standard deviation among those windows, rounded up to 0.01 pp. The even control instead cycles through strata, with radius 4.5 / √(b − 3). Clip both intervals to [0,100]. These are empirical radii.
+
+The supplementary paid-count analysis uses seed 60007001 + window index to draw 6,000 assignments satisfying k ≤ 36 at the 0.2 pp target. This accounts for the two decisions sharing one actual count. Use 11 paid cells per window for multiplicity correction, separate from 12 nominal and four natural cells. The bound and paid-count checks were added after scoring and leave the estimator unchanged.

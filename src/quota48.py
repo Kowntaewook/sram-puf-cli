@@ -21,7 +21,7 @@ STRATA = tuple(
     + ["REA"]
 )
 LABELS = tuple(i for i, size in enumerate(SIZES) for _ in range(size))
-VIEWS = ("summary", "cells", "diagnosis", "cost", "changes", "plans", "precision")
+VIEWS = ("summary", "cells", "diagnosis", "cost", "changes", "plans", "precision", "paid")
 MODES = ("quota48", "even")
 
 
@@ -197,12 +197,13 @@ def main():
     elif a.format == "json":
         print(json.dumps([{k: typed(k, v) for k, v in r.items()} for r in rows], indent=2, allow_nan=False))
     else:
-        for r in [dict(zip(rows[0], rows[0], strict=True)), *rows]:
-            print(
-                "  ".join(
-                    f"{float(v):.6g}" if k != v and "." in v and k != "scenario" else v for k, v in r.items()
-                )
-            )
+        lines = [list(rows[0])]
+        for r in rows:
+            values = [typed(k, v) for k, v in r.items()]
+            lines.append([f"{v:.6g}" if isinstance(v, float) else str(v) for v in values])
+        widths = [max(map(len, col)) for col in zip(*lines, strict=True)]
+        for line in lines:
+            print("  ".join(v.ljust(w) for v, w in zip(line, widths, strict=True)).rstrip())
 
 
 if __name__ == "__main__":

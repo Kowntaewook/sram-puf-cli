@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/quota48.py --phase raw --group stops
+python3 src/quota48.py --view paid --method quota48 --stop 36 --format csv
 python3 src/lean48.py --phase raw --group stops
 python3 src/lean48.py --phase raw --group loss46
 python3 src/lean48.py --view history
@@ -137,6 +139,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Estimating mismatch without board histories](docs/en/quota48.md) · [Plan](docs/en/validation/QUOTA48_PLAN.md) · [Tables](results/quota48/)
+
+**quota48 used 41.24 boards and 294.72 records on average, with a 48-board cap and no board history at runtime.** All 264 conditions grouped by actual board count reached 95% observed coverage. The lowest was 97.22%. Across the 240 original nominal stop conditions, average width fell 44.05% and mean absolute bias fell 92.12% against lean48. Mean RMSE rose 43.02% to 0.127974 pp. All nine earlier joint losses on additional combinations had lower absolute bias and higher RMSE.
+
+The first three boards determine the nominal size. The design needs a fixed inventory and uses a table based on dispersion from four windows of this same panel. The even control runs without that table. These results cover repeated sampling of the same 345 boards. A different lot would need its own validation.
+
+### Previous comparison with a reduced history
 
 [How much historical data does a repeat measurement need?](docs/en/lean48.md) · [Plan](docs/en/validation/LEAN48_PLAN.md) · [Tables](results/lean48/)
 

@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[보드별 과거 기록 없이 평균 불일치율 추정하기](docs/ko/quota48.md) · [검증 계획](docs/ko/validation/QUOTA48_PLAN.md) · [결과표](results/quota48/)
+
+**quota48은 실행할 때 보드별 과거 기록을 조회하지 않고 평균 41.24대, 294.72회를 사용했습니다.** 최대 48대였고 실제 측정 대수별 264개 조건 모두 포함률이 95% 이상이었습니다. 최저치는 97.22%였습니다. 원본의 결정 대수별 240개 조건에서 lean48 대비 구간 폭은 44.05%, 평균 절대 편향은 92.12% 줄었습니다. 평균 RMSE는 0.127974%p로 43.02% 늘었습니다. 직전 추가 조합에서 두 오차가 늘었던 9개는 모두 절대 편향이 줄고 RMSE가 늘었습니다.
+
+첫 3대로 목표 대수를 정하는 일정으로 변경했습니다. 부품 목록이 필요하며 같은 패널 네 구간의 산포로 배정과 구간 폭을 미리 정했습니다. even은 이 표 없이도 동작합니다. 같은 345대를 재표집했으므로 새로운 제조 로트에서의 성능은 별도 검증이 필요합니다.
+
+### 이전 과거 기록 절감 비교
+
 [반복 측정에 필요한 과거 기록 줄이기](docs/ko/lean48.md) · [검증 계획](docs/ko/validation/LEAN48_PLAN.md) · [결과표](results/lean48/)
 
 **과거 기록 3,105회 중 2,103회 또는 2,115회를 사용해 원본 240개 종료 조건에서 native48 대비 평균 절대 편향을 23.13%, 평균 RMSE를 10.81% 줄였습니다.** 최저 포함률은 99.80%였습니다. 구간 폭과 현재 측정량은 그대로 유지했습니다. 평균 46.18대와 309.54회, 최대 48대입니다. 기존 열세 46개를 새 배정에서 재검사한 결과 31개는 두 지표가 모두 줄었고 15개는 native48보다 편향이 컸습니다.
@@ -370,6 +378,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/quota48.py --phase raw --group stops
+python3 src/quota48.py --view paid --method quota48 --stop 36 --format csv
 python3 src/lean48.py --phase raw --group stops
 python3 src/lean48.py --phase raw --group loss46
 python3 src/lean48.py --view history
