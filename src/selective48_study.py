@@ -15,7 +15,7 @@ from drift48_follow import base, score, study, write
 from residual48_study import lower
 from taper48_pairs import paired
 
-SEEDS = {"original": 25007001, "repeat": 26007001}
+SEEDS = {"original": 25007001, "repeat": 26007001, "fresh": 27007001}
 RARE = ("auth_0.50", "auth_0.50_later")
 MAIN = ("balanced", "drift48", "selective48")
 TRANSFORMS = {
@@ -37,7 +37,7 @@ def predictions(y, z, total, t, k):
     before, mean_route, fpc = old.select(y, total, (p, (l + r) / 2, (r - l) / 2))
     new = before.copy()
     mean = y.mean(1)
-    half = np.maximum(rule.prior.FLOOR * np.sqrt(24 / y.shape[1]), rule.SCALE * fpc)
+    half = np.maximum(rule.prior.FLOOR, rule.SCALE * fpc)
     narrow = mean_route & (np.ptp(y, axis=1) > rule.EPS)
     new[narrow, 1] = np.maximum(0.0, mean[narrow] - half[narrow])
     new[narrow, 2] = np.minimum(100.0, mean[narrow] + half[narrow])
@@ -45,10 +45,12 @@ def predictions(y, z, total, t, k):
     counts = np.zeros(len(y), int)
     blend = np.zeros(len(y), bool)
     if (t, k) == (0.2, 36):
-        eligible = mean_route | (y.std(1, ddof=1) <= rule.MAX_SD + rule.EPS)
+        eligible = mean_route | (y.std(1, ddof=1) / sqrt(36) < rule.HISTORY_SE - rule.EPS)
         for i in np.flatnonzero(eligible & (np.ptp(y, axis=1) > rule.EPS)):
             slots = rule.influential(z[i].tolist())
             if not slots:
+                new[i] = [mean[i], max(0.0, mean[i] - half[i]), min(100.0, mean[i] + half[i])]
+                weighted[i] = new[i]
                 continue
             counts[i] = len(slots)
             v, c, h, w = rule.corrected(y[i].tolist(), slots, total, fpc[i], p[i])
@@ -93,6 +95,7 @@ def check(pairs, ids, cols, z, t, k, expected):
 
 def metrics(values, truth, stop, **tag):
     r = score(values, truth, 8 if stop == "all" else 24)
+    r["low_pct"] = max(0.0, r["low_pct"])
     return dict(
         **tag, stop=stop, supported=int(len(values) >= 3000), **r, excess_pp=max(0.0, r["coverage_pct"] - 95)
     )
@@ -168,7 +171,7 @@ def evaluate(pairs, ids, cols, phase, name, tables, proposals=None, transform=No
                 tables["diagnosis"].append(diagnosis(y, z[sel, :k], ref, f, route, counts, blend, bank, tag))
                 for m in ("drift48", "balanced"):
                     errors = np.column_stack([bank[m][:, 0] - ref, bank["selective48"][:, 0] - ref])
-                    tables["paired"].append(dict(**tag, method=m, **paired(errors, 8)))
+                    tables["paired"].append(dict(**tag, method=m, **paired(errors, 12)))
             for m in bank if conditional else MAIN:
                 tables["cells"].append(metrics(bank[m], ref, k, **tag, proposals=proposals, method=m))
                 pieces[m].append(bank[m])
@@ -220,7 +223,7 @@ def m3_replay(pairs, i, tables):
                     ):
                         raise ArithmeticError("Unexpected M3 branch.")
                     point = prior[:, 0]
-                    h = np.maximum(rule.prior.FLOOR * sqrt(24 / n), rule.SCALE * fpc)
+                    h = np.maximum(rule.prior.FLOOR, rule.SCALE * fpc)
                     new = np.column_stack((point, point - h, point + h))
                     if b in (0, 5):
                         check(pairs, ids[0], cols[0], z[0], t, 24, new[0])
@@ -304,12 +307,15 @@ def history():
     routes = rule.prior.read("routing")
     if sum(int(r["trials"]) for r in routes) != 31820000:
         raise ValueError("Missing historical routes.")
+    boundary = min(float(r["min_se_pp"]) for r in routes if (r["target"], r["stop"]) == ("0.2", "36"))
+    if abs(boundary - rule.HISTORY_SE) > rule.EPS:
+        raise ValueError("Historical lower edge changed.")
     for r in routes:
         t = float(r["target"])
         n = base.PREFIX[t]
         se = float(r["min_se_pp"])
         if rule.prior.choose(se, float(r["min_core_pp"]), n) or (
-            (t, int(r["stop"])) == (0.2, 36) and se * sqrt(n) <= rule.MAX_SD + rule.EPS
+            (t, int(r["stop"])) == (0.2, 36) and se < rule.HISTORY_SE - rule.EPS
         ):
             raise ValueError("Historical scores cannot be reused.")
     return rule.prior.read("history")
@@ -340,9 +346,44 @@ def summaries(rows, is_m3=False):
                     },
                     minimum_pct=min(r["coverage_pct"] for r in g),
                     low_min_pct=min(r["low_pct"] for r in g),
-                    simultaneous_min_pct=min(lower(r["hits"], r["trials"], family) for r in g),
+                    simultaneous_min_pct=max(0.0, min(lower(r["hits"], r["trials"], family) for r in g)),
                     pass95=sum(r["coverage_pct"] >= 95 for r in g),
                 )
+
+
+def marginal(rows):
+    """Reconstruct natural signed bias from actual frequencies, never rare draws."""
+    for phase in SEEDS:
+        for name in RARE:
+            for method in MAIN:
+                subset = {
+                    r["stop"]: r
+                    for r in rows
+                    if r["phase"] == phase
+                    and r["scenario"] == name
+                    and r["method"] == method
+                    and r["target"] == 0.2
+                    and r["kind"] == "ordinary"
+                }
+                total = subset["all"]["trials"]
+                part = {
+                    k: subset[k]["trials"] * subset[k]["bias_pp"] / total if k in subset else 0.0
+                    for k in base.SIZES
+                }
+                if abs(sum(part.values()) - subset["all"]["bias_pp"]) > 1e-12:
+                    raise ValueError("Unmatched natural bias.")
+                yield {
+                    "phase": phase,
+                    "scenario": name,
+                    "method": method,
+                    "trials": total,
+                    "reached36": subset.get(36, {}).get("trials", 0),
+                    "contribution24_pp": part[24],
+                    "contribution36_pp": part[36],
+                    "contribution48_pp": part[48],
+                    "bias_pp": sum(part.values()),
+                    "rmse_pp": subset["all"]["rmse_pp"],
+                }
 
 
 def run(matrices, auth, draw=previous.rare):
@@ -358,13 +399,14 @@ def run(matrices, auth, draw=previous.rare):
             if name in RARE:
                 a, c, q = draw(pairs, seed + 999 + 1000 * RARE.index(name))
                 evaluate(pairs, a, c, phase, name, tables, q)
-                if phase == "repeat":
+                if phase != "original":
                     for label, (sign, shift) in TRANSFORMS.items():
                         moved = sign * pairs + shift
                         if moved.min() < 0 or moved.max() > 100:
                             raise ValueError("Invalid score transformation.")
                         evaluate(moved, a, c, phase, name, tables, q, label)
     verify(tables)
+    tables["marginal"] = list(marginal(tables["cells"]))
     tables["summary"] = list(summaries(tables["cells"]))
     tables["m3_summary"] = list(summaries(tables["m3"], True))
     for name, rows in tables.items():

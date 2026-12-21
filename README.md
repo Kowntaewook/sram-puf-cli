@@ -12,6 +12,8 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/selective48.py --phase fresh
+python3 src/selective48.py --phase fresh --group stops
 python3 src/drift48.py --phase repeat
 python3 src/drift48.py --view history
 python3 src/drift48.py --view follow --kind conditional
@@ -123,6 +125,14 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Selection bias at a rare stop of 36 boards](docs/en/selective48.md) · [Plan](docs/en/validation/SELECTIVE48_PLAN.md) · [Results](results/selective48/)
+
+**Extreme early values made a stop at 36 more likely.** On fresh assignments of the same boards, adjusting for selection in two simulated low-dispersion cases reduced mean absolute bias from 0.076461 to 0.003999 pp against drift48. RMSE fell from 0.106043 to 0.039674 pp and full width from 0.568824 to 0.380587 pp. Coverage was 98.30% and 97.40% on 3,000 conditional draws each.
+
+All 55 supported stops exceeded 95% within the 48-board cap at unchanged cost. Ordinary assignments alone gave 11 hits in 12 draws in the first rare case. Mean absolute bias across 48 natural cases rose from 0.000340 to 0.000362 pp. Validation on new hardware remains open.
+
+### Earlier M3 low-dispersion study
 
 [Low-dispersion switch](docs/en/drift48.md) · [Validation plan](docs/en/validation/DRIFT48_PLAN.md) · [Tables](results/drift48/)
 

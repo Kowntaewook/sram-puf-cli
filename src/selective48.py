@@ -15,6 +15,7 @@ VIEWS = (
     "summary",
     "cells",
     "diagnosis",
+    "marginal",
     "paired",
     "transfer",
     "history",
@@ -24,12 +25,13 @@ VIEWS = (
     "m3_summary",
 )
 EPS = prior.EPS
-MAX_SD = 0.8
+# Precomputed from the historical 0.2/36 routing log, verified during replay.
+HISTORY_SE = 0.1388564073450889
 SCALE = 2.4
 
 
-def radius(n, se):
-    return max(prior.FLOOR * sqrt(24 / n), SCALE * se)
+def radius(se):
+    return max(prior.FLOOR, SCALE * se)
 
 
 def influential(z):
@@ -45,12 +47,13 @@ def influential(z):
         order.append(next(j for j in remaining if squares[j] >= peak - EPS))
     for count in (1, 2):
         slots = order[:count]
-        if fsum(squares[j] for j in slots) < ss / 2 - EPS:
+        if count == 1 and squares[slots[0]] < ss / 2 - EPS:
             continue
         rest = [v for j, v in enumerate(first) if j not in slots]
         center = fmean(rest)
         se = sqrt(fsum((v - center) ** 2 for v in rest) / (len(rest) * (len(rest) - 1)))
-        return slots if se <= 0.2 + EPS else []
+        if se <= 0.2 + EPS:
+            return slots
     return []
 
 
@@ -64,8 +67,11 @@ def corrected(y, slots, total, full_se, balanced):
     sd = sqrt(fsum((v - mean) ** 2 for v in rest) / (n - 1))
     center = fsum(y[j] for j in slots) / total + (remaining / total) * mean
     se = (remaining / total) * sd * sqrt(1 / n - 1 / remaining)
-    half = radius(len(y), se)
-    weight = 0.5 if abs(balanced - center) <= 2 * min(full_se, half) + EPS else 0.0
+    half = radius(se)
+    gap = abs(balanced - center)
+    weight = 0.5 * min(1.0, max(0.0, 3 - gap / full_se)) if full_se > EPS else 0.0
+    if weight * gap > half:
+        weight = 0.0
     return center + weight * (balanced - center), center, half, weight
 
 
@@ -79,11 +85,12 @@ def calculate(data, total, target, stop):
     mean_route = old["choice"] == "mean"
     full_se = old["reserved_se_pp"] * sqrt(1 - n / total)
     slots = []
-    if (
+    eligible = (
         (target, stop) == (0.2, 36)
         and not old.get("singleton_guard", False)
-        and (mean_route or old["reserved_se_pp"] * sqrt(n) <= MAX_SD + EPS)
-    ):
+        and (mean_route or old["reserved_se_pp"] < HISTORY_SE - EPS)
+    )
+    if eligible:
         z = []
         for row in data["prefix"][:24]:
             col = boot.INDEX[tuple(sorted(j - 1 for j in row["triple"]))]
@@ -99,8 +106,10 @@ def calculate(data, total, target, stop):
         point, mid, h, weight = corrected(y, slots, total, full_se, anchor)
         choice = "blend" if weight else "reweighted"
         lo, hi = max(0.0, mid - h), min(100.0, mid + h)
-    elif mean_route and not old["singleton_guard"]:
-        h = radius(n, full_se)
+    elif eligible or (mean_route and not old["singleton_guard"]):
+        point = old["reserved_mean_pct"]
+        choice, weight = "mean", 0.0
+        h = radius(full_se)
         lo, hi = max(0.0, point - h), min(100.0, point + h)
     result = {
         k: old[k]
@@ -133,10 +142,13 @@ def calculate(data, total, target, stop):
     return result
 
 
-def read(view):
+def read(view, first=False):
     if view not in VIEWS:
         raise ValueError("Unknown comparison.")
-    with (OUT / (view + ".csv")).open(newline="") as f:
+    folder = OUT / "first" if first else OUT
+    if first and view == "marginal":
+        raise ValueError("No marginal view for the first method.")
+    with (folder / (view + ".csv")).open(newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -154,16 +166,20 @@ def main():
         epilog="See --schedule --help or --input - --help for live measurements.",
     )
     p.add_argument("--view", choices=VIEWS, default="summary")
+    p.add_argument("--first", action="store_true", help="Read the frozen initial comparison.")
     p.add_argument("--format", choices=("json", "table", "csv"), default="table")
     p.add_argument("--target-rmse", dest="target", type=float)
     for field in ("phase", "scenario", "stop", "kind", "window", "method", "group", "scope", "transform"):
         p.add_argument("--" + field)
     a = p.parse_args()
-    rows = read(a.view)
+    try:
+        rows = read(a.view, a.first)
+    except ValueError as exc:
+        p.error(str(exc))
     if a.view == "summary" and not a.group:
         a.group = "rare"
     for k, v in vars(a).items():
-        if k not in ("view", "format") and v is not None:
+        if k not in ("view", "format", "first") and v is not None:
             rows = [r for r in rows if r.get(k) == str(v)]
     if not rows:
         p.error("No matching rows.")

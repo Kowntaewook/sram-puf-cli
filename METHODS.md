@@ -157,3 +157,24 @@ The [protocol](validation/DRIFT48_PLAN.md) separates the first switch from the f
 When selected, use the mean of all n scores with radius max(0.05, 2.58 s √(1/n−1/N)). For constant y = a, include [a−a/N, a+(100×20/36−a)/N] and clip endpoints to [0,100]. The numerical tolerance is 1e−12 pp. Otherwise balanced stays unchanged. For M3 a top-n squared deviation bound puts the full SE below 0.05 pp and no constant sample exists. Both switches always choose the same point and interval. Report coverage by actual stop. A Wilson lower bound measures assignment uncertainty conditional on the frame. The synthetic checks adjust within each scenario.
 
 Use [the CLI](src/drift48.py) for live decisions and aggregate views. [Historical routing](src/drift48_history.py), [M3 and initial stress](src/drift48_study.py) and the [stress follow-up](src/drift48_follow.py) reproduce the separate tables.
+
+## Selection at 36 boards
+
+[Report](docs/en/selective48.md) · [Plan](validation/SELECTIVE48_PLAN.md) · [Calculator](src/selective48.py)
+
+Use the existing external schedule. Let y be the full scores of the 36 reserved boards and z the first 24 assigned triple scores, all expressed in percent. At target 0.2 pp and stop 36, require either the drift48 mean route or sample SD(y)/6 strictly below 0.1388564073450889 pp with a 1e−12 tolerance. The latter threshold is the archived minimum at this target and stop. Preserve the old guard for constant y. At other stops the point estimate stays unchanged.
+
+Rank the first 24 slots by decreasing squared deviation of z from its mean, breaking ties within tolerance by slot. Try the first slot alone if it explains at least half the sum, then the top two without that share constraint. Choose the first set J whose removal leaves sample SD divided by the square root of the remaining count at most 0.2 pp. With no qualifying set use the mean. Otherwise use the following equations with frame size N and the older balanced estimate b.
+
+```text
+j = |J|,   m = 36 − j,   M = N − j
+c = sum(y[i] for i in J) / N + (M/N) mean(y outside J)
+u = (M/N) sd(y outside J) sqrt(1/m − 1/M)
+h = max(0.05, 2.4 u)
+v = sd(y) sqrt(1/36 − 1/N)
+w = 0.5 max(0, min(1, 3 − |b − c| / v))
+```
+
+Set w to zero if v is effectively zero or w |b − c| exceeds h. Report c + w (b − c) with interval [c − h, c + h] clipped to [0,100]. On nonconstant mean routes use the same radius rule with the full reserved finite-population SE. The design approximates near-certain inclusion of J. Its coverage is empirical.
+
+For each cell, average signed errors before taking their absolute value and average squared errors before taking the square root. Summary rows weight cells equally. For natural stopping, first weight signed contributions by their ordinary frequencies. Separate conditional samples never change those weights. Within each stream use one-sided 95% Wilson bounds with Bonferroni adjustments over the supported stops. The existing within-scenario bounds use families of 8 for natural and 24 for stop rows. For each of 12 paired comparisons, compute normal intervals for the mean difference and sum of signed errors and the mean difference of squared errors, with two-sided adjustment over 36 contrasts. Matching nonzero signs of difference and sum favor the new absolute bias. A positive old-minus-new MSE difference favors its RMSE.

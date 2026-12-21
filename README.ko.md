@@ -10,6 +10,14 @@
 
 ## 최신 결과
 
+[36대 희소 종료의 선택 편향 보정](docs/ko/selective48.md) · [검증 계획](docs/ko/validation/SELECTIVE48_PLAN.md) · [결과표](results/selective48/)
+
+**첫 24대에 극단적인 값이 들어가면 36대까지 측정할 가능성이 높아집니다.** 저분산 모의 조건 두 곳에서 이 선택 편향을 보정했습니다. 같은 보드의 새 배정에서 직전 drift48 대비 두 조건 평균 절대 편향은 0.076461→0.003999%p, RMSE는 0.106043→0.039674%p, 전체 폭은 0.568824→0.380587%p로 줄었습니다. 조건부 배정 각 3,000건의 포함률은 98.30%, 97.40%입니다.
+
+48대 한도에서 추가 측정 없이 평가 가능한 종료 조건 55개 모두 95%를 넘었습니다. 일반 배정만 보면 첫 희소 조건은 12건 중 11건이 포함됐습니다. 자연 종료 48개 조건 평균 절대 편향은 0.000340→0.000362%p로 소폭 늘었습니다. 신규 기기에서의 검증은 남아 있습니다.
+
+### 직전 M3 저분산 실험
+
 [저분산 자동 선택 보고서](docs/ko/drift48.md) · [검증 계획](docs/ko/validation/DRIFT48_PLAN.md) · [결과표](results/drift48/)
 
 **예약 보드의 측정값이 좁게 모이면 단순평균으로 전환합니다.** M3의 기존 보정은 실제 평균 5.688%를 3.970%로 낮춰 모든 구간이 기준값을 놓쳤습니다. 같은 배정에서 평균 절대 편향은 1.717765→0.000037%p, RMSE는 1.717825→0.020962%p, 전체 폭은 1.23250→0.11118%p로 줄었습니다.
@@ -322,6 +330,8 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/selective48.py --phase fresh
+python3 src/selective48.py --phase fresh --group stops
 python3 puf.py bias
 python3 puf.py adaptive --chip XMC2016 --target-rmse 0.4
 python3 puf.py correct --scores examples/xmc2016_scores.json --reference 101
