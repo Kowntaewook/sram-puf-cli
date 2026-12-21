@@ -22,6 +22,7 @@ VIEWS = (
     "signals",
     "detector",
     "cohorts",
+    "neighbours",
     "losses",
     "widths",
 )
@@ -112,7 +113,7 @@ def main():
     parser.add_argument("--pilot", type=float, nargs=3)
     parser.add_argument("--target", type=float, choices=tuple(PREFIX))
     parser.add_argument("--format", choices=("table", "csv", "json"), default="table")
-    keys = ("panel", "source", "group", "repeat", "scenario", "phase", "method", "stop", "boards")
+    keys = ("panel", "source", "group", "repeat", "scenario", "phase", "method", "stop", "boards", "cohort")
     for k in keys:
         parser.add_argument("--" + k)
     options = parser.parse_args()
