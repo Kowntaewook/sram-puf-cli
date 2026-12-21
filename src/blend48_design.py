@@ -27,7 +27,10 @@ class Survey(design.Survey):
         rest = np.column_stack(means)[np.arange(len(means)) != largest[:, None]].reshape(len(data), -1)
         sd = np.sqrt(design.observed_var(data, 1, 1))
         denom = np.where(sd > 0, sd, 1)
-        ok = (sd > 0) & ((var == var.max(1)[:, None]).sum(1) == 1) & (min(self.sizes) >= 2)
+        maximum = var.max(1)
+        tol = 1e-12 * np.maximum(sd**2, maximum)
+        unique = ((maximum[:, None] - var) <= tol[:, None]).sum(1) == 1
+        ok = (sd > 0) & unique & (min(self.sizes) >= 2)
         return stats, (np.sqrt(np.median(var, axis=1)) / denom, rest.std(1) / denom, ok)
 
 

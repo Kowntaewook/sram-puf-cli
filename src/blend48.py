@@ -43,7 +43,9 @@ def profile(rows, groups):
         return None
     var = [variance(q) for q in parts]
     largest = var.index(max(var))
-    if var.count(var[largest]) > 1:
+    # Treat roundoff-scale differences as ties, including constant groups.
+    tol = 1e-12 * max(sd**2, var[largest])
+    if sum(var[largest] - v <= tol for v in var) > 1:
         return None
     others = [fmean(q) for i, q in enumerate(parts) if i != largest]
     return sqrt(median(var)) / sd, pstdev(others) / sd
