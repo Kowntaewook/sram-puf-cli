@@ -1,0 +1,3 @@
+# Calibration replay with Python 3.12
+-r requirements-recover48.txt
+scipy==1.13.1

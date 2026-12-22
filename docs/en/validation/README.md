@@ -124,3 +124,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Improving 48-board recall and tracing upper-limit misses](RECALL48_PLAN.md)
 - [Protecting sparse samples and recovering lower-limit misses](RECOVER48_PLAN.md)
 - [Conditional margins and upper-limit misses at 48 boards](TAILFIT48_PLAN.md)
+- [Balancing lower and upper misses at 48 boards](SIDES48_PLAN.md)

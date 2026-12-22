@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Conditional margins and upper-limit misses at 48 boards](tailfit48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Balancing lower and upper misses at 48 boards](sides48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -94,3 +94,4 @@ For the latest comparison, start with [Conditional margins and upper-limit misse
 - [Improving 48-board recall and tracing upper-limit misses](recall48.md)
 - [Protecting sparse samples and recovering lower-limit misses](recover48.md)
 - [Conditional margins and upper-limit misses at 48 boards](tailfit48.md)
+- [Balancing lower and upper misses at 48 boards](sides48.md)

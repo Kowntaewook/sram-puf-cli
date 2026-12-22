@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
 python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
 python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
@@ -152,6 +153,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Balancing lower and upper misses at 48 boards](docs/en/sides48.md) · [Plan](docs/en/validation/SIDES48_PLAN.md) · [Tail imbalance](results/sides48/balance.csv) · [Losses](results/sides48/losses.csv)
+
+**sides48 narrowed the interval in all 592 cells at 48 boards on fresh assignments.** Mean width fell 6.04% overall and 12.45% on sparse draws. Minimum coverage by stopping count was 96.23% overall and 96.14% on sparse draws. Cost, RMSE, and the 48-board alarm's 33.80% recall and 65.42% precision matched tailfit48 on the same assignments.
+
+Pooled sparse coverage at 48 boards fell from 99.90% to 99.68%. The pooled gap between lower and upper miss rates shrank from 0.0745 to 0.0078 pp. Within individual sparse cells the gap rose in 225 of 296 cases. This test reused devices and records.
 
 [Conditional margins and upper-limit misses at 48 boards](docs/en/tailfit48.md) · [Plan](docs/en/validation/TAILFIT48_PLAN.md) · [Sparse coverage](results/tailfit48/sparse.csv) · [Losses](results/tailfit48/losses.csv)
 

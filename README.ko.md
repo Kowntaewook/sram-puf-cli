@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[48대 구간의 하한·상한 미달 균형 검증](docs/ko/sides48.md) · [검증 계획](docs/ko/validation/SIDES48_PLAN.md) · [양쪽 격차](results/sides48/balance.csv) · [손실 추적](results/sides48/losses.csv)
+
+**sides48은 새 배정에서 48대 조건 592개 모두의 구간 폭을 줄였습니다.** 평균 폭은 6.04%, 희소 표본의 평균 폭은 12.45% 줄었습니다. 종료 대수별 최저 포함률은 전체 96.23%, 희소 96.14%였습니다. 측정 비용과 RMSE, 48대 경보 재현율 33.80%와 정밀도 65.42%는 같은 배정에서 기존 방식과 동일했습니다.
+
+48대 희소 표본의 합산 포함률은 99.90%에서 99.68%로 낮아졌습니다. 하한·상한 미달률의 합산 격차는 0.0745에서 0.0078%p로 줄었지만 개별 희소 조건 296개 중 225개에서 격차가 커졌습니다. 같은 기기의 기록을 재배정한 검증입니다.
+
 [48대 과대 포함과 상한 미달 개선](docs/ko/tailfit48.md) · [검증 계획](docs/ko/validation/TAILFIT48_PLAN.md) · [희소 표본](results/tailfit48/sparse.csv) · [손실 추적](results/tailfit48/losses.csv)
 
 **tailfit48은 새 배정에서 48대 조건 592개 모두의 구간 폭을 줄였습니다.** 평균 폭은 0.40693에서 0.29891%p로 26.55% 줄었고 평균 포함률은 99.50%에서 99.21%로 낮아졌습니다. 전체 종료 조건과 희소 표본이 있는 종료 조건의 최저 포함률은 각각 96.14%와 96.38%였습니다. 측정 비용과 점추정 오차는 그대로이고, 48대 경보 재현율 33.84%와 정밀도 65.48%도 유지했습니다.
@@ -438,6 +444,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
 python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
 python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48

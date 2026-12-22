@@ -452,3 +452,22 @@ The CLI reports q as `upper_quantile_se` when active. The 0.50 alarm threshold, 
 For diagnostics compute m₉ on the same selected IDs and weights using all nine readings after prediction. The signed error μ − m equals (μ − m₉) + (m₉ − m). Report the means of these two terms on the paired upper losses, where recall48 covered μ and the recover48 upper endpoint fell below μ. This conditional decomposition holds the selection fixed. It does not estimate a population effect of shortening measurements.
 
 In the raw `signals.csv` table, interpret `past_low_peak` and `past_quantile_sum` only for rows with `boards=48`. The frozen simulator skips these calculations on earlier paths and uses zero placeholders. During publication the audit blanks both diagnostics below 48 and in summaries mixing different counts. This reporting step leaves predictions and counts of misses intact. Filter to `group=paid` for assignment counts. The `before` and `applied` columns reuse the same decision by construction. The stream 9 replay also checks those counts against the archived recover48 results.
+
+## Allocating the two margins at 48 boards
+
+[Report](docs/en/sides48.md) · [Validation plan](validation/SIDES48_PLAN.md) · [Weights and feature scaling](src/sides48.py) · [Calibration](src/sides48_fit.py)
+
+Use the same m, s, u, r, p, q, F, a and h as in tailfit48. Keep that entire interval unless the paid count is 48 and the previous residual model applies. The sampling plan, m, and both risk thresholds stay fixed. Neither the frame name nor the full set of scores enters the live calculation.
+
+For p < 0.02, form a vector of bounded features from r, q, u, the standardized median, the variance ratio, the number reserved for full readings, and summaries of the group with the highest sample variance. These include the two largest standardized scores in that group. Divide each score in the group by the mean outside it, then use the mean of those ratios and the sum of their positive excess over 0.90. Also use the overall SD divided by the outside mean. Include an intercept. Clip each scaled feature to [−2, 2]. Clip the two linear predictions to [−0.12, 0.25] and [−0.35, 0.28] respectively to obtain d and e. With t = max(0, d + e − 0.10) / 2 use A = a + d − t and H = min(2.70, h + e − t). The cap on the sum limits expansion while allowing width to move between sides.
+
+For p ≥ 0.02 set A = 0.25. Use H = 3.25 if u < 0.20, otherwise H = min(3.40, 1.20 + 1.30 q). Keep the alert threshold at 0.50. Protection can therefore be active without an alert. In either branch use the following endpoints.
+
+- L = max(0, m − max(0.75 F, s max(0.25, A − r))).
+- U = min(100, m + s max(0.25, H + r)).
+
+The CLI reports 0.75 F in `lower_floor_pp` on this path and F in `tailfit48_lower_floor_pp`. When `adjusted_margins` is false the original fields retain their previous values.
+
+For the fit, take the first 1,000 assignments per cell of stream 10 from the 5,000-draw first block. Two frames, 49 windows per frame and four targets give 392,000 rows. Approximate each tail indicator with a logistic curve of scale 0.035 in standardized residual units. Minimize a penalized loss with L-BFGS-B. Per cell the loss penalizes tail disparity, departures from 0.014 total misses, further excess above 0.023, and a width reduction below 0.005 pp. Include penalties for mean width and squared weights. The fit uses 0.80 F and the previous upper cap. Round weights to hundredths and remove the positive hinge in r and the lower reservation slope. We chose these simplifications, 0.75 F and the caps using development draws across all windows. Refitting reconstructs the rounded coefficients. Stream 11 tests the resulting fixed rule against 95% coverage.
+
+For prior lower losses use m − μ = (m₉ − μ) + (m − m₉). A positive value raises the estimate. This reverses the sign convention of the previous upper-loss diagnostic. Let lᵢ and hᵢ count references below and above the interval in cell i, out of nᵢ assignments. The pooled gap in percentage points is 100 |Σ(lᵢ − hᵢ)| / Σ nᵢ. The equal-cell gap is the mean of 100 |lᵢ − hᵢ| / nᵢ over nonempty cells. Compute both again using only sparse assignments. Different directions can cancel in the pooled gap. Use the paid view once for all counts and analyze the two conditional views separately for coverage.
