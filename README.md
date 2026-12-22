@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
@@ -150,6 +151,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Sparse coverage and lower misses](docs/en/recover48.md) · [Protocol](docs/en/validation/RECOVER48_PLAN.md) · [Coverage by count](results/recover48/sparse.csv) · [Alert performance](results/recover48/detector.csv)
+
+**recover48 restored 62,725 of 62,726 previous lower misses.** On fresh assignments of the same boards, 48-board sparse coverage rose from 83.42% to 99.90%. Recall rose from 23.93% to 33.78% and precision from 57.27% to 65.36%. All 592 cells at 48 narrowed, by 20.86% on average. The schedule, 48-board cap and point errors stayed unchanged.
+
+The lowest observed coverage was 96.13% across stopping cells and 96.59% across nonempty sparse stopping cells. Mean coverage at 48 rose to 99.50%, increasing excess coverage. This version uses a model trained on prior survey draws. Precision improved by just 0.19 percentage points on additional windows, and transfer to new devices remains open.
 
 [48-board recall and upper misses](docs/en/recall48.md) · [Protocol](docs/en/validation/RECALL48_PLAN.md) · [Matched losses](results/recall48/losses.csv) · [Detector](results/recall48/detector.csv)
 

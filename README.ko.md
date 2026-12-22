@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[희소 표본 포함률과 하한 손실](docs/ko/recover48.md) · [검증 계획](docs/ko/validation/RECOVER48_PLAN.md) · [대수별 포함률](results/recover48/sparse.csv) · [경보 성능](results/recover48/detector.csv)
+
+**recover48은 기존 하한 손실 62,726건 중 62,725건을 복구했습니다.** 같은 기기의 새 배정에서 48대 희소 포함률이 83.42%에서 99.90%로 개선됐습니다. 재현율은 23.93%에서 33.78%로, 정밀도는 57.27%에서 65.36%로 올랐습니다. 48대 조건 592개 모두에서 폭이 줄었고 평균 감소율은 20.86%입니다. 측정 일정과 48대 상한, 점추정 오차는 그대로입니다.
+
+최저 관측 포함률은 전체 종료 조건에서 96.13%, 희소 사건이 있는 종료 조건에서 96.59%였습니다. 48대 평균 포함률은 99.50%까지 올라 과대 포함이 커졌습니다. 이번 방식은 과거 배정으로 학습한 모델을 사용합니다. 추가 기록 조합의 정밀도 개선 폭은 0.19%p에 그쳤고, 새 기기에서의 일반화는 아직 확인하지 못했습니다.
+
 [48대 경보 재현율과 상한 미달 분석](docs/ko/recall48.md) · [검증 계획](docs/ko/validation/RECALL48_PLAN.md) · [손실 추적](results/recall48/losses.csv) · [경보 성능](results/recall48/detector.csv)
 
 **recall48은 중앙값이 높을 때 상한을 추가로 줄이던 규칙을 없애 기존 상한 손실 37,894건을 모두 복구했습니다.** 같은 기기의 새 배정에서 48대 경보 재현율이 5.22%에서 23.97%로 올랐고 정밀도는 71.91%에서 57.20%로 낮아졌습니다. 48대 평균 폭은 3.03% 줄고 포함률은 98.0315%에서 97.9584%로 바뀌었습니다. 종료 1,789개와 실사용 1,640개 조건 모두에서 관측 포함률과 보정 하한이 95%를 넘었습니다. 비용과 RMSE는 유지했습니다.
@@ -426,6 +432,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all

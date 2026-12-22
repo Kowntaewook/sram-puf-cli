@@ -1,0 +1,5 @@
+# Rebuild environment for recover48 on Python 3.12
+-r requirements.txt
+numpy==1.26.4
+numba==0.60.0
+scikit-learn==1.5.1
