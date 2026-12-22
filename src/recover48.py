@@ -88,7 +88,9 @@ def features(sizes, rows, t, point):
     g = max(range(len(sizes)), key=lambda j: variance(groups[j]))
     group = groups[g]
     high = sorted(group, reverse=True) + [-50.0] * 4
-    ref = fmean(x for x, j in zip(scores, labs, strict=True) if j != g) or 1.0
+    ref = fmean(x for x, j in zip(scores, labs, strict=True) if j != g)
+    if ref <= 0:
+        return None
     rel = [x / ref for x, j in zip(scores, labs, strict=True) if j == g]
     between, pool = radius48.components(sizes, rows)
     offsets = [
@@ -138,13 +140,14 @@ def estimate(sizes, target, seed, rows):
         risk_score=None,
         upper_buffer=None,
         offset_se=None,
+        interval_se_pp=None,
         lower_floor_pp=None,
     )
     if b not in LIMITS or out["raw_alert"] is None:
         return out
     point = out["estimate_pct"]
     x = features(sizes, rows, target, point)
-    if not MIN_SPREAD <= x[FIELDS.index("spread")] <= MAX_SPREAD:
+    if x is None or not MIN_SPREAD <= x[FIELDS.index("spread")] <= MAX_SPREAD:
         return out
     offset, risk = models()[str(b)]
     pred = tree_sum(offset, x)
@@ -160,6 +163,7 @@ def estimate(sizes, target, seed, rows):
         risk_score=score,
         upper_buffer=guard,
         offset_se=pred,
+        interval_se_pp=se,
         lower_floor_pp=floor,
         alert_enabled=True,
         upper_alert=score >= ALARM,

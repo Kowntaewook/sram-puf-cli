@@ -43,7 +43,8 @@ def features(scores, groups, sizes, stats, offsets, n, b):
     outside = np.where(mask, -50.0, z).max(1)
     center = (z * mask).sum(1) / count
     ref = (scores * ~mask).sum(1) / (b - count)
-    ref = np.where(ref > 0, ref, 1.0)
+    valid_ref = ref > 0
+    ref = np.where(valid_ref, ref, 1.0)
     gs = np.where(mask, scores / ref[:, None], 0.0)
     peak = offsets.mean(1).max(1) / sd
     ag = (((offsets * mask[:, :n, None]).sum(1) / np.maximum(1, mask[:, :n].sum(1))[:, None]).max(1)) / sd
@@ -65,7 +66,7 @@ def features(scores, groups, sizes, stats, offsets, n, b):
                 ((scores == 0) & mask).sum(1),
                 gs.sum(1) / count,
                 np.maximum(0, gs - 0.9).sum(1),
-                sd / ref,
+                np.where(valid_ref, sd / ref, 0.0),
                 (stats[0] - scores.mean(1)) / sd,
                 np.full_like(center, n),
             ]
