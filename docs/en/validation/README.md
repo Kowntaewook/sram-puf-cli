@@ -121,3 +121,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Detecting a sparse upper tail from the current sample](UPPER48_PLAN.md)
 - [Choosing the upper-tail alert by measured board count](GATE48_PLAN.md)
 - [Separate alert and margin decisions at 48 boards](DUET48_PLAN.md)
+- [Improving 48-board recall and tracing upper-limit misses](RECALL48_PLAN.md)

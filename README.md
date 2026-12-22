@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
@@ -149,6 +150,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[48-board recall and upper misses](docs/en/recall48.md) · [Protocol](docs/en/validation/RECALL48_PLAN.md) · [Matched losses](results/recall48/losses.csv) · [Detector](results/recall48/detector.csv)
+
+**recall48 restored all 37,894 earlier upper losses by removing the high-median upper cut.** On fresh assignments of the same devices, 48-board recall rose from 5.22% to 23.97%. Precision fell from 71.91% to 57.20%. Mean width at 48 fell 3.03% and coverage moved from 98.0315% to 97.9584%. All 1,789 stopping and 1,640 paid cells cleared 95% for observed coverage and adjusted lower bounds. Cost and RMSE were unchanged.
+
+There were 62,726 new lower misses and 44 wider cells among the 592 at 48. In the separate subset where at most one of the top three devices was measured, coverage improved from 80.11% to 83.25% and remains below 95%.
 
 [Independent alert and margin choices](docs/en/duet48.md) · [Protocol](docs/en/validation/DUET48_PLAN.md) · [48-board comparison](results/duet48/cohorts.csv) · [Losses](results/duet48/losses.csv)
 

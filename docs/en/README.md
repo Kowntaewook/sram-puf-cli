@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Separate alert and margin decisions at 48 boards](duet48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Improving 48-board recall and tracing upper-limit misses](recall48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -91,3 +91,4 @@ For the latest comparison, start with [Separate alert and margin decisions at 48
 - [Detecting a sparse upper tail from the current sample](upper48.md)
 - [Choosing the upper-tail alert by measured board count](gate48.md)
 - [Separate alert and margin decisions at 48 boards](duet48.md)
+- [Improving 48-board recall and tracing upper-limit misses](recall48.md)

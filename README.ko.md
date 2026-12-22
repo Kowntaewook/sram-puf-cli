@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[48대 경보 재현율과 상한 미달 분석](docs/ko/recall48.md) · [검증 계획](docs/ko/validation/RECALL48_PLAN.md) · [손실 추적](results/recall48/losses.csv) · [경보 성능](results/recall48/detector.csv)
+
+**recall48은 중앙값이 높을 때 상한을 추가로 줄이던 규칙을 없애 기존 상한 손실 37,894건을 모두 복구했습니다.** 같은 기기의 새 배정에서 48대 경보 재현율이 5.22%에서 23.97%로 올랐고 정밀도는 71.91%에서 57.20%로 낮아졌습니다. 48대 평균 폭은 3.03% 줄고 포함률은 98.0315%에서 97.9584%로 바뀌었습니다. 종료 1,789개와 실사용 1,640개 조건 모두에서 관측 포함률과 보정 하한이 95%를 넘었습니다. 비용과 RMSE는 유지했습니다.
+
+48대 조건 592개 중 44개에서는 폭이 늘었고 하한 쪽 신규 손실이 62,726건 발생했습니다. 전체 상위 3대 중 1대 이하만 관측한 표본에서 포함률은 80.11%에서 83.25%로 개선됐지만 여전히 95% 미만입니다.
+
 [경보 보류와 구간 축소를 따로 조절하기](docs/ko/duet48.md) · [검증 계획](docs/ko/validation/DUET48_PLAN.md) · [48대 비교](results/duet48/cohorts.csv) · [손실 추적](results/duet48/losses.csv)
 
 **duet48은 같은 기기를 새로 배정한 실험에서 48대 592개 조건 모두의 평균 폭을 줄였습니다.** 48대 전체에서 4.25%, 이전에 넓어졌던 160개에서 10.41% 감소했습니다. 비용과 RMSE를 유지하면서 종료 1,789개와 실사용 1,640개 조건 모두에서 관측 포함률과 보정 하한이 95%를 넘었습니다. 과거 축소 손실 7,871건 중 7,842건을 회복했습니다. 새 배정에서는 48대에서 gate48 대비 8,320건을 구제하고 38,038건을 새로 놓쳤습니다. 평균 포함률은 98.1535%에서 98.0280%로 낮아졌고 최저 포함률은 96.1350%에서 96.3350%로 올랐습니다. 48대 경보 정밀도는 72.00%, 재현율은 5.18%였습니다.
@@ -420,6 +426,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
 python3 src/gate48.py --view summary --repeat 6 --source mixed --group paid --stop all
 python3 src/upper48.py --repeat 5 --method upper48 --group paid --stop all
