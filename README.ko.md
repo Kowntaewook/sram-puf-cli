@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[하한 미달과 양쪽 미달률의 최대 격차 개선](docs/ko/limit48.md) · [검증 계획](docs/ko/validation/LIMIT48_PLAN.md) · [조건별 비교](results/limit48/conditions.csv) · [손실 추적](results/limit48/losses.csv)
+
+**limit48은 새 배정에서 하한 미달을 9.90%, 양쪽 미달률의 최대 격차를 63.30% 줄였습니다.** 실사용 48대 592개 조건에서 최대 격차는 3.5625에서 1.3075%p로 줄었습니다. 평균 폭은 전체 3.12%, 희소 표본 2.43% 줄었습니다. 종료 대수별 최저 관측 포함률은 전체 96.025%, 비어 있지 않은 희소 표본 96.473%였습니다. 비용과 RMSE, 경보는 within48과 같았습니다.
+
+상한 미달은 27,014건 늘었고 희소 표본의 최대 격차는 0.7072에서 0.8487%p로 커졌습니다. 모든 기록 조합을 개발에 사용했습니다. 기존 기기를 재배정한 결과이며 새 기종에서의 일반화는 확인되지 않았습니다.
+
 [측정 조건별 하한·상한 미달 균형 검증](docs/ko/within48.md) · [검증 계획](docs/ko/validation/WITHIN48_PLAN.md) · [기존 225조건](results/within48/history.csv) · [손실 추적](results/within48/losses.csv)
 
 **within48은 48대 조건 592개 모두에서 구간 폭을 줄였습니다.** 직전 방식과 같은 새 배정에서 평균 폭은 전체 9.10%, 희소 표본 6.92% 줄었습니다. 이전에 양쪽 미달률 격차가 커진 희소 225개 조건의 평균 격차는 0.2881에서 0.1783%p로 줄었습니다. 119개 개선, 71개 악화, 35개 동일입니다.
@@ -450,6 +456,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
 python3 src/within48.py --view changes --repeat 12 --source mixed --group paid --stop 48
 python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
 python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48

@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
 python3 src/within48.py --view changes --repeat 12 --source mixed --group paid --stop 48
 python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
 python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
@@ -154,6 +155,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Reducing lower misses and the largest gap between the two tails](docs/en/limit48.md) · [Plan](docs/en/validation/LIMIT48_PLAN.md) · [Conditions](results/limit48/conditions.csv) · [Losses](results/limit48/losses.csv)
+
+**On fresh assignments, limit48 reduced lower misses by 9.90% and the largest gap between the two miss rates by 63.30%.** Across 592 paid 48-board cells the gap fell from 3.5625 to 1.3075 pp. Mean width fell by 3.12% overall and by 2.43% on sparse draws. The minimum observed coverage by stopping decision was 96.025% overall and 96.473% on nonempty sparse subsets. The bill, RMSE and alarms matched within48.
+
+Upper misses increased by 27,014. The maximum sparse gap rose from 0.7072 to 0.8487 pp. All windows contributed to development. This comparison tests new assignments of existing boards and does not establish performance on unseen devices.
 
 [Balancing interval misses within each measurement condition](docs/en/within48.md) · [Plan](docs/en/validation/WITHIN48_PLAN.md) · [Prior 225 cells](results/within48/history.csv) · [Losses](results/within48/losses.csv)
 
