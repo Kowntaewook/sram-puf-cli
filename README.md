@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/risk48.py --view changes --repeat 14 --source mixed --group paid --stop 48
 python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
 python3 src/within48.py --view changes --repeat 12 --source mixed --group paid --stop 48
 python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
@@ -155,6 +156,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Adjusting both interval margins using observed sparse-sample risk](docs/en/risk48.md) · [Evaluation plan](docs/en/validation/RISK48_PLAN.md) · [Per-cell results](results/risk48/conditions.csv) · [Team issue #1](https://github.com/Kowntaewook/sram-puf-cli/issues/1)
+
+**On fresh assignments, risk48 reduced upper misses by 4.47% and the largest sparse gap by 7.44% compared with limit48.** At 48 paid boards the mean interval narrowed by 3.36% overall and 1.94% in sparse draws. Minimum observed coverage across stopping decisions was 96.1875% overall and 96.4705% in nonempty sparse cells. Cost, RMSE and alert decisions were unchanged.
+
+Upper misses fell by 6,150 while lower misses rose by 11,659. Of 296 sparse cells, 97 had a larger gap. The evaluation reassigns existing devices. Performance on new hardware remains unverified.
 
 [Reducing lower misses and the largest gap between the two tails](docs/en/limit48.md) · [Plan](docs/en/validation/LIMIT48_PLAN.md) · [Conditions](results/limit48/conditions.csv) · [Losses](results/limit48/losses.csv)
 
