@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/equal48.py --view changes --repeat 16 --source mixed --group paid --stop 48
 python3 src/lower48.py --view changes --repeat 15 --source mixed --group paid --stop 48
 python3 src/risk48.py --view changes --repeat 14 --source mixed --group paid --stop 48
 python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
@@ -157,6 +158,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Balancing lower and upper misses at 48 boards](docs/en/equal48.md) · [Validation plan](docs/en/validation/EQUAL48_PLAN.md) · [Fixed sparse groups](results/equal48/history.csv) · [Team issue #3](https://github.com/Kowntaewook/sram-puf-cli/issues/3)
+
+**At 48 paid boards, equal48 cut the maximum gap from 1.4950 to 1.0000 pp and mean width by 2.71%.** Against lower48 on the same stream 16 assignments it had 4,881 fewer lower misses and 5,192 fewer upper misses. Excess coverage rose by 0.0425 pp. Minimum coverage by stop was 96.1375% overall and 96.4269% in nonempty sparse cells. Cost, point estimates and alerts were unchanged.
+
+The optional compact policy cut mean width by 3.29% and excess coverage by 0.0181 pp. Its maximum gap was 0.9975 pp, with 7,274 more lower misses and 2,986 fewer upper misses than lower48. Both policies reduced mean sparse gaps. The sparse maximum stayed at 0.6536 pp. These are new assignments of previously measured devices.
 
 [Reducing lower misses with a fixed upper endpoint at 48 boards](docs/en/lower48.md) · [Validation plan](docs/en/validation/LOWER48_PLAN.md) · [Fixed sparse groups](results/lower48/history.csv) · [Team issue #2](https://github.com/Kowntaewook/sram-puf-cli/issues/2)
 

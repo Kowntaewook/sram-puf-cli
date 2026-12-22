@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[48대에서 하한·상한 미달률 격차와 구간 폭 줄이기](docs/ko/equal48.md) · [검증 계획](docs/ko/validation/EQUAL48_PLAN.md) · [희소 101개 추적](results/equal48/history.csv) · [팀 이슈 #3](https://github.com/Kowntaewook/sram-puf-cli/issues/3)
+
+**실사용 48대에서 equal48은 전체 최대 격차를 1.4950에서 1.0000%p로, 평균 폭을 2.71% 줄였습니다.** 실행 16의 같은 배정에서 lower48보다 하한 미달은 4,881건, 상한 미달은 5,192건 줄고 과대 포함은 0.0425%p 늘었습니다. 종료 대수별 최저 포함률은 전체 96.1375%, 비어 있지 않은 희소 조건 96.4269%였고 비용, 점추정치, 경보는 같았습니다.
+
+선택안 compact는 평균 폭을 3.29%, 과대 포함을 0.0181%p 줄였고 최대 격차는 0.9975%p였습니다. lower48보다 하한 미달은 7,274건 늘고 상한 미달은 2,986건 줄었습니다. 두 방식 모두 희소 평균 격차는 줄었지만 희소 최대 격차는 0.6536%p로 같았습니다. 같은 기기를 재배정해 검증한 결과입니다.
+
 [48대 상한을 유지하면서 하한 미달과 평균 폭 줄이기](docs/ko/lower48.md) · [검증 계획](docs/ko/validation/LOWER48_PLAN.md) · [희소 97개 추적](results/lower48/history.csv) · [팀 이슈 #2](https://github.com/Kowntaewook/sram-puf-cli/issues/2)
 
 **새 배정에서 lower48은 실사용 48대 하한 미달을 16.89%, 평균 구간 폭을 1.55% 줄였습니다.** risk48의 상한과 점추정치, 비용, 경보를 그대로 유지했습니다. 희소 평균 폭은 2.52% 줄었습니다. 종료 대수별 최저 포함률은 전체 96.21%, 비어 있지 않은 희소 조건 96.43%였습니다.
@@ -468,6 +474,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/equal48.py --view changes --repeat 16 --source mixed --group paid --stop 48
 python3 src/lower48.py --view changes --repeat 15 --source mixed --group paid --stop 48
 python3 src/risk48.py --view changes --repeat 14 --source mixed --group paid --stop 48
 python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
