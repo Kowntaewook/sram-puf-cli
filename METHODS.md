@@ -521,3 +521,26 @@ In the [implementation](src/risk48.py), `basis` augments the previous 32 terms w
 The first 5,000 draws per cell and all sparse draws of stream 13 contribute to two losses. Smooth each miss rate with a logistic function. Set D to lower minus upper and T to their sum minus the target in percentage points. With [x]₊ denoting the positive part, average T² + bD² + c[|D| − g]₊² + 5[T − 0.65]₊² across cells. Add m times the sum of squared mean T and squared deviation of mean D from its target. The parameters (sum target, difference target, b, g, c, m) are (1.14, 0.045, 3, 0.80, 10, 80) overall and (0.414, 0.035, 5, 0.26, 18, 36) for the sparse loss. Their weights are 1 and 4. Include mean width changes estimated on every sixteenth training row with weights 16 and 1.6, and squared weight penalties. Run L-BFGS-B for up to 100 iterations, round coefficients to four decimal places and choose the final intercept adjustments during development.
 
 For historical attribution, reduce the within48 upper minimum from 0.25 to 0.10 standard errors and then substitute the unprotected and protected limit48 upper formulas in turn. Contributions depend on this order. With reference μ, full readings on selected boards at unchanged weights m₉ and reported estimate m, decompose μ − m = (μ − m₉) + (m₉ − m). Paired miss-rate changes use the standard errors described in the preceding section.
+
+## Adjusting the lower endpoint for short readings with the upper endpoint fixed
+
+[Report](docs/en/lower48.md) · [Frozen plan](validation/LOWER48_PLAN.md) · [Measured contrasts](src/lower48_features.py) · [Fit](src/lower48_fit.py) · [Weights](validation/lower48.json)
+
+Apply the adjustment only where risk48 adjusted both margins at 48 paid boards. Keep the estimate m, upper endpoint U, protection and alerts. Let L be the distance from m to the previous lower endpoint, s the standard error and F the original floor before multiplying by 0.57. Each is in percentage points.
+
+### Measured contrasts
+
+For group g write Nᵍ, Pᵍ and Qᵍ for the population size, pilot count and number sampled after the pilots. Let N denote the total population size. In groups with at least two fully measured boards let μᵍ and Vᵍ be their sample mean and variance. For each such board compute the population variance of the scores from all 84 triples, then average those variances in the group to get Wᵍ. For a short reading i in that group let yᵢ be its three-pair mean and Rᵢ be 8/9 times its three-pair sample variance.
+
+- Set aᵢ = (Nᵍ − Pᵍ) / (Qᵍ N s) and dᵢ = aᵢ (yᵢ − μᵍ). Return zero contrasts if s is zero. Skip short readings from groups with fewer than two full readings.
+- With ε = 10⁻¹² + 0.01 s² use the sum of dᵢ and four sums of dᵢ Z / (Z + c Vᵍ + ε) with Z equal to Wᵍ or Rᵢ and c equal to 1 or 0.05.
+- The remaining seven terms are the positive and negative sums of dᵢ, its maximum and minimum including zero, √Σdᵢ², √Σ(aᵢ² Wᵍ) and Σ dᵢ (Rᵢ − Wᵍ) / (Rᵢ + Wᵍ + ε). Round the 12 contrasts to eight decimals.
+
+### Estimation and fitting
+
+The [basis function](src/lower48.py) augments 16 existing terms with 19 terms including these contrasts and interactions. Clip each term to [−2, 2]. Take a dot product with the coefficients for the relevant protection status and clip the result z to [−0.43, 0.60]. Protection starts at a risk score of 0.02 with scale t = 0.36. Otherwise t = 0.60. The alert threshold stays at 0.50.
+
+- The margin is max(0.57 F, 0.08 s, L + s t z). Return [max(0, m − margin), U]. Positive `lower_change_pp` means more room than risk48. Refit `reduced` on the first 16 terms with the same objective.
+- Use the first 5,000 draws per stream 14 cell and separately all sparse draws. The two sets overlap. Approximate cell lower miss rates with a logistic function and fix observed upper rates. With rates in percent let T be the lower rate minus its target and D the lower rate minus the upper rate.
+- For each set take the mean across cells of T² + 3D² + 15 max(0, |D| − g)² and add 60 × (mean T)². Use (target, g, weight) of (0.495, 0.72, 1) overall and (0.220, 0.26, 4) for sparse. Estimate mean margin changes on every twelfth training row, adding 55 times the overall change and 18 times the sparse change. Penalize the squared coefficient norms by 0.26 for unprotected and 0.22 for protected. Run L-BFGS-B for up to 110 iterations and round coefficients to four decimals.
+- For the logistic approximation with reference μ let x = (m − μ − L) / (s t). Use sigmoid((x − z) / 0.029) only for rows with x > −0.61 and m − μ above the minimum margin. Evaluation compares actual endpoints with μ. With the upper endpoint fixed, the net change in lower misses is the negative of the change in hits. Paired standard errors follow the previous method.

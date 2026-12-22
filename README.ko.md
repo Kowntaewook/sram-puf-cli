@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[48대 상한을 유지하면서 하한 미달과 평균 폭 줄이기](docs/ko/lower48.md) · [검증 계획](docs/ko/validation/LOWER48_PLAN.md) · [희소 97개 추적](results/lower48/history.csv) · [팀 이슈 #2](https://github.com/Kowntaewook/sram-puf-cli/issues/2)
+
+**새 배정에서 lower48은 실사용 48대 하한 미달을 16.89%, 평균 구간 폭을 1.55% 줄였습니다.** risk48의 상한과 점추정치, 비용, 경보를 그대로 유지했습니다. 희소 평균 폭은 2.52% 줄었습니다. 종료 대수별 최저 포함률은 전체 96.21%, 비어 있지 않은 희소 조건 96.43%였습니다.
+
+기존 희소 악화 97개 중 41개는 격차가 줄고 35개는 커졌으며 21개는 같았습니다. 48대 평균 포함률이 0.0950%p 올라 과대 포함이 늘었고 전체 조건의 최대 격차도 1.3225에서 1.3550%p로 커졌습니다. 같은 기기를 재배정한 검증이며 신규 기종 검증은 남아 있습니다.
+
 [희소 표본 위험도에 따른 하한·상한 조절](docs/ko/risk48.md) · [검증 계획](docs/ko/validation/RISK48_PLAN.md) · [조건별 결과](results/risk48/conditions.csv) · [팀 이슈 #1](https://github.com/Kowntaewook/sram-puf-cli/issues/1)
 
 **새 배정에서 risk48은 limit48보다 상한 미달을 4.47%, 희소 표본의 최대 격차를 7.44% 줄였습니다.** 실사용 48대에서 평균 구간 폭은 전체 3.36%, 희소 표본 1.94% 줄었습니다. 종료 대수별 최저 관측 포함률은 전체 96.1875%, 비어 있지 않은 희소 조건 96.4705%였습니다. 비용과 RMSE, 경보 판정은 그대로입니다.
@@ -462,6 +468,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/lower48.py --view changes --repeat 15 --source mixed --group paid --stop 48
 python3 src/risk48.py --view changes --repeat 14 --source mixed --group paid --stop 48
 python3 src/limit48.py --view changes --repeat 13 --source mixed --group paid --stop 48
 python3 src/within48.py --view changes --repeat 12 --source mixed --group paid --stop 48

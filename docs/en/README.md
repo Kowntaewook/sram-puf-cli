@@ -2,7 +2,7 @@
 
 [Project guide](../../README.md) · [Methods](../../METHODS.md) · [Validation plans](validation/README.md) · [Korean edition](../ko/README.md)
 
-For the latest comparison, start with [Adjusting both interval margins using observed sparse-sample risk](risk48.md). Earlier reports follow the order of development. Run commands from the repository root.
+For the latest comparison, start with [Reducing lower misses with a fixed upper endpoint at 48 boards](lower48.md). Earlier reports follow the order of development. Run commands from the repository root.
 
 ## Study design and data
 
@@ -98,3 +98,4 @@ For the latest comparison, start with [Adjusting both interval margins using obs
 - [Balancing interval misses within each measurement condition](within48.md)
 - [Reducing lower misses and the largest gap between the two tails](limit48.md)
 - [Adjusting both interval margins using observed sparse-sample risk](risk48.md)
+- [Reducing lower misses with a fixed upper endpoint at 48 boards](lower48.md)

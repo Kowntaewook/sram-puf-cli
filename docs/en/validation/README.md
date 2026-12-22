@@ -128,3 +128,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Balancing interval misses within each measurement condition](WITHIN48_PLAN.md)
 - [Reducing lower misses and the largest gap between the two tails](LIMIT48_PLAN.md)
 - [Adjusting both interval margins using observed sparse-sample risk](RISK48_PLAN.md)
+- [Reducing lower misses with a fixed upper endpoint at 48 boards](LOWER48_PLAN.md)
