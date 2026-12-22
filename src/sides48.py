@@ -61,7 +61,11 @@ def estimate(sizes, target, seed, rows):
     sizes = frame(sizes)
     out = prior.estimate(sizes, target, seed, rows)
     active = out["upper_quantile_se"] is not None
-    out.update(tailfit48_width_pp=out["width_pp"], adjusted_margins=active)
+    out.update(
+        tailfit48_width_pp=out["width_pp"],
+        tailfit48_lower_floor_pp=out["lower_floor_pp"],
+        adjusted_margins=active,
+    )
     if not active:
         return out
     point = out["estimate_pct"]
@@ -76,7 +80,12 @@ def estimate(sizes, target, seed, rows):
     )
     lo, hi = max(0.0, point - left), min(100.0, point + right)
     out.update(
-        lower_pct=lo, upper_pct=hi, lower_margin_pp=point - lo, upper_margin_pp=hi - point, width_pp=hi - lo
+        lower_floor_pp=0.75 * out["tailfit48_lower_floor_pp"],
+        lower_pct=lo,
+        upper_pct=hi,
+        lower_margin_pp=point - lo,
+        upper_margin_pp=hi - point,
+        width_pp=hi - lo,
     )
     return out
 
