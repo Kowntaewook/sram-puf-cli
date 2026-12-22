@@ -134,18 +134,19 @@ def historical(job, rep, f):
             status = "conditional"
             bank, _ = conditional(run, f, j, n, 48, 48, (48,), available, False)
         for m, v in bank.items():
-            run.score(
-                "mix",
-                m,
-                f.truth,
-                v,
-                group="paid",
-                target=t,
-                stop=48,
-                ordinary=len(chosen),
-                status=status,
-                eligible=len(available),
-            )
+            for view in ("stops", "paid"):
+                run.score(
+                    "mix",
+                    m,
+                    f.truth,
+                    v,
+                    group=view,
+                    target=t,
+                    stop=48,
+                    ordinary=len(chosen),
+                    status=status,
+                    eligible=len(available),
+                )
     for row in run.cells:
         row["source"] = s
         if rep >= 4:

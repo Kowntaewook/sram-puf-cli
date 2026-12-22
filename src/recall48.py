@@ -81,7 +81,7 @@ def estimate(sizes, target, seed, rows):
     # radius except at a low median, even if the previous limit was clipped.
     left = out["lower_margin_pp"] / (1 - out["lower_cut"])
     radius = out["multiplier"] * out["se_pp"]
-    right = min(100 - point, radius * (0.8 if out["median_z"] < 0.1 else 1.0))
+    right = min(100 - point, radius * (0.8 if out["median_z"] < 0.1 - TOL else 1.0))
     low = max(0.0, point - left * (1 - dl))
     high = min(100.0, point + right * (1 - du + BONUS * flag))
     out.update(

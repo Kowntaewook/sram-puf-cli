@@ -48,6 +48,10 @@ def predict(survey, observed, offsets, n, b, controls):
         before, *tail, mid, ratio, old_lower, ok, lambda x: np.clip(x, 0, 0.35), np.maximum
     )
     point, lo, hi = prior_bank["gate_only"]
+    # Only the new methods use the tolerance at the inherited median boundary.
+    # If a visible 0.8-radius margin was already clipped it remains clipped.
+    edge = ok & (mid < 0.1) & (mid >= 0.1 - rule.TOL)
+    hi = np.where(edge, np.minimum(100.0, point + (hi - point) / 0.8), hi)
 
     def interval(lower, upper, add):
         return np.stack(
