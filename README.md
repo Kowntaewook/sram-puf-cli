@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/within48.py --view changes --repeat 12 --source mixed --group paid --stop 48
 python3 src/sides48.py --view changes --repeat 11 --source mixed --group paid --stop 48
 python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
 python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
@@ -153,6 +154,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Balancing interval misses within each measurement condition](docs/en/within48.md) · [Plan](docs/en/validation/WITHIN48_PLAN.md) · [Prior 225 cells](results/within48/history.csv) · [Losses](results/within48/losses.csv)
+
+**within48 narrowed intervals in all 592 cells at 48 boards.** On the same fresh assignments, mean width fell 9.10% overall and 6.92% on sparse draws versus sides48. Among 225 sparse cells with a previous increase in tail imbalance, the mean absolute gap fell from 0.2881 to 0.1783 pp. It shrank in 119 cells, grew in 71 and tied in 35.
+
+Minimum coverage by stopping count was 96.10% overall and 96.40% on sparse draws. RMSE, cost and alarms stayed fixed. There were 2,482 fewer upper misses and 19,878 more lower misses. The mean gap grew in the separate group of 71 remaining sparse cells. These tests reuse existing boards.
 
 [Balancing lower and upper misses at 48 boards](docs/en/sides48.md) · [Plan](docs/en/validation/SIDES48_PLAN.md) · [Tail imbalance](results/sides48/balance.csv) · [Losses](results/sides48/losses.csv)
 

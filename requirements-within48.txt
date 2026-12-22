@@ -1,0 +1,2 @@
+# Refit and replay with Python 3.12
+-r requirements-sides48.txt

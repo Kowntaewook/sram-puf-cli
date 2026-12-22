@@ -125,3 +125,4 @@ These reading copies accompany the [original validation files](../../../validati
 - [Protecting sparse samples and recovering lower-limit misses](RECOVER48_PLAN.md)
 - [Conditional margins and upper-limit misses at 48 boards](TAILFIT48_PLAN.md)
 - [Balancing lower and upper misses at 48 boards](SIDES48_PLAN.md)
+- [Balancing interval misses within each measurement condition](WITHIN48_PLAN.md)
