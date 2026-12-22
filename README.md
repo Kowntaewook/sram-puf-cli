@@ -12,6 +12,7 @@ Use Python 3.11 or newer from the repository root. The reporting commands and li
 
 ```sh
 python3 puf.py compare
+python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
 python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
@@ -151,6 +152,12 @@ python3 src/portable48.py --view lean_cost --stop all --format csv
 The new interval CLI and research guide are in English. All experiment reports and validation plans have separate English and Korean editions. Some older CLI messages are in Korean. [The Korean guide](README.ko.md) retains the full experiment history and command examples.
 
 ## Latest results
+
+[Conditional margins and upper-limit misses at 48 boards](docs/en/tailfit48.md) · [Plan](docs/en/validation/TAILFIT48_PLAN.md) · [Sparse coverage](results/tailfit48/sparse.csv) · [Losses](results/tailfit48/losses.csv)
+
+**tailfit48 narrowed all 592 cells at 48 boards on fresh draws.** Mean width fell 26.55%, from 0.40693 to 0.29891 pp, and mean coverage fell from 99.50% to 99.21%. The lowest coverage was 96.14% across stopping cells and 96.38% across those with sparse draws. Cost and point errors were unchanged. At 48 boards both methods retained 33.84% recall and 65.48% precision.
+
+The rule recovered 45,167 of 54,175 historical upper losses. On fresh draws total upper misses fell 51.52%, while 128,369 draws became new lower misses. Mean coverage remains above 95%. The comparison reassigns measurements from the same devices. Transfer to new hardware remains unverified.
 
 [Sparse coverage and lower misses](docs/en/recover48.md) · [Protocol](docs/en/validation/RECOVER48_PLAN.md) · [Coverage by count](results/recover48/sparse.csv) · [Alert performance](results/recover48/detector.csv)
 

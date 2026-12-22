@@ -435,3 +435,20 @@ The 18 inputs use observed scores only. For the unique highest-variance group, u
 For regression output r and classifier score p, the left margin is s max(0.25, a − r). The right margin is s max(0.25, b + r + c I[p ≥ 0.02]). If the previous lower cut at 48 was 32% and r ≤ 0, take the maximum of this left margin and that of duet48. Clip the endpoints to [0,100]. Issue the displayed alert for p ≥ 0.50. The CLI exposes s in `interval_se_pp`. The inherited `se_pp` stays available for comparison. The reported point, sampling schedule and costs are unchanged.
 
 Both conditional views retain the previous planned family sizes. For sparse subsets apply the same one-sided Wilson procedure using the number of sparse draws as the denominator. The audit reports empty cells separately, pooled coverage weighted by sparse counts, the unweighted mean across nonempty cells and the worst cell. Detector rates and paired gains use only the paid view. Source composition can be inferred indirectly from the number of omissions. Extra windows overlap training devices and were consulted for empirical tuning. A new assignment stream tests repeatability within this scope.
+
+## Conditional residual quantiles at 48 boards
+
+[Report](docs/en/tailfit48.md) · [Validation plan](validation/TAILFIT48_PLAN.md) · [Frozen model](validation/tailfit48.json)
+
+The new interval applies only at 48 paid boards with an active recover48 prediction. Let μ be the finite mean over all devices and 36 record pairs per device, m the paid estimate, s the pooled standard error in `interval_se_pp`, and r and p the previous signed prediction and risk score. The training target is z = (μ − m) / s − r. A 55-tree histogram gradient boosting model estimates its conditional 0.98 quantile q from the existing 18 features plus r and p. The model uses at most 12 leaves per tree, a learning rate of 0.15, L2 penalty 1 and random state 75. We used stream 9 with 392,000 assignments from 49 windows per frame. The new stream reuses devices and record combinations.
+
+Let u be the largest mean position offset among fully measured devices, divided by the SD of all paid scores. The lower coefficient a is 0.75 if u < 0.20 and 0.50 otherwise. The unprotected upper coefficient is h = min(3.40, 1.32 q + min(0.60, max(0, q − 0.80))). With the inherited lower floor F, the endpoints before clipping to [0, 100] are
+
+- L = m − max(F, s max(0.25, a − r)).
+- U = m + s max(0.25, h + r) for p < 0.02. For p ≥ 0.02 use the exact prior upper endpoint with coefficient 1.50 + r + 1.90.
+
+The CLI reports q as `upper_quantile_se` when active. The 0.50 alarm threshold, m and the design are fixed. Using a conditional quantile for one side gives no exact two-sided guarantee. Bounds on coverage measure assignment uncertainty on these frames. They do not include uncertainty from changing the devices or tuning the rule.
+
+For diagnostics compute m₉ on the same selected IDs and weights using all nine readings after prediction. The signed error μ − m equals (μ − m₉) + (m₉ − m). Report the means of these two terms on the paired upper losses, where recall48 covered μ and the recover48 upper endpoint fell below μ. This conditional decomposition holds the selection fixed. It does not estimate a population effect of shortening measurements.
+
+In the raw `signals.csv` table, interpret `past_low_peak` and `past_quantile_sum` only for rows with `boards=48`. The frozen simulator skips these calculations on earlier paths and uses zero placeholders. During publication the audit blanks both diagnostics below 48 and in summaries mixing different counts. This reporting step leaves predictions and counts of misses intact. Filter to `group=paid` for assignment counts. The `before` and `applied` columns reuse the same decision by construction. The stream 9 replay also checks those counts against the archived recover48 results.

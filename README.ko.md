@@ -10,6 +10,12 @@
 
 ## 최신 결과
 
+[48대 과대 포함과 상한 미달 개선](docs/ko/tailfit48.md) · [검증 계획](docs/ko/validation/TAILFIT48_PLAN.md) · [희소 표본](results/tailfit48/sparse.csv) · [손실 추적](results/tailfit48/losses.csv)
+
+**tailfit48은 새 배정에서 48대 조건 592개 모두의 구간 폭을 줄였습니다.** 평균 폭은 0.40693에서 0.29891%p로 26.55% 줄었고 평균 포함률은 99.50%에서 99.21%로 낮아졌습니다. 전체 종료 조건과 희소 표본이 있는 종료 조건의 최저 포함률은 각각 96.14%와 96.38%였습니다. 측정 비용과 점추정 오차는 그대로이고, 48대 경보 재현율 33.84%와 정밀도 65.48%도 유지했습니다.
+
+기존 상한 손실 54,175건 중 45,167건을 복구했습니다. 새 배정에서는 전체 상한 미달이 51.52% 줄었지만 하한에서 128,369건을 새로 놓쳤습니다. 평균 포함률은 여전히 95%보다 높습니다. 같은 기기의 기록을 다시 배정한 검증이며 새 기종에서의 성능은 확인하지 못했습니다.
+
 [희소 표본 포함률과 하한 손실](docs/ko/recover48.md) · [검증 계획](docs/ko/validation/RECOVER48_PLAN.md) · [대수별 포함률](results/recover48/sparse.csv) · [경보 성능](results/recover48/detector.csv)
 
 **recover48은 기존 하한 손실 62,726건 중 62,725건을 복구했습니다.** 같은 기기의 새 배정에서 48대 희소 포함률이 83.42%에서 99.90%로 개선됐습니다. 재현율은 23.93%에서 33.78%로, 정밀도는 57.27%에서 65.36%로 올랐습니다. 48대 조건 592개 모두에서 폭이 줄었고 평균 감소율은 20.86%입니다. 측정 일정과 48대 상한, 점추정 오차는 그대로입니다.
@@ -432,6 +438,7 @@ python3 src/portable48.py --view lean_cost --stop all
 
 ```sh
 python3 puf.py compare
+python3 src/tailfit48.py --view changes --repeat 10 --source mixed --group paid --stop 48
 python3 src/recover48.py --view changes --repeat 9 --source mixed --group paid
 python3 src/recall48.py --view summary --repeat 8 --source mixed --group paid --stop 48
 python3 src/duet48.py --view summary --repeat 7 --source mixed --group paid --stop 48
